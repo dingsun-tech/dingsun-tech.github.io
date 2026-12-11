@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 68" fill="none">
+  <defs>
+    <linearGradient id="ds-relay-v" x1="28" y1="4" x2="28" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0E8BE8"/>
+      <stop offset="50%" stop-color="#0B7A75"/>
+      <stop offset="100%" stop-color="#42BA12"/>
+    </linearGradient>
+  </defs>
+  <line x1="28" y1="4" x2="28" y2="60" stroke="url(#ds-relay-v)" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M21 53l7 8 7-8" stroke="#42BA12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polygon points="28,15 43,23.5 43,40.5 28,49 13,40.5 13,23.5" fill="#FFFFFF" stroke="url(#ds-relay-v)" stroke-width="2"/>
+  <path d="M22 27l6 6 6-6" stroke="#0E8BE8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M22 33l6 6 6-6" stroke="#42BA12" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

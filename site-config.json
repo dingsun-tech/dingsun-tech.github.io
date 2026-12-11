@@ -1,0 +1,43 @@
+{
+  "brand": {
+    "name": "DINGSUN TECHNOLOGY",
+    "nameZh": "鼎尚科技",
+    "legalEntity": "PT DINGSUN TEKNOLOGI GLOBAL"
+  },
+  "contact": {
+    "whatsappNumber": "6281288887592",
+    "whatsappDisplay": "+62 812 8888 7592",
+    "addressZh": "雅加达",
+    "addressEn": "Jakarta, Indonesia",
+    "addressId": "Jakarta, Indonesia"
+  },
+  "whatsappMessages": {
+    "zh": {
+      "home": "您好，我想了解 DINGSUN TECHNOLOGY（AI 农场/AI 工程/智慧工厂/合规与认证）。",
+      "farm": "您好，我想了解 AI 农场（无人机巡园/病虫害/采收提醒）。",
+      "engineering": "您好，我想了解 AI 工程（三维模型/进度与材料管理/质量追溯）。",
+      "factory": "您好，我想了解智慧工厂（原料检测/设备监测/配方优化）。",
+      "compliance": "您好，我想了解合规与认证（ISCC/出口/安全环保记录）。",
+      "contact": "您好，我想联系 DINGSUN TECHNOLOGY 沟通合作。",
+      "privacy": "您好，我想咨询个人数据保护或沟通记录相关事宜。"
+    },
+    "en": {
+      "home": "Hello, I'd like to learn about DINGSUN TECHNOLOGY (AI for Farms / Construction / Smart Factory / Compliance).",
+      "farm": "Hello, I'd like to learn about AI for Farms (drone patrols / pest & disease checks / harvest reminders).",
+      "engineering": "Hello, I'd like to learn about AI for Construction (3D model / schedule & materials management / quality traceability).",
+      "factory": "Hello, I'd like to learn about Smart Factory (raw material testing / equipment monitoring / formula optimization).",
+      "compliance": "Hello, I'd like to learn about Compliance & Certification (ISCC / export / safety & environmental records).",
+      "contact": "Hello, I'd like to discuss working with DINGSUN TECHNOLOGY.",
+      "privacy": "Hello, I'd like to ask about personal data protection or inquiry records."
+    },
+    "id": {
+      "home": "Halo, saya ingin tahu tentang DINGSUN TECHNOLOGY (AI untuk Perkebunan / Konstruksi / Pabrik Cerdas / Kepatuhan).",
+      "farm": "Halo, saya ingin tahu tentang AI untuk Perkebunan (patroli drone / deteksi hama & penyakit / pengingat panen).",
+      "engineering": "Halo, saya ingin tahu tentang AI untuk Konstruksi (model 3D / pengelolaan jadwal & material / penelusuran mutu).",
+      "factory": "Halo, saya ingin tahu tentang Pabrik Cerdas (pemeriksaan bahan baku / pemantauan mesin / optimasi formula).",
+      "compliance": "Halo, saya ingin tahu tentang Kepatuhan & Sertifikasi (ISCC / ekspor / catatan K3 & lingkungan).",
+      "contact": "Halo, saya ingin berdiskusi untuk bekerja sama dengan DINGSUN TECHNOLOGY.",
+      "privacy": "Halo, saya ingin menanyakan mengenai pelindungan data pribadi atau catatan komunikasi."
+    }
+  }
+}
