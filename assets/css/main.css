@@ -159,7 +159,13 @@ html[data-lang="zh"] h2 {
   margin-top: 2px;
 }
 
-.nav-wrap { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.nav-wrap { display: flex; align-items: center; gap: 14px; min-width: 0; margin-left: auto; }
+.header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
 .main-nav { display: flex; align-items: center; gap: clamp(9px, 1.05vw, 17px); }
 .main-nav a,
 .main-nav button {
@@ -226,7 +232,7 @@ html[data-lang="zh"] h2 {
 
 .menu-toggle {
   display: none;
-  width: 42px; height: 42px;
+  width: 40px; height: 40px;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
   background: var(--white);
@@ -4827,6 +4833,7 @@ p, li, .station-summary { text-wrap: pretty; }
   }
   .nav-wrap.is-open { display: flex; }
   .main-nav { flex-direction: column; align-items: flex-start; gap: 12px; width: 100%; }
+  .header-actions { display: inline-flex; align-items: center; margin-left: auto; gap: 8px; flex-shrink: 0; }
   .sunny-hero-grid { gap: 28px; }
   .flowline-grid {
     grid-template-columns: 1fr;
@@ -6288,6 +6295,12 @@ p, li, .station-summary { text-wrap: pretty; }
   .defense-card-head .badge { font-size: 0.61rem; padding: 1px 5px; white-space: normal; }
   .defense-card h3 { font-size: 0.82rem; line-height: 1.24; }
   .defense-card p { font-size: 0.72rem; line-height: 1.38; }
+  .header-actions { gap: 6px; }
+  .lang-switch { padding: 2px; }
+  .lang-switch a, .lang-switch button { font-size: 0.69rem; padding: 4px 6px; }
+  .menu-toggle { width: 36px; height: 36px; }
+  .brand-name-main { font-size: 0.96rem; }
+  .daily-ledger-wrap { max-height: 185px; }
 }
 
 @media (max-width: 520px) {

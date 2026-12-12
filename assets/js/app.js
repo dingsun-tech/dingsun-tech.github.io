@@ -69,6 +69,8 @@
 Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}), (function () {
   var CONCEPT = {"zh":"概念模型 · 模拟数据","en":"Conceptual Model · Simulated Data","id":"Model Konseptual · Data Simulasi"};
   var HUD_META = {"zh":{"farmLeftTitle":"选中地块模拟巡检","farmRightTitle":"AI 处置建议与人工复核","farmPicker":"快速切换地块节点","compLeftTitle":"当前节点“货物身份证”","compRightTitle":"核查清单与独立声明","compPicker":"快速切换溯源/合规节点","disclaimerTitle":"重要声明","disclaimerText":"DINGSUN 协助日常合规记录与认证前准备；本身不颁发证书，不替代政府审批、认证机构和律师意见；我们自身尚未获得 ISCC 认证，认证决定由独立第三方机构作出。"},"en":{"farmLeftTitle":"Selected Plot Patrol Status","farmRightTitle":"AI Action Prompt \u0026 Sign-off","farmPicker":"Quick-select plot node","compLeftTitle":"Batch \"ID Card\" Dossier","compRightTitle":"Checklist \u0026 Boundary Note","compPicker":"Quick-select station or pillar","disclaimerTitle":"Important Note","disclaimerText":"DINGSUN helps clients prepare daily compliance records; we do not issue certificates or replace government approvals, certification bodies, or legal advice. DINGSUN is not yet ISCC-certified; certification decisions are made by independent third-party bodies."},"id":{"farmLeftTitle":"Status Patroli Blok Terpilih","farmRightTitle":"Saran AI \u0026 Konfirmasi Mandor","farmPicker":"Pilih blok kebun","compLeftTitle":"\"Kartu Identitas\" Batch Titik Ini","compRightTitle":"Daftar Berkas \u0026 Batasan","compPicker":"Pilih titik rantai / pilar","disclaimerTitle":"Catatan Penting","disclaimerText":"DINGSUN membantu klien menata catatan kepatuhan harian dan persiapan sertifikasi; tidak menerbitkan sertifikat dan tidak menggantikan persetujuan pemerintah, lembaga sertifikasi, maupun nasihat hukum. DINGSUN belum memiliki sertifikasi ISCC; keputusan dibuat lembaga pihak ketiga independen."}};
+  var FARM_I18N = {"zh":{"eyebrow":"交互式 3D 沙盘 · 源头巡园","heading":"把整座种植园装进一张活地图：巡园、成熟度、土壤一目了然","lead":"用无人机航拍与土壤体检联动，把各片区的病虫害预警、果串成熟度与补肥提醒集中呈现（概念模型 · 模拟数据）。","tabs":[{"kicker":"演示一 · 3D 巡园沙盘","title":"种植园地块与无人机巡园 3D 沙盘"},{"kicker":"演示二 · 熟度与土壤","title":"果串成熟度与土壤补肥分布图"}],"kpis":[{"num":"6 块","lbl":"监控区块 A1–C2（模拟）"},{"num":"2 处","lbl":"病虫/缺苗预警（模拟）"},{"num":"2 区","lbl":"待采/补肥提醒（模拟）"}],"badges":["无人机定期巡飞（模拟）","病虫害早发现","收储水分查验","地块源头台账"],"conceptBadge":"概念模型 · 模拟数据","canvasAria":"AI 农场 3D 种植园巡园沙盘画布","hintBar":"左键拖拽旋转 · 滚轮缩放 · 点击 3D 地块查看巡检状态","fullscreen":"全屏查看","exitFullscreen":"退出全屏","modeLabel":"🎛 切换 3D 演示模式","note":"说明：本 3D 沙盘演示种植园日常巡检、熟度提醒与收储联动流程；地块编号、航线与监测值均为概念模型 · 模拟数据，无人机飞行按当地规定办理。"},"en":{"eyebrow":"Interactive 3D Sandbox · Upstream Estate","heading":"One living estate map for patrols, fruit ripeness, and soil care","lead":"Combine drone patrol imagery and soil checks into one 3D view so field teams act before losses spread (Conceptual Model · Simulated Data).","tabs":[{"kicker":"Demo 01 · 3D Patrol","title":"3D Estate Plots \u0026 Drone Patrol Sandbox"},{"kicker":"Demo 02 · Ripeness \u0026 Soil","title":"Fruit Ripeness \u0026 Soil Nutrient Distribution"}],"kpis":[{"num":"6 Blocks","lbl":"Monitored A1–C2 (Sim.)"},{"num":"2 Spots","lbl":"Pest / Gap Alerts (Sim.)"},{"num":"2 Zones","lbl":"Pick / Soil Care (Sim.)"}],"badges":["Routine Drone Sweep (Sim.)","Early Pest Flag","Depot Moisture Check","Plot Origin Ledger"],"conceptBadge":"Conceptual Model · Simulated Data","canvasAria":"AI Farm 3D plantation patrol sandbox canvas","hintBar":"Drag to orbit 3D · Scroll to zoom · Click plots to inspect","fullscreen":"Fullscreen","exitFullscreen":"Exit Fullscreen","modeLabel":"🎛 Switch 3D Mode","note":"Note: This 3D sandbox demonstrates patrol workflows and alert routing. Block codes, flight paths, and readings are Conceptual Model · Simulated Data; drone flights follow local rules."},"id":{"eyebrow":"Model 3D Interaktif · Kebun Hulu","heading":"Satu peta hidup kebun untuk patroli drone, kematangan buah, dan kondisi tanah","lead":"Gabungkan patroli drone dan pengecekan tanah dalam satu tampilan 3D agar tim cepat bertindak sebelum hama atau buah lewat matang menyebar (Model Konseptual · Data Simulasi).","tabs":[{"kicker":"Demo 01 · Patroli 3D","title":"Model 3D Blok Kebun \u0026 Patroli Drone"},{"kicker":"Demo 02 · Panen \u0026 Tanah","title":"Peta Kematangan Buah \u0026 Kebutuhan Pupuk Tanah"}],"kpis":[{"num":"6 Blok","lbl":"Terpantau A1–C2 (Sim.)"},{"num":"2 Titik","lbl":"Hama / Kosong (Sim.)"},{"num":"2 Area","lbl":"Panen / Pupuk (Sim.)"}],"badges":["Patroli Drone Rutin (Sim.)","Deteksi Dini Hama","Cek Kadar Air Gudang","Buku Asal Blok"],"conceptBadge":"Model Konseptual · Data Simulasi","canvasAria":"Kanvas model 3D patroli perkebunan AI untuk Perkebunan","hintBar":"Seret putar 3D · Gulir untuk zoom · Klik blok untuk cek","fullscreen":"Layar Penuh","exitFullscreen":"Keluar Layar Penuh","modeLabel":"🎛 Pilih Mode 3D","note":"Catatan: Model 3D ini memperagakan alur patroli kebun dan pengingat tindakan. Kode blok, jalur terbang, dan angka merupakan Model Konseptual · Data Simulasi; penerbangan drone mengikuti aturan setempat."}};
+  var COMP_I18N = {"zh":{"eyebrow":"交互式 3D 沙盘 · 全链路溯源","heading":"从田间地头到装船出货：每批货一张“身份证”，五类合规一次管清","lead":"用 3D 全链路沙盘串起五个溯源站点与五大合规要点，让审计、买家和内部自查随时调得出、对得上（概念模型 · 模拟数据）。","tabs":[{"kicker":"演示一 · 全流程溯源","title":"从源头地块到装船出货 · 全流程 3D 溯源沙盘"},{"kicker":"演示二 · 五大合规要点","title":"工厂五大合规要点与证照到期沙盘"}],"kpis":[{"num":"5 站","lbl":"地块到装船串联（模拟）"},{"num":"4 批","lbl":"在检模拟批次（模拟）"},{"num":"3 + 2","lbl":"待补单证 / 到期预警"}],"badges":["一货一卡可追溯（模拟）","不颁发证书 · 第三方独立裁决","时间地点照片留痕"],"conceptBadge":"概念模型 · 模拟数据","canvasAria":"合规与认证 3D 全链路溯源与合规沙盘画布","hintBar":"左键拖拽旋转 · 滚轮缩放 · 点击 3D 节点查看“身份证”档案","fullscreen":"全屏查看","exitFullscreen":"退出全屏","modeLabel":"🎛 切换 3D 演示模式","note":"说明：本 3D 沙盘展示追溯结构与证照预警机制；所有批次号、时间、坐标及单证项数均为概念模型 · 模拟数据。"},"en":{"eyebrow":"Interactive 3D Sandbox · End-to-End Traceability","heading":"From plantation plot to port vessel: one batch \"ID card\" across five compliance pillars","lead":"Explore the 5-station traceability chain and 5 compliance pillars in 3D so audits and buyer checks stay organized (Conceptual Model · Simulated Data).","tabs":[{"kicker":"Demo 01 · Supply Chain","title":"Plot to Port Shipment · Full-Chain 3D Traceability"},{"kicker":"Demo 02 · 5 Pillars","title":"5 Compliance Pillars \u0026 Permit Expiry Sandbox"}],"kpis":[{"num":"5 Nodes","lbl":"Plot to Port Chain (Sim.)"},{"num":"4 Lots","lbl":"Active Sample Lots (Sim.)"},{"num":"3 + 2","lbl":"Pending Docs / Expiry"}],"badges":["Batch ID Card (Sim.)","Independent 3rd-Party Decisions","Geotagged Photo Trail"],"conceptBadge":"Conceptual Model · Simulated Data","canvasAria":"Compliance and certification 3D traceability sandbox canvas","hintBar":"Drag to orbit 3D · Scroll to zoom · Click nodes for Batch ID dossier","fullscreen":"Fullscreen","exitFullscreen":"Exit Fullscreen","modeLabel":"🎛 Switch 3D Mode","note":"Note: This 3D sandbox demonstrates traceability records and expiry alerts. Batch IDs, timestamps, coordinates, and item counts are Conceptual Model · Simulated Data."},"id":{"eyebrow":"Model 3D Interaktif · Ketertelusuran Penuh","heading":"Dari blok kebun sampai pengapalan: satu \"kartu identitas\" batch dan lima pilar kepatuhan","lead":"Lihat alur 5 titik serah terima dan 5 pilar kepatuhan pabrik dalam tampilan 3D agar berkas audit dan pembeli selalu tertib (Model Konseptual · Data Simulasi).","tabs":[{"kicker":"Demo 01 · Rantai Pasok","title":"Dari Kebun hingga Kapal · Model 3D Ketertelusuran Penuh"},{"kicker":"Demo 02 · 5 Pilar","title":"5 Pilar Kepatuhan Pabrik \u0026 Pengingat Masa Berlaku Izin"}],"kpis":[{"num":"5 Titik","lbl":"Kebun ke Kapal (Sim.)"},{"num":"4 Batch","lbl":"Batch Simulasi Aktif"},{"num":"3 + 2","lbl":"Berkas Kurang / Izin"}],"badges":["Kartu Identitas Batch (Sim.)","Keputusan Pihak Ketiga","Foto \u0026 Koordinat Waktu Nyata"],"conceptBadge":"Model Konseptual · Data Simulasi","canvasAria":"Kanvas model 3D ketertelusuran Kepatuhan \u0026 Sertifikasi","hintBar":"Seret putar 3D · Gulir untuk zoom · Klik titik untuk kartu batch","fullscreen":"Layar Penuh","exitFullscreen":"Keluar Layar Penuh","modeLabel":"🎛 Pilih Mode 3D","note":"Catatan: Model 3D ini memperagakan alur ketertelusuran dan pengingat izin. Nomor batch, waktu, koordinat, dan jumlah berkas adalah Model Konseptual · Data Simulasi."}};
   var FARM_SPOTS = [{"id":"plot-b1","code":"B1","x":-44,"y":24,"z":34,"r":22,"status":"amber","color":"#F59E0B","label":{"zh":"B1 主产区","en":"Plot B1","id":"Blok B1"}},{"id":"plot-a2","code":"A2","x":54,"y":24,"z":-50,"r":22,"status":"red","color":"#EF4444","label":{"zh":"A2 东区","en":"Plot A2","id":"Blok A2"}},{"id":"plot-a1","code":"A1","x":-48,"y":24,"z":-50,"r":21,"status":"green","color":"#42BA12","label":{"zh":"A1 北区","en":"Plot A1","id":"Blok A1"}},{"id":"plot-b2","code":"B2","x":54,"y":24,"z":34,"r":21,"status":"green","color":"#42BA12","label":{"zh":"B2 中区","en":"Plot B2","id":"Blok B2"}},{"id":"plot-c1","code":"C1","x":-120,"y":30,"z":-10,"r":21,"status":"blue","color":"#38BDF8","label":{"zh":"C1 西坡","en":"Plot C1","id":"Blok C1"}},{"id":"plot-c2","code":"C2","x":-120,"y":30,"z":60,"r":21,"status":"amber","color":"#F59E0B","label":{"zh":"C2 南坡","en":"Plot C2","id":"Blok C2"}},{"id":"depot","code":"Depot","x":134,"y":28,"z":26,"r":23,"status":"blue","color":"#22D3EE","label":{"zh":"收储点","en":"Depot","id":"Gudang"}}];
   var COMP_S0_SPOTS = [{"id":"node-plot","code":"01","x":-146,"y":24,"z":16,"r":22,"status":"green","color":"#42BA12","label":{"zh":"01 种植地块","en":"01 Plot","id":"01 Kebun"}},{"id":"node-depot","code":"02","x":-73,"y":24,"z":-14,"r":22,"status":"amber","color":"#F59E0B","label":{"zh":"02 收集站","en":"02 Depot","id":"02 Kumpul"}},{"id":"node-mill","code":"03","x":0,"y":28,"z":12,"r":24,"status":"blue","color":"#38BDF8","label":{"zh":"03 加工车间","en":"03 Mill","id":"03 Olah"}},{"id":"node-tank","code":"04","x":73,"y":26,"z":-14,"r":23,"status":"blue","color":"#22D3EE","label":{"zh":"04 储罐区","en":"04 Tanks","id":"04 Tangki"}},{"id":"node-port","code":"05","x":146,"y":24,"z":16,"r":22,"status":"green","color":"#42BA12","label":{"zh":"05 港口装船","en":"05 Port","id":"05 Kapal"}}];
   var COMP_S1_SPOTS = [{"id":"pillar-export","code":"ESG","x":-110,"y":40,"z":-38,"r":22,"status":"amber","color":"#F59E0B","label":{"zh":"可持续与出口","en":"Export/ESG","id":"Ekspor/ESG"}},{"id":"pillar-quality","code":"QC","x":-30,"y":40,"z":-62,"r":22,"status":"green","color":"#42BA12","label":{"zh":"质量与产品","en":"Quality/SNI","id":"Mutu/SNI"}},{"id":"pillar-hse","code":"K3","x":58,"y":42,"z":-38,"r":22,"status":"red","color":"#EF4444","label":{"zh":"安全生产 K3","en":"HSE / K3","id":"K3 Kerja"}},{"id":"pillar-env","code":"ENV","x":-60,"y":38,"z":52,"r":22,"status":"blue","color":"#22D3EE","label":{"zh":"环境保护","en":"Environment","id":"Lingkungan"}},{"id":"pillar-ops","code":"OPS","x":60,"y":38,"z":52,"r":22,"status":"blue","color":"#38BDF8","label":{"zh":"建设与经营","en":"Permits/Ops","id":"Izin/Operasi"}}];
@@ -710,6 +712,7 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       key: "farm",
       defaultHotspot: "plot-b1",
       camera: { yaw: -0.56, pitch: 0.48, zoom: 1.0 },
+      i18n: FARM_I18N,
       hotspots: FARM_SPOTS,
       scenes: [
         { id: 0, camera: { yaw: -0.56, pitch: 0.48, zoom: 1.0 }, hotspots: FARM_SPOTS, draw: drawFarm },
@@ -726,6 +729,7 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       key: "compliance",
       defaultHotspot: "node-mill",
       camera: { yaw: -0.44, pitch: 0.44, zoom: 1.0 },
+      i18n: COMP_I18N,
       hotspots: COMP_S0_SPOTS,
       scenes: [
         { id: 0, camera: { yaw: -0.44, pitch: 0.44, zoom: 1.0 }, hotspots: COMP_S0_SPOTS, draw: drawCompliance },
@@ -746,12 +750,16 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
 (function () {
   "use strict";
 
+  var TWIN_I18N = {"engineering":{"zh":{"sectionAria":"AI 工程 3D 数字孪生与物料工期看板","eyebrow":"AI 工程 · 数字孪生","tabs":[{"badge":"模式一 · 碰撞与穿梁洞","title":"管线碰撞与穿墙穿梁预留洞核查（省返工钱）","subtitle":"开工前先把多层工业厂房与洁净车间的管廊碰撞、喷淋穿梁冲突与穿梁套管 B-14 在三维模型里逐一排查。拖动旋转、滚轮缩放，点击构件或红圈冲突点查看处置详情。","kpis":[["238→78","严重碰撞压降"],["84→0","喷淋穿梁清零"],["99 条","图纸疑问单"]]},{"badge":"模式二 · 受力传递点亮","title":"屋顶到桩基受力传递逐级点亮（查结构隐患）","subtitle":"从屋面板、次梁、主梁、框架柱到承台与地下深桩逐级点亮重力传力路径，把梁柱偏心或错位传力断点直接标红预警。点击任一结构层或断点查看复核记录。","kpis":[["6 级","板梁柱桩逐级点亮"],["0 漏检","传力断点标红"],["3D","可旋转可点击"]]},{"badge":"模式三 · 暗管与充水通电","title":"地下暗管透视与管网充水 / 电路通电演示（交工厂底座）","subtitle":"半透明楼板透视地下工艺暗管与消防环网，并模拟管道充水流动与配电柜 MCC-01 电路通电；未连通支路自动标红提醒，竣工埋深坐标留底交工厂运维。","kpis":[["1,149","电气回路连通"],["一键","充水与通电演示"],["透视","暗管坐标留底"]]},{"badge":"模式四 · 点构件看计算式","title":"点构件看双口径工程量与计算式出处（防虚报多付）","subtitle":"不同专业构件按色区分，点击任一框架梁、柱、基础或工艺管道，立即显示所在图号、精确计算式与“标准清单 vs 实际施工”双口径对比，揪出漏项与虚报。","kpis":[["双口径","清单与施工双算量"],["48 项","揪出清单漏项"],["136 行","与控制价高度吻合"]]}],"conceptBadge":"概念模型 · 模拟数据","hint":"拖动旋转 · 滚轮缩放 · 点击构件","fullscreen":"全屏查看","resetView":"重置","hudLeft":{"overviewTitle":"工程概览","overviewSub":"09:42 模拟","overview":[["核查口径","双口径对账"],["疑问清单","99 条可验"],["碰撞压降","238 → 78 处"],["电路连通","1,149 条"]],"selectedTitle":"当前选中构件详情","selectedBadge":"碰撞预警","selectedName":"二层管廊碰撞预警点 C-02","selectedRows":[["空间位置","B 轴 4–5 跨 · +6.40 m"],["核查内容","桥架与蒸汽支管净距 120 mm"],["处置建议","桥架上抬 250 mm 待确认"]],"weldTitle":"核查与整改追溯","weldRows":[["疑问编号","RFI-MEP-042"],["责任班组","机电二队 / 管道一队"],["现场核查","李工 · 质检员"],["独立复核","第三方监理复核 (模拟)"],["当前状态","施工前图纸阶段已拦截"]]},"hudRight":{"progTitle":"基准样本实测指标","progBadge":"BENCHMARK","progStat":"99 条","progDesc":"图纸疑问逐条带图号与截图（基准样本）","sparkPlan":"标准清单","sparkAct":"实际施工","alertsTitle":"关键疑点预警","alerts":[["warn","管线冲突 C-02：二层管廊桥架与蒸汽支管净距不足，待拍板"],["warn","穿梁套管 B-14：84 处喷淋穿梁冲突已清零复核，待签认"],["ok","双口径对账：已揪出 48 项清单漏项，136 行与控制价吻合"]],"ringTitle":"核查与移交成效","ringRef":"模拟参考","rings":[[67,"#0E8BE8","严重碰撞","净距压缩","238→78"],[100,"#42BA12","喷淋穿梁","冲突清零","84→0"],[95,"#1BB5F8","电气回路","上下级连通","1,149"]]},"note":"演示说明：本看板为概念模型 · 模拟数据，非某真实客户图纸，仅演示多层工业厂房与洁净车间的碰撞核查、传力点亮、暗管充水通电与双口径算量效果。实际合作仅处理客户授权的图纸与现场记录，绝不对外展示任何客户资料。","modeLabel":"🎛 切换 3D 演示模式","exitFullscreen":"退出全屏"},"en":{"sectionAria":"AI for Construction 3D Digital Twin \u0026 Schedule Board","eyebrow":"AI Construction · Digital Twin","tabs":[{"badge":"Mode 1 · Clashes \u0026 Sleeves","title":"Pipe Clash \u0026 Beam-Sleeve Opening Check (Cut Rework Cost)","subtitle":"Inspect multi-story industrial \u0026 cleanroom pipe-rack clashes, sprinkler-beam conflicts, and beam sleeves (B-14) in 3D before breaking ground. Orbit, zoom, and click any member or red clash ring.","kpis":[["238→78","Severe Clashes Cut"],["84→0","Sprinkler-Beam Clashes"],["99 Items","Drawing RFI Log"]]},{"badge":"Mode 2 · Load-Path Glow","title":"Roof-to-Pile Load Transfer Cascade (Spot Structural Risks)","subtitle":"Illuminates gravity load paths tier by tier from roof slab, secondary beams, main girders, and columns down to pile caps and deep piles—flagging eccentric break joints in red.","kpis":[["6 Tiers","Slab-to-Pile Cascade"],["0 Missed","Break Joints Flagged"],["3D","Interactive View"]]},{"badge":"Mode 3 · Concealed \u0026 Flow Sim","title":"Concealed Pipes X-Ray \u0026 Water-Fill / Power-On Sim (Ops Handover)","subtitle":"Semi-transparent slabs reveal buried process \u0026 firewater lines with live water-flow simulation and MCC-01 circuit energization; unlit disconnected branches glow red and coordinates archive for ops.","kpis":[["1,149","Circuits Linked"],["Live Sim","Water \u0026 Power Flow"],["X-Ray","Buried Coords Saved"]]},{"badge":"Mode 4 · Click-to-Formula","title":"Click Member for Dual-Basis Quantities \u0026 Formula Source (Prevent Overbilling)","subtitle":"Color-coded by trade: click any beam, column, foundation slab, or process pipe to see its drawing sheet, exact calculation formula, and Standard BOQ vs. Site Actual comparison.","kpis":[["Dual-Basis","BOQ \u0026 Site Quantities"],["48 Items","Missing BOQ Caught"],["136 Lines","Aligned w/ Control Sum"]]}],"conceptBadge":"Conceptual Model · Simulated Data","hint":"Drag to orbit · Scroll to zoom · Click element","fullscreen":"Fullscreen","resetView":"Reset","hudLeft":{"overviewTitle":"Project Overview","overviewSub":"09:42 Sim","overview":[["Audit Basis","Dual-Basis BOQ"],["RFI Log","99 Verifiable"],["Clashes Cut","238 → 78"],["Circuits","1,149 Linked"]],"selectedTitle":"Selected Element Detail","selectedBadge":"Clash Alert","selectedName":"Upper Pipe-Rack Clash C-02","selectedRows":[["Location","Grid B / Bay 4–5 · +6.40 m"],["Finding","Tray vs steam branch 120 mm"],["Action","Raise tray +250 mm (Pending)"]],"weldTitle":"Clash \u0026 Sleeve Audit Trail","weldRows":[["RFI ID","RFI-MEP-042"],["Trades","MEP Team 2 / Piping 1"],["Inspector","Eng. Arif · QA Lead"],["3rd-Party Check","Independent QA Witness (Sim)"],["Status","Caught before site rework"]]},"hudRight":{"progTitle":"Benchmark Sample Metrics","progBadge":"BENCHMARK","progStat":"99 Items","progDesc":"Drawing RFIs w/ sheet ID \u0026 screenshots (Benchmark)","sparkPlan":"Standard BOQ","sparkAct":"Site Actual","alertsTitle":"Key Issue Alerts","alerts":[["warn","Clash C-02: Cable tray vs steam branch clearance gap flagged"],["warn","Beam Sleeve B-14: 84 sprinkler-beam clashes cleared; sign-off queued"],["ok","Dual-Basis BOQ: 48 missing items caught; 136 lines match control sum"]],"ringTitle":"Benchmark Audit Metrics","ringRef":"Sim Reference","rings":[[67,"#0E8BE8","Severe Clashes","Count Cut","238→78"],[100,"#42BA12","Beam Clashes","Cleared Zero","84→0"],[95,"#1BB5F8","Power Circuits","Full Linked","1,149"]]},"note":"Demo note: Conceptual Model · Simulated Data—not real client drawings. Demonstrates 3D clash \u0026 sleeve checks, roof-to-pile load paths, concealed pipe/power flow simulation, and dual-basis member formula audits for multi-story industrial \u0026 cleanroom plants. Only authorized drawings are processed in live projects.","modeLabel":"🎛 Switch 3D Mode","exitFullscreen":"Exit Fullscreen"},"id":{"sectionAria":"Kembaran Digital 3D AI Konstruksi \u0026 Papan Jadwal","eyebrow":"AI Konstruksi · Kembaran Digital","tabs":[{"badge":"Mode 1 · Tabrakan \u0026 Lubang","title":"Cek Tabrakan Pipa \u0026 Lubang Balok Sebelum Cor (Hemat Bongkar)","subtitle":"Temukan tabrakan pipa rak, benturan sprinkler dengan balok, dan lubang selongsong B-14 pada model 3D pabrik bertingkat sebelum cor. Putar, zoom, dan klik komponen atau pin merah.","kpis":[["238→78","Tabrakan Berat Turun"],["84→0","Sprinkler-Balok Nol"],["99 Item","Daftar Tanya Gambar"]]},{"badge":"Mode 2 · Alur Gaya Struktur","title":"Alur Gaya Atap hingga Tiang Pancang Bertingkat (Cek Risiko Struktur)","subtitle":"Menyalakan jalur beban gravitasi bertahap dari pelat atap, balok anak, balok induk, dan kolom hingga poer dan tiang pancang—titik putus atau eksentrik ditandai merah.","kpis":[["6 Tingkat","Atap hingga Tiang"],["0 Terlewat","Titik Putus Merah"],["3D","Tampilan Interaktif"]]},{"badge":"Mode 3 · Pipa Tanam \u0026 Aliran","title":"Transparansi Pipa Tanam \u0026 Simulasi Aliran Air / Listrik (Serah Pabrik)","subtitle":"Pelat lantai semi-transparan menampakkan pipa proses \u0026 pemadam bawah tanah dengan simulasi pengisian air serta aliran daya MCC-01; cabang putus bertanda merah dan koordinat tersimpan.","kpis":[["1,149","Sirkuit Terhubung"],["Simulasi","Aliran Air \u0026 Daya"],["X-Ray","Koordinat Tersimpan"]]},{"badge":"Mode 4 · Rumus \u0026 Volume","title":"Klik Komponen untuk Rumus Hitung \u0026 Sumber Gambar (Cegah Kelebihan Tagih)","subtitle":"Dibedakan per warna disiplin: klik balok, kolom, fondasi, atau pipa proses untuk lihat nomor gambar, rumus pasti, serta perbandingan BOQ Standar vs. Realisasi Lapangan.","kpis":[["Dua Basis","Volume BOQ \u0026 Lapangan"],["48 Item","Item Kurang Ditemukan"],["136 Baris","Sesuai Harga Kontrol"]]}],"conceptBadge":"Model Konseptual · Data Simulasi","hint":"Geser putar · Gulir zoom · Klik komponen","fullscreen":"Layar Penuh","resetView":"Reset","hudLeft":{"overviewTitle":"Ringkasan Proyek","overviewSub":"09:42 Sim","overview":[["Basis Hitung","Dua Basis BOQ"],["Daftar Tanya","99 Terverifikasi"],["Tabrakan Turun","238 → 78"],["Sirkuit Daya","1,149 Terhubung"]],"selectedTitle":"Detail Komponen Terpilih","selectedBadge":"Tabrakan","selectedName":"Titik Peringatan Tabrakan C-02","selectedRows":[["Lokasi","As B / Bentang 4–5 · +6.40 m"],["Temuan","Rak kabel vs pipa uap 120 mm"],["Saran","Naikkan rak +250 mm (Tunggu)"]],"weldTitle":"Jejak Audit Tabrakan \u0026 Lubang","weldRows":[["Nomor RFI","RFI-MEP-042"],["Tim Kerja","Tim MEP 2 / Tim Pipa 1"],["Pemeriksa","Ir. Arif · QC Proyek"],["Verifikasi","Pengawas Independen (Sim)"],["Status","Tertangkap sebelum bongkar"]]},"hudRight":{"progTitle":"Metrik Sampel Tolok Ukur","progBadge":"BENCHMARK","progStat":"99 Item","progDesc":"Daftar tanya gambar dgn nomor lembar \u0026 bukti (Sampel)","sparkPlan":"BOQ Standar","sparkAct":"Realisasi Lapangan","alertsTitle":"Peringatan Temuan Utama","alerts":[["warn","Tabrakan C-02: Jarak rak kabel \u0026 pipa uap kurang; perlu keputusan"],["warn","Lubang Balok B-14: 84 benturan sprinkler-balok nol; siap paraf"],["ok","Audit Dua Basis: 48 item BOQ kurang ditemukan; 136 baris cocok"]],"ringTitle":"Metrik Tolok Ukur","ringRef":"Ref. Simulasi","rings":[[67,"#0E8BE8","Tabrakan Berat","Ditekan","238→78"],[100,"#42BA12","Sprinkler Balok","Nol Benturan","84→0"],[95,"#1BB5F8","Sirkuit Daya","Terhubung","1,149"]]},"note":"Catatan demo: Model Konseptual · Data Simulasi—bukan gambar klien nyata. Memperagakan cek tabrakan \u0026 lubang balok, alur beban atap-tiang, simulasi pipa tanam/listrik, serta audit rumus volume dua basis untuk pabrik bertingkat dan ruang bersih.","modeLabel":"🎛 Pilih Mode 3D","exitFullscreen":"Keluar Layar Penuh"}},"factory":{"zh":{"sectionAria":"智慧工厂 3D 数字孪生与来料排产看板","eyebrow":"智慧工厂 · 数字孪生","tabs":[{"badge":"演示一","title":"绿色能源与油脂加工园 · 3D 数字孪生","subtitle":"覆盖原料预处理车间、连续分离装置、19 座储罐区、5 MWp 屋顶光伏及装船码头。拖动旋转、滚轮缩放，点击任一储罐、车间或码头泊位查看实时模拟读数。","kpis":[["10","个厂区单元"],["19","座储罐"],["3D","可旋转可点击"]]},{"badge":"演示二","title":"连续精馏塔与设备异响监控模型","subtitle":"聚焦连续精馏分离塔层温控、进出料质量关联与泵机异响/振动/气体泄漏监测。点击塔层或进料泵查看异常复核与“越教越懂”标记状态。","kpis":[["08","精馏塔段"],["24","声振测点"],["3D","可旋转可点击"]]}],"conceptBadge":"概念模型 · 模拟数据","hint":"拖动旋转 · 滚轮缩放 · 点击厂区/储罐/设备","fullscreen":"全屏查看","resetView":"重置","hudLeft":{"overviewTitle":"厂区概览","overviewSub":"14:29 模拟","overview":[["园区面积","12 ha"],["光伏装机","5 MWp"],["储罐数量","19 座"],["运行状态","稳态模拟"]],"nirTitle":"近红外原料进厂快检","nirUnit":"单元：19 座储罐区 · 批次 #SIM-08","nirRows":[["水分趋势","1.45% (较上批 1.82% 回落)"],["酸价波动","2.9 mgKOH/g (建议预热 +4°C)"]],"balanceTitle":"质量平衡示意","balanceBadge":"MASS BALANCE","balanceRows":[["收货原料 (POME/UCO)","11,160 t"],["已加工处理量","7,420 t"],["主产成品与副产油","6,158 t"],["工艺损耗","890.4 t"],["原料库存","3,740 t"]]},"hudRight":{"chartTitle":"24 小时产量曲线","chartBadge":"24H OUTPUT","chartUnit":"t/d","chartVal":"323 t/d","solarTitle":"光伏与碳减排","solarBadge":"SOLAR · CO2","solarCards":[["当前功率","3.26 MW"],["今日发电","24.8 MWh"],["今日减排","19.3 t CO2e"]],"ringRef":"模拟运行参考","rings":[[97,"#22D3EE","负荷率","模拟运行参考"],[41,"#38BDF8","库存余量","模拟运行参考"],[90,"#42BA12","水回用比例","模拟运行参考"]],"alarmTitle":"异响 / 振动 / 气体报警","alarmMsg":"循环泵 P-204 振动 4.6 mm/s 偏高 · 请师傅复核（越教越懂）","teachBtn":"标记：此响声属正常工况"},"note":"演示说明：读数为模拟数据，工厂为概念模型，并非某个具体项目。实际使用时可导入厂区模型并按需接入现场仪器与扫描设备，AI 负责提醒，最终由生产与技术人员确认。","modeLabel":"🎛 切换 3D 演示模式","exitFullscreen":"退出全屏"},"en":{"sectionAria":"Smart Factory 3D Digital Twin \u0026 Feedstock Plan","eyebrow":"Smart Factory · Digital Twin","tabs":[{"badge":"Demo 1","title":"Green Energy \u0026 Lipid Processing Park · 3D Digital Twin","subtitle":"Covers pretreatment hall, continuous separation unit, 19 storage tanks, 5 MWp rooftop solar, and loading jetty. Orbit, zoom, and click any tank, building, or berth for simulated telemetry.","kpis":[["10","Plant Units"],["19","Storage Tanks"],["3D","Interactive View"]]},{"badge":"Demo 2","title":"Continuous Distillation Tower \u0026 Acoustic Anomaly Twin","subtitle":"Tracks tray temperatures, intake-to-output links, and pump sound/vibration/gas detectors. Click any column tray or pump to test the teach-back anomaly log.","kpis":[["08","Tower Trays"],["24","Vib/Sound Nodes"],["3D","Interactive View"]]}],"conceptBadge":"Conceptual Model · Simulated Data","hint":"Drag to orbit · Scroll to zoom · Click unit","fullscreen":"Fullscreen","resetView":"Reset","hudLeft":{"overviewTitle":"Campus Overview","overviewSub":"14:29 Sim","overview":[["Campus Area","12 ha"],["Rooftop PV","5 MWp"],["Tank Farm","19 Tanks"],["Status","Steady (Sim)"]],"nirTitle":"NIR Intake Quick Scan","nirUnit":"Unit: 19-Tank Farm · #SIM-08","nirRows":[["NIR Moisture","1.45% (down from 1.82%)"],["Acid Value","2.9 mgKOH/g (Preheat +4°C)"]],"balanceTitle":"Mass Balance Schematic","balanceBadge":"MASS BALANCE","balanceRows":[["Received Intake","11,160 t"],["Processed Volume","7,420 t"],["Main \u0026 Co-products","6,158 t"],["Process Loss","890.4 t"],["Feedstock Stock","3,740 t"]]},"hudRight":{"chartTitle":"24-Hour Output Curve","chartBadge":"24H OUTPUT","chartUnit":"t/d","chartVal":"323 t/d","solarTitle":"Solar \u0026 Carbon Reduction","solarBadge":"SOLAR · CO2","solarCards":[["Live Output","3.26 MW"],["Today Gen","24.8 MWh"],["CO2e Saved","19.3 t"]],"ringRef":"Simulated Reference","rings":[[97,"#22D3EE","Load Rate","Sim Reference"],[41,"#38BDF8","Tank Reserve","Sim Reference"],[90,"#42BA12","Water Reuse","Sim Reference"]],"alarmTitle":"Sound / Vibration / Gas Alerts","alarmMsg":"Pump P-204 vibration 4.6 mm/s · Review advised (Teach-back)","teachBtn":"Mark: Normal Operating Sound"},"note":"Demo note: All readings are simulated data and the plant is a conceptual model, not a specific real project. In live deployment, plant models can be imported and linked to field sensors and scanners as needed.","modeLabel":"🎛 Switch 3D Mode","exitFullscreen":"Exit Fullscreen"},"id":{"sectionAria":"Kembaran Digital 3D Pabrik Cerdas \u0026 Rencana Bahan Baku","eyebrow":"Pabrik Cerdas · Kembaran Digital","tabs":[{"badge":"Demo 1","title":"Kawasan Energi Hijau \u0026 Pengolahan Minyak · Kembaran Digital 3D","subtitle":"Mencakup unit pra-olah, pemisahan kontinu, 19 tangki simpan, PLTS atap 5 MWp, dan dermaga kapal. Geser putar, gulir zoom, dan klik tangki atau dermaga untuk melihat angka simulasi.","kpis":[["10","Unit Kawasan"],["19","Tangki Simpan"],["3D","Tampilan Interaktif"]]},{"badge":"Demo 2","title":"Menara Distilasi Kontinu \u0026 Pemantauan Bunyi Mesin","subtitle":"Memantau suhu tiap tingkat menara, kaitan mutu bahan-hasil, serta sensor suara, getaran, dan gas. Klik menara atau pompa untuk mencoba fitur makin dilatih makin paham.","kpis":[["08","Tingkat Menara"],["24","Sensor Getar/Bunyi"],["3D","Tampilan Interaktif"]]}],"conceptBadge":"Model Konseptual · Data Simulasi","hint":"Geser putar · Gulir zoom · Klik unit","fullscreen":"Layar Penuh","resetView":"Reset","hudLeft":{"overviewTitle":"Ringkasan Kawasan","overviewSub":"14:29 Sim","overview":[["Luas","12 ha"],["PLTS Atap","5 MWp"],["Tangki","19 Unit"],["Status","Stabil (Sim)"]],"nirTitle":"Pindai Cepat NIR Bahan Masuk","nirUnit":"Unit: Area 19 Tangki · #SIM-08","nirRows":[["Kadar Air NIR","1.45% (turun dari 1.82%)"],["Bilangan Asam","2.9 mgKOH/g (Saran +4°C)"]],"balanceTitle":"Skema Neraca Massa","balanceBadge":"MASS BALANCE","balanceRows":[["Bahan Masuk","11,160 t"],["Volume Terolah","7,420 t"],["Produk Utama \u0026 Samping","6,158 t"],["Susut Proses","890.4 t"],["Stok Bahan Kini","3,740 t"]]},"hudRight":{"chartTitle":"Kurva Produksi 24 Jam","chartBadge":"24H OUTPUT","chartUnit":"t/d","chartVal":"323 t/d","solarTitle":"PLTS \u0026 Penurunan Karbon","solarBadge":"SOLAR · CO2","solarCards":[["Daya Kini","3.26 MW"],["Hari Ini","24.8 MWh"],["Reduksi CO2e","19.3 t"]],"ringRef":"Referensi Simulasi","rings":[[97,"#22D3EE","Tingkat Beban","Ref. Simulasi"],[41,"#38BDF8","Sisa Stok","Ref. Simulasi"],[90,"#42BA12","Daur Ulang Air","Ref. Simulasi"]],"alarmTitle":"Alarm Bunyi / Getaran / Gas","alarmMsg":"Pompa P-204 getaran 4.6 mm/s · Perlu cek teknisi (Latih Suara)","teachBtn":"Tandai: Bunyi Ini Kondisi Normal"},"note":"Catatan demo: Angka adalah data simulasi dan pabrik ini model konseptual, bukan proyek tertentu. Saat diterapkan, model kawasan dapat diimpor dan dihubungkan ke instrumen serta pemindai lapangan.","modeLabel":"🎛 Pilih Mode 3D","exitFullscreen":"Keluar Layar Penuh"}}};
+  var uidCounter = 0;
+
   /* Micro-helpers scoped with :where(...) so Thread A's main.css always holds top cascade priority. */
   function ensureHelperStyles() {
     if (document.getElementById("twin-core-helper-css")) return;
+    var inPreview = !!document.getElementById("preview-canvas");
     var st = document.createElement("style");
     st.id = "twin-core-helper-css";
-    st.textContent = [
+    var rules = [
       ":where(.section.twin-sec){padding:84px 0;}",
       ":where(.twin-mode-bar){margin-top:14px;padding:12px 14px;border-radius:12px;background:#F3F8FD;border:1px solid #D5E2EE;display:flex;flex-direction:column;gap:9px;}",
       ":where(.twin-mode-bar-label){font-size:0.78rem;font-weight:800;color:#1E3A5F;letter-spacing:0.02em;}",
@@ -763,6 +771,10 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       ":where(.twin-zoom-btn){min-width:30px;height:30px;padding:0 8px;border-radius:999px;border:1px solid rgba(110,185,255,0.34);background:rgba(11,25,40,0.84);backdrop-filter:blur(8px);color:#E8F3FC;font-family:inherit;font-size:0.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .16s ease,background-color .16s ease;}",
       ":where(.twin-zoom-btn:hover){border-color:#38BDF8;background:rgba(14,139,232,0.35);color:#FFFFFF;}",
       ":where(.twin-reset-btn){font-size:0.72rem;padding:0 10px;}",
+      ":where(.twin-lang-switch){position:absolute;top:12px;right:272px;z-index:13;display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:999px;background:rgba(11,25,40,0.88);backdrop-filter:blur(8px);border:1px solid rgba(110,185,255,0.34);box-shadow:0 4px 14px rgba(0,0,0,0.28);}",
+      ":where(.twin-lang-btn){appearance:none;border:none;background:transparent;color:#C4D4E4;font-family:inherit;font-size:0.72rem;font-weight:800;line-height:1;padding:5px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background-color .16s ease,color .16s ease,box-shadow .16s ease;}",
+      ":where(.twin-lang-btn:hover){color:#FFFFFF;background:rgba(14,139,232,0.28);}",
+      ":where(.twin-lang-btn.is-active){background:linear-gradient(135deg,#2FA814 0%,#0E8BE8 100%);color:#FFFFFF;box-shadow:0 1px 6px rgba(14,139,232,0.4);}",
       ":where(.hud-live-sub){font-family:var(--font-mono,monospace);font-size:0.68rem;color:#5CE1E6;display:inline-flex;align-items:center;gap:5px;}",
       ":where(.hud-live-sub::before){content:'';width:6px;height:6px;border-radius:50%;background:#42BA12;box-shadow:0 0 6px #42BA12;}",
       ":where(.hud-chip){font-size:0.65rem;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(14,139,232,0.22);color:#7DD3FC;border:1px solid rgba(56,189,248,0.32);}",
@@ -775,13 +787,27 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       ":where(.forecast-leg-item){display:inline-flex;align-items:center;gap:7px;}",
       ":where(.leg-line){display:inline-block;width:18px;height:0;border-top:2.5px solid #0E8BE8;}",
       ":where(.leg-line--amber){border-top-style:dashed;border-top-color:#B4690E;}",
-      ":where(.leg-line--red){border-top-style:dashed;border-top-color:#C93A32;}",
-      "@media (max-width:1180px){:where(.twin-zoom-bar){right:246px;}}",
-      "@media (max-width:900px){:where(.twin-zoom-bar){right:10px;bottom:10px;}:where(.twin-cockpit:not(.is-fullscreen) .twin-zoom-bar){bottom:auto;top:218px;}}",
-      "@media (max-width:640px){:where(.section.twin-sec){padding:38px 0;}:where(.twin-tabs.twin-tabs--bottom){grid-template-columns:1fr;}:where(.hud-solar-grid){grid-template-columns:repeat(3,minmax(0,1fr));}}",
-      "#preview-canvas.preview-mobile :where(.twin-zoom-bar){right:10px;top:218px;bottom:auto;}",
-      "#preview-canvas.preview-mobile :where(.twin-hud-grid){grid-template-columns:1fr;}"
-    ].join("\n");
+      ":where(.leg-line--red){border-top-style:dashed;border-top-color:#C93A32;}"
+    ];
+    if (!inPreview) {
+      rules.push(
+        "@media (min-width:901px){.twin-cockpit .twin-hint{left:calc(50% - 58px);max-width:calc(100% - 664px);}}",
+        "@media (max-width:1180px){:where(.twin-zoom-bar){right:246px;}:where(.twin-lang-switch){right:246px;}}",
+        "@media (max-width:1180px) and (min-width:901px){.twin-cockpit .twin-hint{left:calc(50% - 58px);max-width:calc(100% - 624px);}}",
+        "@media (max-width:900px){:where(.twin-zoom-bar){right:10px;bottom:10px;}:where(.twin-cockpit:not(.is-fullscreen) .twin-zoom-bar){bottom:auto;top:218px;}:where(.twin-lang-switch){top:10px;right:10px;}.twin-cockpit .twin-hint{left:10px;transform:none;max-width:calc(100% - 128px);}}",
+        "@media (max-width:640px){:where(.section.twin-sec){padding:38px 0;}:where(.twin-tabs.twin-tabs--bottom){grid-template-columns:1fr;}:where(.hud-solar-grid){grid-template-columns:repeat(3,minmax(0,1fr));}:where(.twin-lang-switch){top:8px;right:8px;padding:2px;gap:1px;}:where(.twin-lang-btn){padding:4px 7px;font-size:0.68rem;}.twin-cockpit .twin-hint{top:8px;left:8px;transform:none;max-width:calc(100% - 118px);}}"
+      );
+    } else {
+      rules.push(
+        "#preview-canvas:not(.preview-mobile) .twin-cockpit .twin-hint{left:calc(50% - 58px);max-width:calc(100% - 664px);}",
+        "#preview-canvas.preview-mobile :where(.twin-zoom-bar){right:10px;top:218px;bottom:auto;}",
+        "#preview-canvas.preview-mobile :where(.twin-lang-switch){top:8px;right:8px;padding:2px;gap:1px;}",
+        "#preview-canvas.preview-mobile :where(.twin-lang-btn){padding:4px 7px;font-size:0.68rem;}",
+        "#preview-canvas.preview-mobile .twin-cockpit .twin-hint{top:8px;left:8px;transform:none;max-width:calc(100% - 118px);}",
+        "#preview-canvas.preview-mobile :where(.twin-hud-grid){grid-template-columns:1fr;}"
+      );
+    }
+    st.textContent = rules.join("\n");
     document.head.appendChild(st);
   }
 
@@ -1740,6 +1766,7 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
     var ctx = canvas.getContext("2d");
     var lang = getLang(cockpit);
     var sceneIdx = parseInt(cockpit.getAttribute("data-scene-idx") || "0", 10) || 0;
+    var tabSwitched = false;
     var cam = (custom.scenes && custom.scenes[sceneIdx] && custom.scenes[sceneIdx].camera) || custom.camera || { yaw: -0.5, pitch: 0.46, zoom: 1.0 };
     var state = {
       yaw: cam.yaw,
@@ -1756,6 +1783,18 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       cssW: 600,
       cssH: 400
     };
+
+    function getCustomFsLabel(isOn) {
+      var tx = custom.i18n && (custom.i18n[lang] || custom.i18n.en);
+      if (tx) return isOn ? tx.exitFullscreen : tx.fullscreen;
+      var fsMap = {
+        zh: ["全屏查看", "退出全屏"],
+        en: ["Fullscreen", "Exit Fullscreen"],
+        id: ["Layar Penuh", "Keluar Layar Penuh"]
+      };
+      var pair = fsMap[lang] || fsMap.en;
+      return isOn ? pair[1] : pair[0];
+    }
 
     function resizeCanvas() {
       var wrap = canvas.parentElement;
@@ -1781,6 +1820,86 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       var rBox = cockpit.querySelector(".twin-hud-right");
       if (lBox && hud.leftHtml) lBox.innerHTML = hud.leftHtml;
       if (rBox && hud.rightHtml) rBox.innerHTML = hud.rightHtml;
+    }
+
+    function applyCustomLanguage(nextLang) {
+      if (nextLang !== "zh" && nextLang !== "en" && nextLang !== "id") return;
+      if (nextLang === lang) return;
+      lang = nextLang;
+      cockpit.setAttribute("data-lang", lang);
+
+      cockpit.querySelectorAll("[data-twin-lang]").forEach(function (b) {
+        var active = b.getAttribute("data-twin-lang") === lang;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+
+      var tx = custom.i18n && (custom.i18n[lang] || custom.i18n.en);
+      if (tx) {
+        if (tx.canvasAria || tx.heading) {
+          canvas.setAttribute("aria-label", tx.canvasAria || tx.heading);
+        }
+        var hintEl = cockpit.querySelector(".twin-hint");
+        if (hintEl) hintEl.textContent = tx.hintBar;
+        var fsEl = cockpit.querySelector("[data-twin-fullscreen]");
+        if (fsEl) fsEl.textContent = getCustomFsLabel(cockpit.classList.contains("is-fullscreen"));
+
+        if (section) {
+          if (section.tagName === "SECTION" && tx.heading) {
+            section.setAttribute("aria-label", tx.heading);
+          }
+          var eyeEl = section.querySelector(".twin-top-row .eyebrow");
+          if (eyeEl) eyeEl.textContent = tx.eyebrow;
+
+          var titleEl = section.querySelector("[data-twin-title]");
+          if (titleEl) {
+            titleEl.textContent = (tabSwitched && tx.tabs && tx.tabs[sceneIdx]) ? tx.tabs[sceneIdx].title : tx.heading;
+          }
+          var subEl = section.querySelector("[data-twin-subtitle]");
+          if (subEl) subEl.textContent = tx.lead;
+
+          (tx.kpis || []).forEach(function (k, ki) {
+            var kEl = section.querySelector('[data-twin-kpi="' + ki + '"]');
+            if (kEl) {
+              var vEl = kEl.querySelector(".twin-kpi-val");
+              var lEl = kEl.querySelector(".twin-kpi-lbl");
+              if (vEl) vEl.textContent = k.num;
+              if (lEl) lEl.textContent = k.lbl;
+            }
+          });
+
+          var badgeRow = section.querySelector(".twin-badge-row");
+          if (badgeRow) {
+            var bHtml = '<span class="twin-badge">' + escHtml(tx.conceptBadge) + '</span>';
+            (tx.badges || []).forEach(function (b) {
+              bHtml += '<span class="badge badge--blue">' + escHtml(b) + '</span>';
+            });
+            badgeRow.innerHTML = bHtml;
+          }
+
+          var modeLblEl = section.querySelector(".twin-mode-bar-label");
+          if (modeLblEl) modeLblEl.textContent = tx.modeLabel;
+
+          var tabsEl = section.querySelector(".twin-tabs");
+          if (tabsEl && tx.heading) tabsEl.setAttribute("aria-label", tx.heading);
+
+          section.querySelectorAll("[data-twin-tab]").forEach(function (tb) {
+            var ti = parseInt(tb.getAttribute("data-twin-tab") || "0", 10) || 0;
+            var tObj = tx.tabs && tx.tabs[ti];
+            if (!tObj) return;
+            var kEl = tb.querySelector(".twin-tab-kicker");
+            var tEl = tb.querySelector(".twin-tab-title");
+            if (kEl) kEl.textContent = tObj.kicker;
+            if (tEl) tEl.textContent = tObj.title;
+          });
+
+          var noteEl = section.querySelector(".twin-note");
+          if (noteEl) noteEl.textContent = tx.note;
+        }
+      }
+
+      updateHud();
+      drawFrame();
     }
 
     function drawFrame() {
@@ -1894,6 +2013,12 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
     }, { passive: false });
 
     cockpit.addEventListener("click", function (e) {
+      var langBtn = e.target.closest("[data-twin-lang]");
+      if (langBtn) {
+        var nextLang = langBtn.getAttribute("data-twin-lang");
+        if (nextLang) applyCustomLanguage(nextLang);
+        return;
+      }
       var pickBtn = e.target.closest("[data-hotspot-select]");
       if (pickBtn) {
         var hid = pickBtn.getAttribute("data-hotspot-select");
@@ -1915,15 +2040,10 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
 
     var fsBtn = cockpit.querySelector("[data-twin-fullscreen]");
     if (fsBtn) {
-      var labelsFs = {
-        zh: ["全屏查看", "退出全屏"],
-        en: ["Fullscreen", "Exit Fullscreen"],
-        id: ["Layar Penuh", "Keluar Layar Penuh"]
-      }[lang];
       fsBtn.addEventListener("click", function () {
         var on = !cockpit.classList.contains("is-fullscreen");
         cockpit.classList.toggle("is-fullscreen", on);
-        fsBtn.textContent = on ? labelsFs[1] : labelsFs[0];
+        fsBtn.textContent = getCustomFsLabel(on);
         setTimeout(resizeCanvas, 30);
       });
     }
@@ -1934,6 +2054,7 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
           var nextIdx = parseInt(tabBtn.getAttribute("data-twin-tab") || "0", 10) || 0;
           if (nextIdx === sceneIdx) return;
           sceneIdx = nextIdx;
+          tabSwitched = true;
           cockpit.setAttribute("data-scene-idx", String(sceneIdx));
 
           section.querySelectorAll("[data-twin-tab]").forEach(function (b) {
@@ -1991,6 +2112,59 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
     resizeCanvas();
   }
 
+  function renderRingCircleJs(pct, color, label, sub, displayText) {
+    var pctClamped = Math.max(0, Math.min(100, parseInt(pct, 10) || 0));
+    var grad = "conic-gradient(" + escHtml(color) + " " + pctClamped + "%, rgba(110, 185, 255, 0.16) 0)";
+    var valText = (displayText !== null && displayText !== undefined) ? String(displayText) : (pctClamped + "%");
+    var compactCls = (displayText !== null && displayText !== undefined && valText.length >= 5) ? " hud-ring-val--compact" : "";
+    return '<div class="hud-ring">' +
+      '<div class="hud-ring-circle" style="background:' + grad + ';">' +
+        '<span class="hud-ring-val' + compactCls + '">' + escHtml(valText) + '</span>' +
+      '</div>' +
+      '<span class="hud-ring-lbl">' + escHtml(label) + '<br><small style="opacity:0.78">' + escHtml(sub) + '</small></span>' +
+    '</div>';
+  }
+
+  function renderEngSparkSvgJs(uid, planLbl, actLbl) {
+    return '<svg class="hud-spark-svg" viewBox="0 0 220 64" width="100%" height="64" aria-hidden="true">' +
+      '<defs>' +
+      '<linearGradient id="' + escHtml(uid) + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#38BDF8" stop-opacity="0.34"/>' +
+      '<stop offset="100%" stop-color="#38BDF8" stop-opacity="0.02"/>' +
+      '</linearGradient>' +
+      '</defs>' +
+      '<line x1="6" y1="16" x2="214" y2="16" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>' +
+      '<line x1="6" y1="34" x2="214" y2="34" stroke="rgba(148,163,184,0.16)" stroke-width="1"/>' +
+      '<line x1="6" y1="52" x2="214" y2="52" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>' +
+      '<polyline fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3" points="8,50 42,44 76,37 110,30 144,23 178,16 212,11"/>' +
+      '<polygon fill="url(#' + escHtml(uid) + ')" points="8,52 8,50 42,46 76,40 110,34 144,28 178,23 212,19 212,52"/>' +
+      '<polyline fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="8,50 42,46 76,40 110,34 144,28 178,23 212,19"/>' +
+      '<circle cx="212" cy="19" r="3.2" fill="#38BDF8"/>' +
+      '<text x="8" y="11" fill="#9BBAD6" font-size="8.5" font-family="ui-monospace, monospace">' + escHtml(planLbl) + '</text>' +
+      '<text x="118" y="11" fill="#38BDF8" font-size="8.5" font-family="ui-monospace, monospace">' + escHtml(actLbl) + '</text>' +
+      '</svg>';
+  }
+
+  function renderFac24hSvgJs(uid, unitLbl, valLbl) {
+    return '<svg class="hud-spark-svg" viewBox="0 0 220 66" width="100%" height="66" aria-hidden="true">' +
+      '<defs>' +
+      '<linearGradient id="' + escHtml(uid) + '" x1="0" y1="0" x2="0" y2="1">' +
+      '<stop offset="0%" stop-color="#22D3EE" stop-opacity="0.38"/>' +
+      '<stop offset="100%" stop-color="#22D3EE" stop-opacity="0.02"/>' +
+      '</linearGradient>' +
+      '</defs>' +
+      '<line x1="6" y1="16" x2="214" y2="16" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>' +
+      '<line x1="6" y1="35" x2="214" y2="35" stroke="rgba(148,163,184,0.14)" stroke-width="1"/>' +
+      '<line x1="6" y1="54" x2="214" y2="54" stroke="rgba(148,163,184,0.22)" stroke-width="1"/>' +
+      '<polygon fill="url(#' + escHtml(uid) + ')" points="6,54 6,40 32,37 58,32 84,25 110,20 136,21 162,25 188,29 214,31 214,54"/>' +
+      '<polyline fill="none" stroke="#22D3EE" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="6,40 32,37 58,32 84,25 110,20 136,21 162,25 188,29 214,31"/>' +
+      '<circle cx="110" cy="20" r="2.8" fill="#22D3EE"/>' +
+      '<circle cx="214" cy="31" r="3.2" fill="#5DD61E"/>' +
+      '<text x="8" y="11" fill="#9BBAD6" font-size="8.5" font-family="ui-monospace, monospace">' + escHtml(unitLbl) + '</text>' +
+      '<text x="212" y="11" text-anchor="end" fill="#22D3EE" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">' + escHtml(valLbl) + '</text>' +
+      '</svg>';
+  }
+
   function bindCockpit(cockpit) {
     if (cockpit.dataset.twinBound === "1") return;
     cockpit.dataset.twinBound = "1";
@@ -2010,6 +2184,7 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
     }
     var ctx = canvas.getContext("2d");
 
+    var uidSeed = ++uidCounter;
     var lang = getLang(cockpit);
     var sceneIdx = parseInt(cockpit.getAttribute("data-scene-idx") || "0", 10) || 0;
     var sceneCfg = DATA[demoKey].scenes[sceneIdx];
@@ -2030,6 +2205,18 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       cssH: 400
     };
 
+    function getCoreFsLabel(isOn) {
+      var i18n = TWIN_I18N[demoKey] && (TWIN_I18N[demoKey][lang] || TWIN_I18N[demoKey].en);
+      if (i18n) return isOn ? i18n.exitFullscreen : i18n.fullscreen;
+      var fsMap = {
+        zh: ["全屏查看", "退出全屏"],
+        en: ["Fullscreen", "Exit Fullscreen"],
+        id: ["Layar Penuh", "Keluar Layar Penuh"]
+      };
+      var pair = fsMap[lang] || fsMap.en;
+      return isOn ? pair[1] : pair[0];
+    }
+
     function resizeCanvas() {
       var wrap = canvas.parentElement;
       if (!wrap) return;
@@ -2043,6 +2230,191 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
         canvas.height = Math.round(h * dpr);
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawFrame();
+    }
+
+    function renderCoreHudPanels(i18n) {
+      if (!i18n) return;
+      var hl = i18n.hudLeft;
+      var hr = i18n.hudRight;
+      var lBox = cockpit.querySelector(".twin-hud-left");
+      var rBox = cockpit.querySelector(".twin-hud-right");
+
+      var ovHtml = (hl.overview || []).map(function (kv) {
+        return '<div class="hud-stat"><span class="hud-stat-lbl">' + escHtml(kv[0]) + '</span><span class="hud-stat-val">' + escHtml(kv[1]) + '</span></div>';
+      }).join("");
+
+      if (demoKey === "engineering") {
+        if (lBox) {
+          var selHtml = (hl.selectedRows || []).map(function (kv) {
+            return '<div class="hud-kv-row"><span>' + escHtml(kv[0]) + '</span><strong>' + escHtml(kv[1]) + '</strong></div>';
+          }).join("");
+          var weldHtml = (hl.weldRows || []).map(function (kv) {
+            return '<div class="hud-kv-row"><span>' + escHtml(kv[0]) + '</span><strong>' + escHtml(kv[1]) + '</strong></div>';
+          }).join("");
+          lBox.innerHTML =
+            '<div class="hud-sec-title"><span>' + escHtml(hl.overviewTitle) + '</span><span class="hud-live-sub">' + escHtml(hl.overviewSub) + '</span></div>' +
+            '<div class="hud-kv-grid">' + ovHtml + '</div>' +
+            '<div data-hud-selected>' +
+              '<div class="hud-sec-title"><span>' + escHtml(hl.selectedTitle) + '</span><span class="hud-chip">' + escHtml(hl.selectedBadge) + '</span></div>' +
+              '<div class="hud-sel-name">' + escHtml(hl.selectedName) + '</div>' +
+              '<div class="hud-kv-list">' + selHtml + '</div>' +
+            '</div>' +
+            '<div data-hud-trace>' +
+              '<div class="hud-sec-title"><span>' + escHtml(hl.weldTitle) + '</span></div>' +
+              '<div class="hud-kv-list">' + weldHtml + '</div>' +
+            '</div>';
+        }
+        if (rBox) {
+          var alertsHtml = (hr.alerts || []).map(function (al) {
+            return '<div class="hud-status-' + (al[0] === "warn" ? "warn" : "ok") + '">' + escHtml(al[1]) + '</div>';
+          }).join("");
+          var ringsHtml = (hr.rings || []).map(function (r) {
+            return renderRingCircleJs(r[0], r[1], r[2], r[3], r.length > 4 ? r[4] : null);
+          }).join("");
+          var sparkSvg = renderEngSparkSvgJs("eng-spark-" + lang + "-" + uidSeed, hr.sparkPlan, hr.sparkAct);
+          rBox.innerHTML =
+            '<div data-hud-progress>' +
+              '<div class="hud-sec-title"><span>' + escHtml(hr.progTitle) + '</span><span>' + escHtml(hr.progBadge) + '</span></div>' +
+              '<div class="hud-kpi-big"><strong class="hud-kpi-val">' + escHtml(hr.progStat) + '</strong><span>' + escHtml(hr.progDesc) + '</span></div>' +
+              sparkSvg +
+            '</div>' +
+            '<div data-hud-alerts>' +
+              '<div class="hud-sec-title"><span>' + escHtml(hr.alertsTitle) + '</span></div>' +
+              '<div class="hud-alerts-stack">' + alertsHtml + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="hud-sec-title"><span>' + escHtml(hr.ringTitle) + '</span><span>' + escHtml(hr.ringRef) + '</span></div>' +
+              '<div class="hud-rings">' + ringsHtml + '</div>' +
+            '</div>';
+        }
+      } else {
+        if (lBox) {
+          var nirHtml = (hl.nirRows || []).map(function (kv) {
+            return '<div class="hud-kv-row"><span>' + escHtml(kv[0]) + '</span><strong>' + escHtml(kv[1]) + '</strong></div>';
+          }).join("");
+          var balHtml = (hl.balanceRows || []).map(function (kv) {
+            return '<div class="hud-kv-row"><span>' + escHtml(kv[0]) + '</span><strong>' + escHtml(kv[1]) + '</strong></div>';
+          }).join("");
+          lBox.innerHTML =
+            '<div class="hud-sec-title"><span>' + escHtml(hl.overviewTitle) + '</span><span class="hud-live-sub">' + escHtml(hl.overviewSub) + '</span></div>' +
+            '<div class="hud-kv-grid">' + ovHtml + '</div>' +
+            '<div data-hud-nir>' +
+              '<div class="hud-sec-title"><span>' + escHtml(hl.nirTitle) + '</span></div>' +
+              '<div class="hud-sel-name">' + escHtml(hl.nirUnit) + '</div>' +
+              '<div class="hud-kv-list">' + nirHtml + '</div>' +
+            '</div>' +
+            '<div data-hud-balance>' +
+              '<div class="hud-sec-title"><span>' + escHtml(hl.balanceTitle) + '</span><span>' + escHtml(hl.balanceBadge) + '</span></div>' +
+              '<div class="hud-kv-list">' + balHtml + '</div>' +
+            '</div>';
+        }
+        if (rBox) {
+          var solarHtml = (hr.solarCards || []).map(function (kv) {
+            return '<div class="hud-stat"><span class="hud-stat-lbl">' + escHtml(kv[0]) + '</span><span class="hud-stat-val" style="color:#FBBF24">' + escHtml(kv[1]) + '</span></div>';
+          }).join("");
+          var facRingsHtml = (hr.rings || []).map(function (r) {
+            return renderRingCircleJs(r[0], r[1], r[2], r[3], r.length > 4 ? r[4] : null);
+          }).join("");
+          var chart24h = renderFac24hSvgJs("fac-24h-" + lang + "-" + uidSeed, hr.chartUnit, hr.chartVal);
+          rBox.innerHTML =
+            '<div data-hud-output>' +
+              '<div class="hud-sec-title"><span>' + escHtml(hr.chartTitle) + '</span><span>' + escHtml(hr.chartBadge) + '</span></div>' +
+              chart24h +
+            '</div>' +
+            '<div data-hud-solar>' +
+              '<div class="hud-sec-title"><span>' + escHtml(hr.solarTitle) + '</span><span>' + escHtml(hr.solarBadge) + '</span></div>' +
+              '<div class="hud-kv-grid hud-solar-grid">' + solarHtml + '</div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="hud-sec-title"><span>' + escHtml(hr.ringRef) + '</span></div>' +
+              '<div class="hud-rings">' + facRingsHtml + '</div>' +
+            '</div>' +
+            '<div data-hud-alarm>' +
+              '<div class="hud-sec-title"><span>' + escHtml(hr.alarmTitle) + '</span></div>' +
+              '<div class="hud-status-warn" data-alarm-box><span data-alarm-msg>' + escHtml(hr.alarmMsg) + '</span></div>' +
+              '<button type="button" class="hud-teach-btn" data-twin-teach>' + escHtml(hr.teachBtn) + '</button>' +
+            '</div>';
+        }
+      }
+    }
+
+    function applyTwinLanguage(nextLang) {
+      if (nextLang !== "zh" && nextLang !== "en" && nextLang !== "id") return;
+      if (nextLang === lang) return;
+      lang = nextLang;
+      cockpit.setAttribute("data-lang", lang);
+
+      cockpit.querySelectorAll("[data-twin-lang]").forEach(function (b) {
+        var active = b.getAttribute("data-twin-lang") === lang;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+
+      var i18n = TWIN_I18N[demoKey] && (TWIN_I18N[demoKey][lang] || TWIN_I18N[demoKey].en);
+      if (i18n) {
+        var hintEl = cockpit.querySelector(".twin-hint");
+        if (hintEl) hintEl.textContent = i18n.hint;
+        var rstEl = cockpit.querySelector("[data-twin-reset]");
+        if (rstEl) rstEl.textContent = i18n.resetView;
+        var fsEl = cockpit.querySelector("[data-twin-fullscreen]");
+        if (fsEl) fsEl.textContent = getCoreFsLabel(cockpit.classList.contains("is-fullscreen"));
+
+        if (section) {
+          if (section.tagName === "SECTION" && i18n.sectionAria) {
+            section.setAttribute("aria-label", i18n.sectionAria);
+          }
+          var eyeEl = section.querySelector(".twin-top-row .eyebrow");
+          if (eyeEl) eyeEl.textContent = i18n.eyebrow;
+
+          var tabData = (i18n.tabs && i18n.tabs[sceneIdx]) || null;
+          var sc = DATA[demoKey].scenes[sceneIdx];
+          var scTab = sc && sc.tabs ? (sc.tabs[lang] || sc.tabs.en) : null;
+          var titleTxt = tabData ? tabData.title : (scTab ? scTab.title : "");
+          var subTxt = tabData ? tabData.subtitle : (scTab ? scTab.sub : "");
+          var kpisArr = tabData ? tabData.kpis : (scTab ? scTab.kpis : []);
+
+          var titleEl = section.querySelector("[data-twin-title]");
+          var subEl = section.querySelector("[data-twin-subtitle]");
+          if (titleEl && titleTxt) titleEl.textContent = titleTxt;
+          if (subEl && subTxt) subEl.textContent = subTxt;
+          kpisArr.forEach(function (k, ki) {
+            var kEl = section.querySelector('[data-twin-kpi="' + ki + '"]');
+            if (kEl) {
+              var nEl = kEl.querySelector(".twin-kpi-val");
+              var lEl = kEl.querySelector(".twin-kpi-lbl");
+              if (nEl) nEl.textContent = k[0];
+              if (lEl) lEl.textContent = k[1];
+            }
+          });
+
+          var badgeEl = section.querySelector(".twin-badge-row .twin-badge");
+          if (badgeEl) badgeEl.textContent = i18n.conceptBadge;
+
+          var modeLblEl = section.querySelector(".twin-mode-bar-label");
+          if (modeLblEl) modeLblEl.textContent = i18n.modeLabel;
+
+          var tabsListEl = section.querySelector(".twin-tabs");
+          if (tabsListEl && i18n.sectionAria) tabsListEl.setAttribute("aria-label", i18n.sectionAria);
+
+          section.querySelectorAll("[data-twin-tab]").forEach(function (tb) {
+            var ti = parseInt(tb.getAttribute("data-twin-tab") || "0", 10) || 0;
+            var tItem = i18n.tabs && i18n.tabs[ti];
+            if (!tItem) return;
+            var kSpan = tb.querySelector(".twin-tab-kicker");
+            var tSpan = tb.querySelector(".twin-tab-title");
+            if (kSpan) kSpan.textContent = tItem.badge;
+            if (tSpan) tSpan.textContent = tItem.title;
+          });
+
+          var noteEl = section.querySelector(".twin-note");
+          if (noteEl) noteEl.textContent = i18n.note;
+        }
+
+        renderCoreHudPanels(i18n);
+      }
+
+      updateHud();
       drawFrame();
     }
 
@@ -2348,26 +2720,27 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       });
     }
 
-    var teachBtn = cockpit.querySelector("[data-twin-teach]");
-    if (teachBtn) {
-      teachBtn.addEventListener("click", function () {
+    cockpit.addEventListener("click", function (e) {
+      var langEl = e.target.closest("[data-twin-lang]");
+      if (langEl) {
+        var nextLang = langEl.getAttribute("data-twin-lang");
+        if (nextLang) applyTwinLanguage(nextLang);
+        return;
+      }
+      var teachEl = e.target.closest("[data-twin-teach]");
+      if (teachEl) {
         state.taught = true;
         updateHud();
         drawFrame();
-      });
-    }
+      }
+    });
 
     var fsBtn = cockpit.querySelector("[data-twin-fullscreen]");
     if (fsBtn) {
-      var labelsFs = {
-        zh: ["全屏查看", "退出全屏"],
-        en: ["Fullscreen", "Exit Fullscreen"],
-        id: ["Layar Penuh", "Keluar Layar Penuh"]
-      }[lang];
       fsBtn.addEventListener("click", function () {
         var on = !cockpit.classList.contains("is-fullscreen");
         cockpit.classList.toggle("is-fullscreen", on);
-        fsBtn.textContent = on ? labelsFs[1] : labelsFs[0];
+        fsBtn.textContent = getCoreFsLabel(on);
         setTimeout(resizeCanvas, 30);
       });
     }
@@ -2387,12 +2760,16 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
           });
 
           var sc = DATA[demoKey].scenes[sceneIdx];
+          var i18nTab = TWIN_I18N[demoKey] && TWIN_I18N[demoKey][lang] && TWIN_I18N[demoKey][lang].tabs && TWIN_I18N[demoKey][lang].tabs[sceneIdx];
           var txt = sc.tabs[lang] || sc.tabs.en;
+          var titleTxt = i18nTab ? i18nTab.title : txt.title;
+          var subTxt = i18nTab ? i18nTab.subtitle : txt.sub;
+          var kpisArr = i18nTab ? i18nTab.kpis : txt.kpis;
           var titleEl = section.querySelector("[data-twin-title]");
           var subEl = section.querySelector("[data-twin-subtitle]");
-          if (titleEl) titleEl.textContent = txt.title;
-          if (subEl) subEl.textContent = txt.sub;
-          txt.kpis.forEach(function (k, ki) {
+          if (titleEl) titleEl.textContent = titleTxt;
+          if (subEl) subEl.textContent = subTxt;
+          kpisArr.forEach(function (k, ki) {
             var kEl = section.querySelector('[data-twin-kpi="' + ki + '"]');
             if (kEl) {
               var nEl = kEl.querySelector(".twin-kpi-val");
@@ -2491,8 +2868,10 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
   var BREAKER_SWING = 35;
   var CIF_FREIGHT = 28;
 
+  var DAILY_90 = [{"date":"2026-09-14","kpbn_idr":15820,"kpbn_delta":-35,"kpbn_status":"成交","fob_usd":985.72,"gapki_usd":980.72,"netback_usd":980.72,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-15","kpbn_idr":15770,"kpbn_delta":-50,"kpbn_status":"成交","fob_usd":982.61,"gapki_usd":977.61,"netback_usd":977.61,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-16","kpbn_idr":15730,"kpbn_delta":-40,"kpbn_status":"成交","fob_usd":980.12,"gapki_usd":975.12,"netback_usd":975.12,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-17","kpbn_idr":15765,"kpbn_delta":35,"kpbn_status":"成交","fob_usd":982.3,"gapki_usd":977.3,"netback_usd":977.3,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-18","kpbn_idr":15710,"kpbn_delta":-55,"kpbn_status":"成交","fob_usd":978.87,"gapki_usd":973.87,"netback_usd":973.87,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-19","kpbn_idr":15695,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":977.94,"gapki_usd":972.94,"netback_usd":972.94,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-20","kpbn_idr":15680,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":977.0,"gapki_usd":972.0,"netback_usd":972.0,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-21","kpbn_idr":15620,"kpbn_delta":-60,"kpbn_status":"WD","fob_usd":973.26,"gapki_usd":968.26,"netback_usd":968.26,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-22","kpbn_idr":15560,"kpbn_delta":-60,"kpbn_status":"成交","fob_usd":969.52,"gapki_usd":964.52,"netback_usd":964.52,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-23","kpbn_idr":15590,"kpbn_delta":30,"kpbn_status":"成交","fob_usd":971.39,"gapki_usd":966.39,"netback_usd":966.39,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-24","kpbn_idr":15535,"kpbn_delta":-55,"kpbn_status":"成交","fob_usd":967.97,"gapki_usd":962.97,"netback_usd":962.97,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-25","kpbn_idr":15480,"kpbn_delta":-55,"kpbn_status":"WD","fob_usd":964.54,"gapki_usd":959.54,"netback_usd":959.54,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-26","kpbn_idr":15465,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":963.61,"gapki_usd":958.61,"netback_usd":958.61,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-27","kpbn_idr":15450,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":962.67,"gapki_usd":957.67,"netback_usd":957.67,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-28","kpbn_idr":15410,"kpbn_delta":-40,"kpbn_status":"成交","fob_usd":960.18,"gapki_usd":955.18,"netback_usd":955.18,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-29","kpbn_idr":15360,"kpbn_delta":-50,"kpbn_status":"成交","fob_usd":957.06,"gapki_usd":952.06,"netback_usd":952.06,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-09-30","kpbn_idr":15325,"kpbn_delta":-35,"kpbn_status":"成交","fob_usd":954.88,"gapki_usd":949.88,"netback_usd":949.88,"hr_usd":1007.51,"bk_usd":148.0,"pe_usd":125.94},{"date":"2026-10-01","kpbn_idr":15355,"kpbn_delta":30,"kpbn_status":"成交","fob_usd":956.75,"gapki_usd":951.75,"netback_usd":951.75,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-02","kpbn_idr":15290,"kpbn_delta":-65,"kpbn_status":"成交","fob_usd":952.7,"gapki_usd":947.7,"netback_usd":947.7,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-03","kpbn_idr":15275,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":951.77,"gapki_usd":946.77,"netback_usd":946.77,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-04","kpbn_idr":15260,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":950.83,"gapki_usd":945.83,"netback_usd":945.83,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-05","kpbn_idr":15215,"kpbn_delta":-45,"kpbn_status":"WD","fob_usd":948.03,"gapki_usd":943.03,"netback_usd":943.03,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-06","kpbn_idr":15170,"kpbn_delta":-45,"kpbn_status":"成交","fob_usd":945.22,"gapki_usd":940.22,"netback_usd":940.22,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-07","kpbn_idr":15205,"kpbn_delta":35,"kpbn_status":"成交","fob_usd":947.4,"gapki_usd":942.4,"netback_usd":942.4,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-08","kpbn_idr":15160,"kpbn_delta":-45,"kpbn_status":"成交","fob_usd":944.6,"gapki_usd":939.6,"netback_usd":939.6,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-09","kpbn_idr":15115,"kpbn_delta":-45,"kpbn_status":"WD","fob_usd":941.8,"gapki_usd":936.8,"netback_usd":936.8,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-10","kpbn_idr":15100,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":940.86,"gapki_usd":935.86,"netback_usd":935.86,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-11","kpbn_idr":15085,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":939.93,"gapki_usd":934.93,"netback_usd":934.93,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-12","kpbn_idr":15045,"kpbn_delta":-40,"kpbn_status":"成交","fob_usd":937.44,"gapki_usd":932.44,"netback_usd":932.44,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-13","kpbn_idr":15010,"kpbn_delta":-35,"kpbn_status":"成交","fob_usd":935.25,"gapki_usd":930.25,"netback_usd":930.25,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-14","kpbn_idr":15030,"kpbn_delta":20,"kpbn_status":"成交","fob_usd":936.5,"gapki_usd":931.5,"netback_usd":931.5,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-15","kpbn_idr":14980,"kpbn_delta":-50,"kpbn_status":"WD","fob_usd":933.39,"gapki_usd":928.39,"netback_usd":928.39,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-16","kpbn_idr":14935,"kpbn_delta":-45,"kpbn_status":"成交","fob_usd":930.58,"gapki_usd":925.58,"netback_usd":925.58,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-17","kpbn_idr":14920,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":929.65,"gapki_usd":924.65,"netback_usd":924.65,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-18","kpbn_idr":14905,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":928.71,"gapki_usd":923.71,"netback_usd":923.71,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-19","kpbn_idr":14870,"kpbn_delta":-35,"kpbn_status":"成交","fob_usd":926.53,"gapki_usd":921.53,"netback_usd":921.53,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-20","kpbn_idr":14840,"kpbn_delta":-30,"kpbn_status":"成交","fob_usd":924.66,"gapki_usd":919.66,"netback_usd":919.66,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-21","kpbn_idr":14885,"kpbn_delta":45,"kpbn_status":"成交","fob_usd":927.47,"gapki_usd":922.47,"netback_usd":922.47,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-22","kpbn_idr":14910,"kpbn_delta":25,"kpbn_status":"成交","fob_usd":929.02,"gapki_usd":924.02,"netback_usd":924.02,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-23","kpbn_idr":14855,"kpbn_delta":-55,"kpbn_status":"WD","fob_usd":925.6,"gapki_usd":920.6,"netback_usd":920.6,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-24","kpbn_idr":14840,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":924.66,"gapki_usd":919.66,"netback_usd":919.66,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-25","kpbn_idr":14825,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":923.73,"gapki_usd":918.73,"netback_usd":918.73,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-26","kpbn_idr":14790,"kpbn_delta":-35,"kpbn_status":"成交","fob_usd":921.55,"gapki_usd":916.55,"netback_usd":916.55,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-27","kpbn_idr":14750,"kpbn_delta":-40,"kpbn_status":"成交","fob_usd":919.05,"gapki_usd":914.05,"netback_usd":914.05,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-28","kpbn_idr":14780,"kpbn_delta":30,"kpbn_status":"成交","fob_usd":920.92,"gapki_usd":915.92,"netback_usd":915.92,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-29","kpbn_idr":14730,"kpbn_delta":-50,"kpbn_status":"WD","fob_usd":917.81,"gapki_usd":912.81,"netback_usd":912.81,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-30","kpbn_idr":14695,"kpbn_delta":-35,"kpbn_status":"成交","fob_usd":915.63,"gapki_usd":910.63,"netback_usd":910.63,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-10-31","kpbn_idr":14680,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":914.69,"gapki_usd":909.69,"netback_usd":909.69,"hr_usd":1042.15,"bk_usd":178.0,"pe_usd":130.27},{"date":"2026-11-01","kpbn_idr":14665,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":913.76,"gapki_usd":908.76,"netback_usd":908.76,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-02","kpbn_idr":14620,"kpbn_delta":-45,"kpbn_status":"成交","fob_usd":910.95,"gapki_usd":905.95,"netback_usd":905.95,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-03","kpbn_idr":14585,"kpbn_delta":-35,"kpbn_status":"成交","fob_usd":908.77,"gapki_usd":903.77,"netback_usd":903.77,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-04","kpbn_idr":14615,"kpbn_delta":30,"kpbn_status":"成交","fob_usd":910.64,"gapki_usd":905.64,"netback_usd":905.64,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-05","kpbn_idr":14570,"kpbn_delta":-45,"kpbn_status":"WD","fob_usd":907.84,"gapki_usd":902.84,"netback_usd":902.84,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-06","kpbn_idr":14530,"kpbn_delta":-40,"kpbn_status":"成交","fob_usd":905.35,"gapki_usd":900.35,"netback_usd":900.35,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-07","kpbn_idr":14515,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":904.41,"gapki_usd":899.41,"netback_usd":899.41,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-08","kpbn_idr":14500,"kpbn_delta":-15,"kpbn_status":"WD","fob_usd":903.48,"gapki_usd":898.48,"netback_usd":898.48,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-09","kpbn_idr":14475,"kpbn_delta":-25,"kpbn_status":"WD","fob_usd":901.92,"gapki_usd":896.92,"netback_usd":896.92,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-10","kpbn_idr":14450,"kpbn_delta":-25,"kpbn_status":"成交","fob_usd":900.36,"gapki_usd":895.36,"netback_usd":895.36,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-11","kpbn_idr":14470,"kpbn_delta":20,"kpbn_status":"成交","fob_usd":901.61,"gapki_usd":896.61,"netback_usd":896.61,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-12","kpbn_idr":14440,"kpbn_delta":-30,"kpbn_status":"成交","fob_usd":899.74,"gapki_usd":894.74,"netback_usd":894.74,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-13","kpbn_idr":14385,"kpbn_delta":-55,"kpbn_status":"WD","fob_usd":896.31,"gapki_usd":891.31,"netback_usd":891.31,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-14","kpbn_idr":14355,"kpbn_delta":-30,"kpbn_status":"WD","fob_usd":894.44,"gapki_usd":889.44,"netback_usd":889.44,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-15","kpbn_idr":14330,"kpbn_delta":-25,"kpbn_status":"WD","fob_usd":892.88,"gapki_usd":887.88,"netback_usd":887.88,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-16","kpbn_idr":14295,"kpbn_delta":-35,"kpbn_status":"成交","fob_usd":890.7,"gapki_usd":885.7,"netback_usd":885.7,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-17","kpbn_idr":14245,"kpbn_delta":-50,"kpbn_status":"成交","fob_usd":887.59,"gapki_usd":882.59,"netback_usd":882.59,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-18","kpbn_idr":14190,"kpbn_delta":-55,"kpbn_status":"成交","fob_usd":884.16,"gapki_usd":879.16,"netback_usd":879.16,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-19","kpbn_idr":14100,"kpbn_delta":-90,"kpbn_status":"WD","fob_usd":878.55,"gapki_usd":873.55,"netback_usd":873.55,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-20","kpbn_idr":14025,"kpbn_delta":-75,"kpbn_status":"WD","fob_usd":873.88,"gapki_usd":868.88,"netback_usd":868.88,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-21","kpbn_idr":13980,"kpbn_delta":-45,"kpbn_status":"WD","fob_usd":871.08,"gapki_usd":866.08,"netback_usd":866.08,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-22","kpbn_idr":13950,"kpbn_delta":-30,"kpbn_status":"WD","fob_usd":869.21,"gapki_usd":864.21,"netback_usd":864.21,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-23","kpbn_idr":13895,"kpbn_delta":-55,"kpbn_status":"成交","fob_usd":865.78,"gapki_usd":860.78,"netback_usd":860.78,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-24","kpbn_idr":13820,"kpbn_delta":-75,"kpbn_status":"WD","fob_usd":861.11,"gapki_usd":856.11,"netback_usd":856.11,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-25","kpbn_idr":13785,"kpbn_delta":-35,"kpbn_status":"成交","fob_usd":858.93,"gapki_usd":853.93,"netback_usd":853.93,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-26","kpbn_idr":13739,"kpbn_delta":-46,"kpbn_status":"WD","fob_usd":856.06,"gapki_usd":851.06,"netback_usd":851.06,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-27","kpbn_idr":14008,"kpbn_delta":269,"kpbn_status":"成交","fob_usd":872.82,"gapki_usd":867.82,"netback_usd":867.82,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-28","kpbn_idr":14035,"kpbn_delta":27,"kpbn_status":"WD","fob_usd":874.5,"gapki_usd":869.5,"netback_usd":869.5,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-29","kpbn_idr":14062,"kpbn_delta":27,"kpbn_status":"WD","fob_usd":876.19,"gapki_usd":871.19,"netback_usd":871.19,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-11-30","kpbn_idr":14088,"kpbn_delta":26,"kpbn_status":"成交","fob_usd":877.81,"gapki_usd":872.81,"netback_usd":872.81,"hr_usd":978.9,"bk_usd":124.0,"pe_usd":122.36},{"date":"2026-12-01","kpbn_idr":14165,"kpbn_delta":77,"kpbn_status":"成交","fob_usd":882.6,"gapki_usd":877.6,"netback_usd":877.6,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9},{"date":"2026-12-02","kpbn_idr":14235,"kpbn_delta":70,"kpbn_status":"成交","fob_usd":886.97,"gapki_usd":881.97,"netback_usd":881.97,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9},{"date":"2026-12-03","kpbn_idr":14300,"kpbn_delta":65,"kpbn_status":"成交","fob_usd":891.02,"gapki_usd":886.02,"netback_usd":886.02,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9},{"date":"2026-12-04","kpbn_idr":14350,"kpbn_delta":50,"kpbn_status":"成交","fob_usd":894.13,"gapki_usd":889.13,"netback_usd":889.13,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9},{"date":"2026-12-05","kpbn_idr":14360,"kpbn_delta":10,"kpbn_status":"WD","fob_usd":894.75,"gapki_usd":889.75,"netback_usd":889.75,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9},{"date":"2026-12-06","kpbn_idr":14368,"kpbn_delta":8,"kpbn_status":"WD","fob_usd":895.25,"gapki_usd":890.25,"netback_usd":890.25,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9},{"date":"2026-12-07","kpbn_idr":14375,"kpbn_delta":7,"kpbn_status":"成交","fob_usd":895.69,"gapki_usd":890.69,"netback_usd":890.69,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9},{"date":"2026-12-08","kpbn_idr":14108,"kpbn_delta":-267,"kpbn_status":"WD","fob_usd":879.05,"gapki_usd":874.05,"netback_usd":874.05,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9},{"date":"2026-12-09","kpbn_idr":14188,"kpbn_delta":80,"kpbn_status":"成交","fob_usd":884.04,"gapki_usd":879.04,"netback_usd":879.04,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9},{"date":"2026-12-10","kpbn_idr":14320,"kpbn_delta":132,"kpbn_status":"成交","fob_usd":892.26,"gapki_usd":887.26,"netback_usd":887.26,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9},{"date":"2026-12-11","kpbn_idr":14360,"kpbn_delta":40,"kpbn_status":"成交","fob_usd":894.75,"gapki_usd":889.75,"netback_usd":889.75,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9},{"date":"2026-12-12","kpbn_idr":14380,"kpbn_delta":20,"kpbn_status":"成交","fob_usd":896.0,"gapki_usd":891.0,"netback_usd":891.0,"hr_usd":951.18,"bk_usd":124.0,"pe_usd":118.9}];
+
   var COMMODITIES = {
-    cpo:  { anchor: 892, netback: 888, costs: [620, 95, 75, 52], baseMargin: 46, lo: 7, hi: 13 },
+    cpo:  { anchor: 896, netback: 891, costs: [620, 95, 75, 52], baseMargin: 46, lo: 7, hi: 13 },
     pome: { anchor: 778, netback: 772, costs: [515, 88, 72, 49], baseMargin: 48, lo: 8, hi: 12 },
     pfad: { anchor: 835, netback: 830, costs: [565, 90, 74, 51], baseMargin: 47, lo: 8, hi: 12 },
     uco:  { anchor: 968, netback: 962, costs: [685, 96, 78, 56], baseMargin: 48, lo: 10, hi: 14 },
@@ -2515,6 +2894,16 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       port: { dumai: "Dumai 杜迈港", belawan: "Belawan 勿拉湾港", balikpapan: "Balikpapan 巴厘巴板港", gresik: "Gresik 锦石港" },
       qty:  { "500": "500 t", "1500": "1,500 t", "3000": "3,000 t" },
       freq: { spot: "单次现货", monthly: "月度滚动", annual: "年度长协" },
+      statusMatched: "成交",
+      statusWdShort: "WD",
+      statusWdNote: "WD 最高投标",
+      dateBadgeLatest: "收盘基准 · 2026-12-12",
+      dateBadgeHist: function (d) { return "正在查看 · " + d + " 收盘"; },
+      netbackLbl: "GAPKI / 离岸净价参考",
+      ledgerCountFmt: function (n) { return "共 " + n + " 天收盘记录"; },
+      chartAria: "近 30 天及 90 天 KPBN、主港 FOB 与 GAPKI 离岸逐日收盘对比走势图",
+      appliedPrefix: "历史收盘风控复盘：",
+      appliedClear: "恢复今日基准 (2026-12-12)",
       pubLabel: "公开市场参考区间",
       pubNotice: "仅公开市场参考区间，不含企业内部底价；正式报价请联系下方 WhatsApp 顾问",
       pubCif: "含模拟海运费 +$28/t",
@@ -2575,6 +2964,16 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       port: { dumai: "Dumai Port", belawan: "Belawan Port", balikpapan: "Balikpapan Port", gresik: "Gresik Port" },
       qty:  { "500": "500 t", "1500": "1,500 t", "3000": "3,000 t" },
       freq: { spot: "Single Spot Cargo", monthly: "Monthly Rolling", annual: "Annual Framework" },
+      statusMatched: "Traded",
+      statusWdShort: "WD",
+      statusWdNote: "WD Highest Bid",
+      dateBadgeLatest: "Closing Basis · 2026-12-12",
+      dateBadgeHist: function (d) { return "Inspecting · " + d + " Close"; },
+      netbackLbl: "GAPKI / Offshore Netback",
+      ledgerCountFmt: function (n) { return n + " Daily Closing Records"; },
+      chartAria: "30-day and 90-day daily closing comparison chart for KPBN, Main Port FOB, and GAPKI netback",
+      appliedPrefix: "Historical Close Risk Audit:",
+      appliedClear: "Reset to Latest (2026-12-12)",
       pubLabel: "Public Market Reference Range",
       pubNotice: "Public market reference range only, excluding internal floor costs; contact our WhatsApp advisor below for formal quotations",
       pubCif: "Includes simulated sea freight +$28/t",
@@ -2635,6 +3034,16 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       port: { dumai: "Pelabuhan Dumai", belawan: "Pelabuhan Belawan", balikpapan: "Pelabuhan Balikpapan", gresik: "Pelabuhan Gresik" },
       qty:  { "500": "500 t", "1500": "1,500 t", "3000": "3,000 t" },
       freq: { spot: "Spot Pesanan Tunggal", monthly: "Bulanan Bergulir", annual: "Kontrak Tahunan" },
+      statusMatched: "Terjadi",
+      statusWdShort: "WD",
+      statusWdNote: "WD Penawaran Tertinggi",
+      dateBadgeLatest: "Basis Penutupan · 2026-12-12",
+      dateBadgeHist: function (d) { return "Meninjau · Penutupan " + d; },
+      netbackLbl: "Acuan GAPKI / Netback",
+      ledgerCountFmt: function (n) { return n + " Catatan Penutupan Harian"; },
+      chartAria: "Grafik perbandingan penutupan harian 30 hari dan 90 hari untuk KPBN, FOB Utama, dan netback GAPKI",
+      appliedPrefix: "Audit Risiko Penutupan Historis:",
+      appliedClear: "Kembali ke Hari Ini (2026-12-12)",
       pubLabel: "Kisaran Referensi Pasar Publik",
       pubNotice: "Hanya kisaran referensi pasar publik tanpa harga dasar internal; hubungi penasihat WhatsApp di bawah untuk penawaran resmi",
       pubCif: "Termasuk simulasi ongkos kapal +$28/t",
@@ -2716,11 +3125,36 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
     return (neg ? "-" : "") + out;
   }
 
+  function fmtUsd2(v) {
+    var n = Math.round(Number(v) * 100);
+    var neg = n < 0;
+    var abs = Math.abs(n);
+    var whole = Math.floor(abs / 100);
+    var frac = abs - whole * 100;
+    var fracStr = frac < 10 ? "0" + frac : String(frac);
+    return (neg ? "-" : "") + fmtNum(whole) + "." + fracStr;
+  }
+
+  function fmtUsdCompact(v) {
+    var num = Number(v);
+    if (Math.abs(num - Math.round(num)) < 0.005) {
+      return fmtNum(Math.round(num));
+    }
+    return fmtUsd2(num);
+  }
+
   function fmtSigned(n) {
     var v = Math.round(n);
     if (v > 0) return "+$" + fmtNum(v);
     if (v < 0) return "-$" + fmtNum(Math.abs(v));
     return "$0";
+  }
+
+  function fmtSignedIdr(n) {
+    var v = Math.round(n);
+    if (v > 0) return "+IDR " + fmtNum(v) + "/kg";
+    if (v < 0) return "-IDR " + fmtNum(Math.abs(v)) + "/kg";
+    return "IDR 0/kg";
   }
 
   function pad2(n) {
@@ -2747,8 +3181,8 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
         portDelta: 0,
         cifFreight: 0,
         floor: 842,
-        anchor: 892,
-        netback: 888,
+        anchor: 896,
+        netback: 891,
         quote: 888,
         spread: 46,
         swing: 14
@@ -2796,10 +3230,15 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
     if (!board || board.dataset.pricingBound === "1") return;
     board.dataset.pricingBound = "1";
 
-    var lang = board.getAttribute("data-lang");
+    var lang = board.getAttribute("data-lang") || "en";
     var t = I18N[lang] || I18N.en;
 
     var state = {
+      chartRange: 30,
+      seriesMode: "both",
+      pinnedIdx: 29,
+      hoverIdx: null,
+      appliedDay: null,
       commodity: "cpo",
       port: "dumai",
       term: "FOB",
@@ -2818,6 +3257,26 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
     var viewBtns = board.querySelectorAll("[data-pricing-view]");
     var viewPanels = board.querySelectorAll("[data-pricing-panel]");
 
+    // Elements: View 1 Daily Closing Traceability
+    var boardDateBadge = board.querySelector("[data-board-date-badge]");
+    var marketCards = board.querySelectorAll("[data-market-card]");
+    var rangeBtns = board.querySelectorAll("[data-chart-range]");
+    var seriesBtns = board.querySelectorAll("[data-series-mode]");
+    var svgHost = board.querySelector("[data-chart-svg-host]");
+    var inspDateEl = board.querySelector("[data-insp-date]");
+    var inspKpbnEl = board.querySelector("[data-insp-kpbn]");
+    var inspFobEl = board.querySelector("[data-insp-fob]");
+    var inspNetbackEl = board.querySelector("[data-insp-netback]");
+    var inspHrEl = board.querySelector("[data-insp-hr]");
+    var applyDayBtn = board.querySelector("[data-apply-day-to-quote]");
+    var dayPrevBtn = board.querySelector("[data-day-prev]");
+    var dayNextBtn = board.querySelector("[data-day-next]");
+    var dayLatestBtn = board.querySelector("[data-day-latest]");
+    var daySlider = board.querySelector("[data-day-slider]");
+    var ledgerCountEl = board.querySelector("[data-ledger-count]");
+    var ledgerWrap = board.querySelector("[data-daily-ledger-wrap]");
+    var ledgerTbody = board.querySelector("[data-daily-ledger-tbody]");
+
     // Elements: Public Estimator
     var pubComm = board.querySelector("[data-pub-commodity]");
     var pubPort = board.querySelector("[data-pub-port]");
@@ -2826,6 +3285,7 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
     var pubRes = board.querySelector("[data-pub-result]");
 
     // Elements: Internal Risk Cockpit
+    var appliedDayBar = board.querySelector("[data-int-applied-day]");
     var presetBtns = board.querySelectorAll("[data-risk-preset]");
     var bannerEl = board.querySelector("[data-risk-banner]");
     var stepBtns = board.querySelectorAll("[data-cost-step]");
@@ -2871,6 +3331,467 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       });
     }
 
+    function getActiveSlice() {
+      if (state.chartRange >= 90) return DAILY_90;
+      return DAILY_90.slice(DAILY_90.length - 30);
+    }
+
+    function getDisplayIdx(slice) {
+      var idx = state.hoverIdx !== null ? state.hoverIdx : state.pinnedIdx;
+      if (idx < 0) idx = 0;
+      if (idx >= slice.length) idx = slice.length - 1;
+      return idx;
+    }
+
+    function buildChartSvgHtml(slice, activeIdx) {
+      var n = slice.length;
+      if (!n) return "";
+      var x0 = 56;
+      var x1 = 582;
+      var y0 = 26;
+      var y1 = 208;
+      var pw = x1 - x0;
+      var ph = y1 - y0;
+      var stepX = pw / Math.max(1, n - 1);
+
+      var kMin = n <= 35 ? 13500 : 13400;
+      var kMax = n <= 35 ? 14600 : 16000;
+      var kTicks = n <= 35 ? [14600, 14380, 14160, 13940, 13720, 13500] : [16000, 15480, 14960, 14440, 13920, 13400];
+      var uMin = n <= 35 ? 830 : 820;
+      var uMax = n <= 35 ? 925 : 1020;
+      var uTicks = n <= 35 ? [925, 906, 887, 868, 849, 830] : [1020, 980, 940, 900, 860, 820];
+      var xIdxs = n <= 35 ? [0, 6, 12, 18, 24, n - 1] : [0, 15, 30, 45, 60, 75, n - 1];
+
+      function mapX(i) {
+        return Math.round((x0 + i * stepX) * 10) / 10;
+      }
+      function mapYk(v) {
+        return Math.round((y0 + (kMax - v) * (ph / (kMax - kMin))) * 10) / 10;
+      }
+      function mapYu(v) {
+        return Math.round((y0 + (uMax - v) * (ph / (uMax - uMin))) * 10) / 10;
+      }
+
+      var showKpbn = state.seriesMode === "both" || state.seriesMode === "kpbn";
+      var showUsd = state.seriesMode === "both" || state.seriesMode === "usd";
+      var uid = "pricing-grad-" + lang + "-" + n;
+
+      var grid = "";
+      for (var gi = 0; gi < kTicks.length; gi++) {
+        var kt = kTicks[gi];
+        var ut = uTicks[gi];
+        var yy = mapYk(kt);
+        grid += '<line x1="' + x0 + '" y1="' + yy + '" x2="' + x1 + '" y2="' + yy + '" stroke="#D7E2EC" stroke-width="1" stroke-dasharray="4 4"/>';
+        if (showKpbn) {
+          grid += '<text x="50" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="end" fill="#0E6EC0" font-size="9.5" font-family="ui-monospace, monospace">' + fmtNum(kt) + "</text>";
+        }
+        if (showUsd) {
+          grid += '<text x="588" y="' + (yy + 3.5).toFixed(1) + '" text-anchor="start" fill="#15803D" font-size="9.5" font-family="ui-monospace, monospace">$' + fmtNum(ut) + "</text>";
+        }
+      }
+
+      var axisTitles = "";
+      if (showKpbn) {
+        axisTitles += '<text x="56" y="15" text-anchor="start" fill="#0E6EC0" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">KPBN (IDR/kg)</text>';
+      }
+      if (showUsd) {
+        axisTitles += '<text x="582" y="15" text-anchor="end" fill="#15803D" font-size="9.5" font-weight="700" font-family="ui-monospace, monospace">FOB / GAPKI (USD/t)</text>';
+      }
+
+      var xLabels = "";
+      var seenX = {};
+      for (var xi = 0; xi < xIdxs.length; xi++) {
+        var xIdx = xIdxs[xi];
+        if (xIdx >= 0 && xIdx < n && !seenX[xIdx]) {
+          seenX[xIdx] = true;
+          xLabels += '<text x="' + mapX(xIdx) + '" y="227" text-anchor="middle" fill="#586B7E" font-size="9.8" font-family="ui-monospace, monospace">' + escHtml(slice[xIdx].date.slice(5)) + "</text>";
+        }
+      }
+
+      var kPts = [];
+      var fPts = [];
+      var nPts = [];
+      var kPoly = [];
+      var fPoly = [];
+      var nPoly = [];
+      for (var i = 0; i < n; i++) {
+        var px = mapX(i);
+        var pyk = mapYk(slice[i].kpbn_idr);
+        var pyf = mapYu(slice[i].fob_usd);
+        var pyn = mapYu(slice[i].netback_usd);
+        kPts.push([px, pyk]);
+        fPts.push([px, pyf]);
+        nPts.push([px, pyn]);
+        kPoly.push(px + "," + pyk);
+        fPoly.push(px + "," + pyf);
+        nPoly.push(px + "," + pyn);
+      }
+
+      var dotR = n <= 35 ? "2.9" : "1.7";
+      var dotRSm = n <= 35 ? "2.4" : "1.4";
+      var seriesSvg = "";
+      if (showKpbn) {
+        var kArea = x0.toFixed(1) + "," + y1.toFixed(1) + " " + kPoly.join(" ") + " " + x1.toFixed(1) + "," + y1.toFixed(1);
+        var kDots = "";
+        for (var ki = 0; ki < kPts.length; ki++) {
+          kDots += '<circle cx="' + kPts[ki][0] + '" cy="' + kPts[ki][1] + '" r="' + dotR + '" fill="#FFFFFF" stroke="#0E8BE8" stroke-width="1.6" pointer-events="none"/>';
+        }
+        seriesSvg += '<polygon fill="url(#' + escHtml(uid) + ')" points="' + kArea + '" pointer-events="none"/>';
+        seriesSvg += '<polyline fill="none" stroke="#0E8BE8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="' + kPoly.join(" ") + '" pointer-events="none"/>';
+        seriesSvg += kDots;
+      }
+      if (showUsd) {
+        var fDots = "";
+        for (var fi = 0; fi < fPts.length; fi++) {
+          fDots += '<circle cx="' + fPts[fi][0] + '" cy="' + fPts[fi][1] + '" r="' + dotRSm + '" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.5" pointer-events="none"/>';
+        }
+        seriesSvg += '<polyline fill="none" stroke="#14B8A6" stroke-width="1.8" stroke-dasharray="5 3" stroke-linecap="round" stroke-linejoin="round" points="' + nPoly.join(" ") + '" pointer-events="none"/>';
+        seriesSvg += '<polyline fill="none" stroke="#16A34A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" points="' + fPoly.join(" ") + '" pointer-events="none"/>';
+        seriesSvg += fDots;
+      }
+
+      var ax = mapX(activeIdx);
+      var activeSvg = '<line data-chart-crosshair x1="' + ax + '" y1="' + y0 + '" x2="' + ax + '" y2="' + y1 + '" stroke="#0D2238" stroke-width="1.3" stroke-dasharray="3 3" pointer-events="none"/>';
+      if (showKpbn) {
+        activeSvg += '<circle data-chart-active-kpbn cx="' + ax + '" cy="' + kPts[activeIdx][1] + '" r="5.2" fill="#0E8BE8" stroke="#FFFFFF" stroke-width="2" pointer-events="none"/>';
+      }
+      if (showUsd) {
+        activeSvg += '<circle data-chart-active-fob cx="' + ax + '" cy="' + fPts[activeIdx][1] + '" r="4.6" fill="#16A34A" stroke="#FFFFFF" stroke-width="1.8" pointer-events="none"/>';
+        activeSvg += '<circle data-chart-active-netback cx="' + ax + '" cy="' + nPts[activeIdx][1] + '" r="4.1" fill="#14B8A6" stroke="#FFFFFF" stroke-width="1.6" pointer-events="none"/>';
+      }
+
+      var pillX = Math.max(x0 + 24, Math.min(x1 - 24, ax));
+      activeSvg += '<rect x="' + (pillX - 23).toFixed(1) + '" y="232" width="46" height="15" rx="4" fill="#0D2238" pointer-events="none"/>';
+      activeSvg += '<text x="' + pillX.toFixed(1) + '" y="242.5" text-anchor="middle" fill="#8BE053" font-size="9.2" font-weight="700" font-family="ui-monospace, monospace" pointer-events="none">' + escHtml(slice[activeIdx].date.slice(5)) + "</text>";
+
+      var sliceW = pw / n;
+      var slicesSvg = "";
+      for (var si = 0; si < n; si++) {
+        var cx = mapX(si);
+        var sx = Math.max(x0, cx - sliceW / 2);
+        var sw = Math.max(2, Math.min(x1, cx + sliceW / 2) - sx);
+        slicesSvg += '<rect class="pricing-day-slice" data-day-idx="' + si + '" data-date="' + escHtml(slice[si].date) + '" x="' + sx.toFixed(1) + '" y="' + y0 + '" width="' + sw.toFixed(1) + '" height="' + ph + '"/>';
+      }
+
+      return (
+        '<svg class="pricing-chart-svg" data-daily-svg viewBox="0 0 640 250" role="img" aria-label="' + escHtml(t.chartAria) + '">' +
+        "<defs>" +
+        '<linearGradient id="' + escHtml(uid) + '" x1="0" y1="0" x2="0" y2="1">' +
+        '<stop offset="0" stop-color="#0E8BE8" stop-opacity="0.20"/>' +
+        '<stop offset="1" stop-color="#0E8BE8" stop-opacity="0.01"/>' +
+        "</linearGradient>" +
+        "</defs>" +
+        '<rect x="' + x0 + '" y="' + y0 + '" width="' + pw + '" height="' + ph + '" rx="6" fill="#F8FBFE"/>' +
+        axisTitles +
+        grid +
+        '<line x1="' + x0 + '" y1="' + y1 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="#94A3B8" stroke-width="1.2"/>' +
+        seriesSvg +
+        activeSvg +
+        xLabels +
+        slicesSvg +
+        "</svg>"
+      );
+    }
+
+    function updateCardsAndInspector(day) {
+      if (!day) return;
+      var statusNote = day.kpbn_status === "成交" ? t.statusMatched : t.statusWdNote;
+      var statusShort = day.kpbn_status === "成交" ? t.statusMatched : t.statusWdShort;
+      var isLatest = day.date === DAILY_90[DAILY_90.length - 1].date;
+
+      if (boardDateBadge) {
+        boardDateBadge.textContent = isLatest ? t.dateBadgeLatest : t.dateBadgeHist(day.date);
+      }
+
+      if (inspDateEl) inspDateEl.textContent = day.date;
+      if (inspKpbnEl) {
+        inspKpbnEl.textContent = "IDR " + fmtNum(day.kpbn_idr) + " / kg (" + fmtSignedIdr(day.kpbn_delta) + " · " + statusNote + ")";
+      }
+      if (inspFobEl) inspFobEl.textContent = "USD " + fmtUsd2(day.fob_usd) + " / t";
+      if (inspNetbackEl) inspNetbackEl.textContent = "USD " + fmtUsd2(day.netback_usd) + " / t";
+      if (inspHrEl) {
+        inspHrEl.textContent = "HR $" + fmtUsd2(day.hr_usd) + "/t · BK $" + Math.round(day.bk_usd) + " + PE $" + fmtUsd2(day.pe_usd);
+      }
+
+      // Sync top 4 market cards
+      var kpbnTone = day.kpbn_delta > 0 ? "up" : (day.kpbn_delta < 0 ? "down" : "steady");
+      var cardDefs = [
+        { val: "IDR " + fmtNum(day.kpbn_idr) + " / kg", delta: fmtSignedIdr(day.kpbn_delta) + " · " + statusShort, tone: kpbnTone },
+        { val: "USD " + fmtUsdCompact(day.fob_usd) + " / t", delta: "Dumai / Belawan · " + day.date, tone: "band" },
+        { val: "USD " + fmtUsd2(day.hr_usd) + " / t", delta: "BK $" + Math.round(day.bk_usd) + " + PE $" + fmtUsd2(day.pe_usd) + " · " + day.date.slice(0, 7), tone: "steady" },
+        { val: "USD " + fmtUsdCompact(day.gapki_usd) + " / t", delta: t.netbackLbl + " · " + day.date, tone: "up" }
+      ];
+      for (var ci = 0; ci < marketCards.length && ci < cardDefs.length; ci++) {
+        var card = marketCards[ci];
+        var def = cardDefs[ci];
+        card.classList.remove("pricing-market-card--up", "pricing-market-card--down", "pricing-market-card--steady", "pricing-market-card--band");
+        card.classList.add("pricing-market-card--" + def.tone);
+        var valEl = card.querySelector("[data-card-val]");
+        var delEl = card.querySelector("[data-card-delta]");
+        if (valEl) valEl.textContent = def.val;
+        if (delEl) delEl.textContent = def.delta;
+      }
+    }
+
+    function renderLedgerTable(slice, activeIdx) {
+      if (!ledgerTbody) return;
+      if (ledgerCountEl) ledgerCountEl.textContent = t.ledgerCountFmt(slice.length);
+      var rowsHtml = "";
+      for (var ri = slice.length - 1; ri >= 0; ri--) {
+        var r = slice[ri];
+        var isSel = ri === activeIdx;
+        var d = r.kpbn_delta;
+        var dCls = d > 0 ? "daily-ledger-delta--up" : (d < 0 ? "daily-ledger-delta--down" : "daily-ledger-delta--flat");
+        var dTxt = d > 0 ? "+" + fmtNum(d) : (d < 0 ? "-" + fmtNum(Math.abs(d)) : "0");
+        var stCls = r.kpbn_status === "成交" ? "daily-ledger-badge-ok" : "daily-ledger-badge-wd";
+        var stLbl = r.kpbn_status === "成交" ? t.statusMatched : t.statusWdShort;
+        rowsHtml +=
+          '<tr class="pricing-snap-row' + (isSel ? " is-selected" : "") + '" data-ledger-row data-day-idx="' + ri + '" data-date="' + escHtml(r.date) + '" tabindex="0"' + (isSel ? ' aria-current="true"' : "") + ">" +
+          '<td class="pricing-snap-code">' + escHtml(r.date) + "</td>" +
+          '<td class="daily-ledger-num">IDR ' + fmtNum(r.kpbn_idr) + "</td>" +
+          '<td class="' + dCls + '">' + escHtml(dTxt) + "</td>" +
+          '<td><span class="' + stCls + '">' + escHtml(stLbl) + "</span></td>" +
+          '<td class="daily-ledger-num">USD ' + fmtUsd2(r.fob_usd) + "</td>" +
+          '<td class="daily-ledger-num">USD ' + fmtUsd2(r.gapki_usd) + "</td>" +
+          '<td class="daily-ledger-num">USD ' + fmtUsd2(r.hr_usd) + "</td>" +
+          "</tr>";
+      }
+      ledgerTbody.innerHTML = rowsHtml;
+    }
+
+    function updateLedgerHighlight(activeIdx, scrollWrap) {
+      if (!ledgerTbody) return;
+      var rows = ledgerTbody.querySelectorAll("[data-ledger-row]");
+      var activeRow = null;
+      for (var i = 0; i < rows.length; i++) {
+        var row = rows[i];
+        var idx = parseInt(row.getAttribute("data-day-idx"), 10);
+        var isSel = idx === activeIdx;
+        row.classList.toggle("is-selected", isSel);
+        if (isSel) {
+          row.setAttribute("aria-current", "true");
+          activeRow = row;
+        } else {
+          row.removeAttribute("aria-current");
+        }
+      }
+      if (scrollWrap && activeRow && ledgerWrap) {
+        var wrapTop = ledgerWrap.scrollTop;
+        var wrapH = ledgerWrap.clientHeight;
+        var rowTop = activeRow.offsetTop;
+        var rowH = activeRow.offsetHeight;
+        if (rowTop < wrapTop + 32) {
+          ledgerWrap.scrollTop = Math.max(0, rowTop - 34);
+        } else if (rowTop + rowH > wrapTop + wrapH) {
+          ledgerWrap.scrollTop = rowTop + rowH - wrapH + 8;
+        }
+      }
+    }
+
+    function updateToolbarButtons() {
+      for (var ri = 0; ri < rangeBtns.length; ri++) {
+        var rb = rangeBtns[ri];
+        var rVal = parseInt(rb.getAttribute("data-chart-range"), 10);
+        var act = rVal === state.chartRange;
+        rb.classList.toggle("is-active", act);
+        rb.setAttribute("aria-pressed", act ? "true" : "false");
+      }
+      for (var si = 0; si < seriesBtns.length; si++) {
+        var sb = seriesBtns[si];
+        var sVal = sb.getAttribute("data-series-mode");
+        var sAct = sVal === state.seriesMode;
+        sb.classList.toggle("is-active", sAct);
+        sb.setAttribute("aria-pressed", sAct ? "true" : "false");
+      }
+    }
+
+    function updateScrubber(slice) {
+      if (daySlider) {
+        daySlider.min = "0";
+        daySlider.max = String(slice.length - 1);
+        daySlider.value = String(state.pinnedIdx);
+      }
+      if (dayPrevBtn) dayPrevBtn.disabled = state.pinnedIdx <= 0;
+      if (dayNextBtn) dayNextBtn.disabled = state.pinnedIdx >= slice.length - 1;
+      if (dayLatestBtn) {
+        dayLatestBtn.classList.toggle("is-at-latest", state.pinnedIdx === slice.length - 1);
+      }
+    }
+
+    function renderDailyVisuals(rebuildLedger, scrollWrap) {
+      var slice = getActiveSlice();
+      if (state.pinnedIdx < 0) state.pinnedIdx = 0;
+      if (state.pinnedIdx >= slice.length) state.pinnedIdx = slice.length - 1;
+      var dispIdx = getDisplayIdx(slice);
+
+      updateToolbarButtons();
+      if (svgHost) {
+        svgHost.innerHTML = buildChartSvgHtml(slice, dispIdx);
+      }
+      updateCardsAndInspector(slice[dispIdx]);
+      updateScrubber(slice);
+      if (rebuildLedger) {
+        renderLedgerTable(slice, dispIdx);
+      } else {
+        updateLedgerHighlight(dispIdx, !!scrollWrap);
+      }
+    }
+
+    function pinDayIndex(idx, scrollLedger) {
+      var slice = getActiveSlice();
+      if (idx < 0) idx = 0;
+      if (idx >= slice.length) idx = slice.length - 1;
+      state.pinnedIdx = idx;
+      state.hoverIdx = null;
+      renderDailyVisuals(false, scrollLedger);
+    }
+
+    for (var rbi = 0; rbi < rangeBtns.length; rbi++) {
+      rangeBtns[rbi].addEventListener("click", function () {
+        var nextRange = parseInt(this.getAttribute("data-chart-range"), 10) || 30;
+        if (nextRange === state.chartRange) return;
+        var prevSlice = getActiveSlice();
+        var prevDate = prevSlice[state.pinnedIdx] ? prevSlice[state.pinnedIdx].date : DAILY_90[DAILY_90.length - 1].date;
+        state.chartRange = nextRange;
+        state.hoverIdx = null;
+        var nextSlice = getActiveSlice();
+        var matched = -1;
+        for (var k = 0; k < nextSlice.length; k++) {
+          if (nextSlice[k].date === prevDate) {
+            matched = k;
+            break;
+          }
+        }
+        state.pinnedIdx = matched >= 0 ? matched : nextSlice.length - 1;
+        renderDailyVisuals(true, true);
+      });
+    }
+
+    for (var sbi = 0; sbi < seriesBtns.length; sbi++) {
+      seriesBtns[sbi].addEventListener("click", function () {
+        var nextMode = this.getAttribute("data-series-mode") || "both";
+        if (nextMode === state.seriesMode) return;
+        state.seriesMode = nextMode;
+        renderDailyVisuals(false, false);
+      });
+    }
+
+    if (svgHost) {
+      svgHost.addEventListener("click", function (ev) {
+        var sliceEl = ev.target && ev.target.closest ? ev.target.closest("[data-day-idx]") : null;
+        if (sliceEl) {
+          var idx = parseInt(sliceEl.getAttribute("data-day-idx"), 10);
+          if (!isNaN(idx)) pinDayIndex(idx, true);
+          return;
+        }
+        var svgEl = svgHost.querySelector("[data-daily-svg]");
+        if (svgEl) {
+          var rect = svgEl.getBoundingClientRect();
+          if (rect.width > 0) {
+            var vbX = ((ev.clientX - rect.left) / rect.width) * 640;
+            var slice = getActiveSlice();
+            var rawIdx = Math.round(((vbX - 56) / (582 - 56)) * Math.max(1, slice.length - 1));
+            pinDayIndex(rawIdx, true);
+          }
+        }
+      });
+
+      svgHost.addEventListener("pointermove", function (ev) {
+        var slice = getActiveSlice();
+        var idx = null;
+        var sliceEl = ev.target && ev.target.closest ? ev.target.closest("[data-day-idx]") : null;
+        if (sliceEl) {
+          idx = parseInt(sliceEl.getAttribute("data-day-idx"), 10);
+        } else {
+          var svgEl = svgHost.querySelector("[data-daily-svg]");
+          if (svgEl) {
+            var rect = svgEl.getBoundingClientRect();
+            if (rect.width > 0) {
+              var vbX = ((ev.clientX - rect.left) / rect.width) * 640;
+              if (vbX >= 50 && vbX <= 590) {
+                idx = Math.round(((vbX - 56) / (582 - 56)) * Math.max(1, slice.length - 1));
+              }
+            }
+          }
+        }
+        if (idx !== null && !isNaN(idx)) {
+          if (idx < 0) idx = 0;
+          if (idx >= slice.length) idx = slice.length - 1;
+          if (state.hoverIdx !== idx) {
+            state.hoverIdx = idx;
+            renderDailyVisuals(false, false);
+          }
+        }
+      });
+
+      svgHost.addEventListener("mouseleave", function () {
+        if (state.hoverIdx !== null) {
+          state.hoverIdx = null;
+          renderDailyVisuals(false, false);
+        }
+      });
+    }
+
+    if (dayPrevBtn) {
+      dayPrevBtn.addEventListener("click", function () {
+        pinDayIndex(state.pinnedIdx - 1, true);
+      });
+    }
+    if (dayNextBtn) {
+      dayNextBtn.addEventListener("click", function () {
+        pinDayIndex(state.pinnedIdx + 1, true);
+      });
+    }
+    if (dayLatestBtn) {
+      dayLatestBtn.addEventListener("click", function () {
+        var slice = getActiveSlice();
+        pinDayIndex(slice.length - 1, true);
+      });
+    }
+    if (daySlider) {
+      daySlider.addEventListener("input", function () {
+        var idx = parseInt(this.value, 10);
+        if (!isNaN(idx)) pinDayIndex(idx, true);
+      });
+    }
+
+    if (ledgerTbody) {
+      ledgerTbody.addEventListener("click", function (ev) {
+        var row = ev.target && ev.target.closest ? ev.target.closest("[data-ledger-row]") : null;
+        if (!row) return;
+        var idx = parseInt(row.getAttribute("data-day-idx"), 10);
+        if (!isNaN(idx)) pinDayIndex(idx, false);
+      });
+      ledgerTbody.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        var row = ev.target && ev.target.closest ? ev.target.closest("[data-ledger-row]") : null;
+        if (!row) return;
+        ev.preventDefault();
+        var idx = parseInt(row.getAttribute("data-day-idx"), 10);
+        if (!isNaN(idx)) pinDayIndex(idx, false);
+      });
+    }
+
+    if (applyDayBtn) {
+      applyDayBtn.addEventListener("click", function () {
+        var slice = getActiveSlice();
+        var day = slice[getDisplayIdx(slice)];
+        if (!day) return;
+        state.appliedDay = day;
+        state.commodity = "cpo";
+        if (intComm) intComm.value = "cpo";
+        state.costs = COMMODITIES.cpo.costs.slice();
+        state.marginAdj = 0;
+        if (intMarginAdj) intMarginAdj.value = "0";
+        state.preset = "custom";
+        state.swing24h = day.date === "2026-12-12"
+          ? 14
+          : Math.max(10, Math.round(Math.abs(day.kpbn_delta) / 16));
+        setActiveView("internal");
+        renderInternal();
+      });
+    }
+
     function updatePublicEstimator() {
       if (!pubRes || !pubComm || !pubPort || !pubTerm || !pubQty) return;
       var ck = pubComm.value;
@@ -2908,8 +3829,14 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       var cif = state.term === "CIF" ? CIF_FREIGHT : 0;
       var baseFloor = state.costs[0] + state.costs[1] + state.costs[2] + state.costs[3];
       var effectiveFloor = baseFloor + pd + cif;
-      var marketAnchor = m.anchor + pd + cif;
-      var netbackLine = m.netback + pd + cif;
+      var baseAnchor = (state.commodity === "cpo" && state.appliedDay)
+        ? Math.round(state.appliedDay.fob_usd)
+        : m.anchor;
+      var baseNetback = (state.commodity === "cpo" && state.appliedDay)
+        ? Math.round(state.appliedDay.netback_usd)
+        : m.netback;
+      var marketAnchor = baseAnchor + pd + cif;
+      var netbackLine = baseNetback + pd + cif;
       var qAdj = QTY_ADJ[state.qty] || 0;
       var fAdj = FREQ_ADJ[state.freq] || 0;
       var proposedSpread = m.baseMargin + qAdj + fAdj + state.marginAdj;
@@ -3012,6 +3939,35 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
 
     function renderInternal() {
       var res = computeInternal();
+
+      // Historical applied day replay pill
+      if (appliedDayBar) {
+        if (state.appliedDay && state.commodity === "cpo") {
+          var ad = state.appliedDay;
+          appliedDayBar.hidden = false;
+          appliedDayBar.innerHTML =
+            "<span>" +
+            escHtml(
+              t.appliedPrefix + " " + ad.date +
+              " · KPBN IDR " + fmtNum(ad.kpbn_idr) + "/kg" +
+              " · FOB USD " + fmtUsd2(ad.fob_usd) + "/t" +
+              " · GAPKI USD " + fmtUsd2(ad.netback_usd) + "/t" +
+              " · HR $" + fmtUsd2(ad.hr_usd) + "/t"
+            ) +
+            "</span>" +
+            '<button type="button" class="pricing-clear-day-btn" data-clear-applied-day>' + escHtml(t.appliedClear) + "</button>";
+          var clrBtn = appliedDayBar.querySelector("[data-clear-applied-day]");
+          if (clrBtn) {
+            clrBtn.addEventListener("click", function () {
+              state.appliedDay = null;
+              applyPreset("normal");
+            });
+          }
+        } else {
+          appliedDayBar.hidden = true;
+          appliedDayBar.innerHTML = "";
+        }
+      }
 
       // Update 4D cost displays and flex-proportional stacked bar (zero percent signs)
       for (var idx = 0; idx < 4; idx++) {
@@ -3125,6 +4081,7 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       var baseFloor = baseCosts[0] + baseCosts[1] + baseCosts[2] + baseCosts[3];
       var headroom = m.anchor - baseFloor;
 
+      state.appliedDay = null;
       state.preset = presetKey;
       state.costs = baseCosts;
       state.marginAdj = 0;
@@ -3212,10 +4169,9 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
         if (res.locked) return;
         state.seq += 1;
         var now = new Date();
-        var stamp =
-          "2026-12-12 " +
-          pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + " WIB";
-        var newId = "SNAP-20261212-" + pad3(state.seq);
+        var refDate = (state.appliedDay && state.commodity === "cpo") ? state.appliedDay.date : "2026-12-12";
+        var stamp = refDate + " " + pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + " WIB";
+        var newId = "SNAP-" + refDate.replace(/-/g, "") + "-" + pad3(state.seq);
         var entry = {
           id: newId,
           ts: stamp,
@@ -3259,6 +4215,7 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       });
     }
 
+    renderDailyVisuals(false, false);
     updatePublicEstimator();
     renderSnapshotTable();
     renderInternal();
