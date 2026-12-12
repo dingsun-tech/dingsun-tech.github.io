@@ -1,4 +1,4 @@
-/* DINGSUN TECHNOLOGY — Lightweight Navigation & 3D Demo Runtime (v5.5)
+/* DINGSUN TECHNOLOGY — Lightweight Navigation & 3D Demo Runtime (v5.6)
  * Zero external dependencies, zero cookies, zero tracking.
  */
 (function () {
@@ -753,6 +753,12 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
     st.id = "twin-core-helper-css";
     st.textContent = [
       ":where(.section.twin-sec){padding:84px 0;}",
+      ":where(.twin-mode-bar){margin-top:14px;padding:12px 14px;border-radius:12px;background:#F3F8FD;border:1px solid #D5E2EE;display:flex;flex-direction:column;gap:9px;}",
+      ":where(.twin-mode-bar-label){font-size:0.78rem;font-weight:800;color:#1E3A5F;letter-spacing:0.02em;}",
+      ":where(.twin-tabs.twin-tabs--bottom){margin-bottom:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;overflow:visible;}",
+      ":where(.twin-tabs--bottom .twin-tab){padding:10px 13px;}",
+      ":where(.twin-tabs--bottom .twin-tab-title){font-size:0.86rem;line-height:1.3;}",
+      ":where(.hud-ring-val--compact){font-size:0.62rem;letter-spacing:-0.03em;}",
       ":where(.twin-zoom-bar){position:absolute;bottom:14px;right:272px;z-index:12;display:inline-flex;align-items:center;gap:5px;}",
       ":where(.twin-zoom-btn){min-width:30px;height:30px;padding:0 8px;border-radius:999px;border:1px solid rgba(110,185,255,0.34);background:rgba(11,25,40,0.84);backdrop-filter:blur(8px);color:#E8F3FC;font-family:inherit;font-size:0.84rem;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:border-color .16s ease,background-color .16s ease;}",
       ":where(.twin-zoom-btn:hover){border-color:#38BDF8;background:rgba(14,139,232,0.35);color:#FFFFFF;}",
@@ -772,7 +778,7 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
       ":where(.leg-line--red){border-top-style:dashed;border-top-color:#C93A32;}",
       "@media (max-width:1180px){:where(.twin-zoom-bar){right:246px;}}",
       "@media (max-width:900px){:where(.twin-zoom-bar){right:10px;bottom:10px;}:where(.twin-cockpit:not(.is-fullscreen) .twin-zoom-bar){bottom:auto;top:218px;}}",
-      "@media (max-width:640px){:where(.section.twin-sec){padding:38px 0;}:where(.hud-solar-grid){grid-template-columns:repeat(3,minmax(0,1fr));}}",
+      "@media (max-width:640px){:where(.section.twin-sec){padding:38px 0;}:where(.twin-tabs.twin-tabs--bottom){grid-template-columns:1fr;}:where(.hud-solar-grid){grid-template-columns:repeat(3,minmax(0,1fr));}}",
       "#preview-canvas.preview-mobile :where(.twin-zoom-bar){right:10px;top:218px;bottom:auto;}",
       "#preview-canvas.preview-mobile :where(.twin-hud-grid){grid-template-columns:1fr;}"
     ].join("\n");
@@ -786,100 +792,225 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
         {
           yaw: -0.62, pitch: 0.56, zoom: 1.0, defaultPart: "clash",
           tabs: {
-            zh: { title: "新建厂房 3D 模型与管廊碰撞核查", sub: "开工前先把厂房、钢结构、管廊与预埋件在三维模型里核查一遍。拖动旋转、滚轮缩放，点击任一构件或冲突点查看核查详情与整改状态。", kpis: [["04", "核查专业"], ["36", "关键预埋点位"], ["3D", "可旋转可点击"]] },
-            en: { title: "New Plant 3D Model & Pipe-Rack Clash Check", sub: "Inspect steel structures, process pipe racks, and embedded parts in 3D before breaking ground. Orbit, zoom, and click any member or clash marker to review check details.", kpis: [["04", "Disciplines Checked"], ["36", "Embedded Points"], ["3D", "Interactive View"]] },
-            id: { title: "Model 3D Pabrik Baru & Cek Tabrakan Jalur Pipa", sub: "Periksa struktur baja, rak pipa proses, dan komponen tanam dalam 3D sebelum kerja lapangan. Geser putar, gulir zoom, dan klik komponen untuk lihat detail pemeriksaan.", kpis: [["04", "Disiplin Cek"], ["36", "Titik Tanam Kunci"], ["3D", "Tampilan Interaktif"]] }
+            zh: { title: "管线碰撞与穿墙穿梁预留洞核查（省返工钱）", sub: "开工前先把多层工业厂房与洁净车间的管廊碰撞、喷淋穿梁冲突与穿梁套管 B-14 在三维模型里逐一排查。拖动旋转、滚轮缩放，点击构件或红圈冲突点查看处置详情。", kpis: [["238→78", "严重碰撞压降"], ["84→0", "喷淋穿梁清零"], ["99 条", "图纸疑问单"]] },
+            en: { title: "Pipe Clash & Beam-Sleeve Opening Check (Cut Rework Cost)", sub: "Inspect multi-story industrial & cleanroom pipe-rack clashes, sprinkler-beam conflicts, and beam sleeves (B-14) in 3D before breaking ground. Orbit, zoom, and click any member or red clash ring.", kpis: [["238→78", "Severe Clashes Cut"], ["84→0", "Sprinkler-Beam Clashes"], ["99 Items", "Drawing RFI Log"]] },
+            id: { title: "Cek Tabrakan Pipa & Lubang Balok Sebelum Cor (Hemat Bongkar)", sub: "Temukan tabrakan pipa rak, benturan sprinkler dengan balok, dan lubang selongsong B-14 pada model 3D pabrik bertingkat sebelum cor. Putar, zoom, dan klik komponen atau pin merah.", kpis: [["238→78", "Tabrakan Berat Turun"], ["84→0", "Sprinkler-Balok Nol"], ["99 Item", "Daftar Tanya Gambar"]] }
           },
           parts: {
             clash: {
               anchor: [18, 42, 8], radius: 34,
               lbl: { zh: "管廊碰撞 C-02", en: "Clash Alert C-02", id: "Tabrakan C-02" },
               info: {
-                zh: { badge: "碰撞预警", name: "二层管廊碰撞预警点 C-02", rows: [["空间位置", "B 轴 4–5 跨 · +6.40 m"], ["核查内容", "桥架与蒸汽支管净距 120 mm"], ["处置建议", "桥架上抬 250 mm 待确认"]], trace: [["焊口编号", "W-PIP-042 (待复核)"], ["责任班组", "机电二队 / 管道一队"], ["现场检测人", "李工 · 质检员"], ["第三方检测", "独立无损检测机构 (模拟)"], ["当前状态", "图纸阶段已拦截"]] },
-                en: { badge: "Clash Alert", name: "Upper Pipe-Rack Clash C-02", rows: [["Location", "Grid B / Bay 4–5 · +6.40 m"], ["Finding", "Tray vs steam branch 120 mm"], ["Action", "Raise tray +250 mm (Pending)"]], trace: [["Weld ID", "W-PIP-042 (On hold)"], ["Trades", "MEP Team 2 / Piping 1"], ["Inspector", "Eng. Arif · QA Lead"], ["3rd-Party NDT", "Independent NDT Lab (Sim)"], ["Status", "Caught before site rework"]] },
-                id: { badge: "Tabrakan", name: "Titik Peringatan Tabrakan C-02", rows: [["Lokasi", "As B / Bentang 4–5 · +6.40 m"], ["Temuan", "Rak kabel vs pipa uap 120 mm"], ["Saran", "Naikkan rak +250 mm (Tunggu)"]], trace: [["Nomor Las", "W-PIP-042 (Ditahan)"], ["Tim Kerja", "Tim MEP 2 / Tim Pipa 1"], ["Pemeriksa", "Ir. Arif · QC Proyek"], ["Lembaga Uji", "Lembaga Uji Independen (Sim)"], ["Status", "Tertangkap sebelum bongkar"]] }
+                zh: { badge: "碰撞预警", name: "二层管廊碰撞预警点 C-02", traceTitle: "核查与整改追溯", rows: [["空间位置", "B 轴 4–5 跨 · +6.40 m"], ["核查内容", "桥架与蒸汽支管净距 120 mm"], ["处置建议", "桥架上抬 250 mm 待确认"]], trace: [["疑问编号", "RFI-MEP-042"], ["责任班组", "机电二队 / 管道一队"], ["现场核查", "李工 · 质检员"], ["独立复核", "第三方监理复核 (模拟)"], ["当前状态", "施工前图纸阶段已拦截"]] },
+                en: { badge: "Clash Alert", name: "Upper Pipe-Rack Clash C-02", traceTitle: "Clash & Sleeve Audit Trail", rows: [["Location", "Grid B / Bay 4–5 · +6.40 m"], ["Finding", "Tray vs steam branch 120 mm"], ["Action", "Raise tray +250 mm (Pending)"]], trace: [["RFI ID", "RFI-MEP-042"], ["Trades", "MEP Team 2 / Piping 1"], ["Inspector", "Eng. Arif · QA Lead"], ["3rd-Party Check", "Independent QA Witness (Sim)"], ["Status", "Caught before site rework"]] },
+                id: { badge: "Tabrakan", name: "Titik Peringatan Tabrakan C-02", traceTitle: "Jejak Audit Tabrakan & Lubang", rows: [["Lokasi", "As B / Bentang 4–5 · +6.40 m"], ["Temuan", "Rak kabel vs pipa uap 120 mm"], ["Saran", "Naikkan rak +250 mm (Tunggu)"]], trace: [["Nomor RFI", "RFI-MEP-042"], ["Tim Kerja", "Tim MEP 2 / Tim Pipa 1"], ["Pemeriksa", "Ir. Arif · QC Proyek"], ["Verifikasi", "Pengawas Independen (Sim)"], ["Status", "Tertangkap sebelum bongkar"]] }
+              }
+            },
+            sleeve: {
+              anchor: [-26, 44, 18], radius: 34,
+              lbl: { zh: "穿梁套管 B-14", en: "Beam Sleeve B-14", id: "Lubang Balok B-14" },
+              info: {
+                zh: { badge: "预留套管", name: "穿梁预留套管核查 B-14", traceTitle: "核查与整改追溯", rows: [["位置标高", "C 轴 2–3 跨 · +5.20 m"], ["核查结果", "84 处喷淋穿梁冲突清零"], ["套管规格", "DN150 刚性防水套管预留"]], trace: [["对应图号", "M-06 / S-11 留洞图"], ["核查班组", "管道一队 / 结构深化"], ["现场复核", "陈工 · 结构质检员"], ["独立复核", "第三方监理查验 (模拟)"], ["结论状态", "浇筑前一次留洞免打凿"]] },
+                en: { badge: "Beam Sleeve", name: "Beam Sleeve Opening Check B-14", traceTitle: "Clash & Sleeve Audit Trail", rows: [["Elevation", "Grid C / Bay 2–3 · +5.20 m"], ["Check Result", "84 sprinkler-beam clashes cleared"], ["Sleeve Spec", "DN150 rigid waterproof sleeve"]], trace: [["Drawing Ref", "Sheets M-06 / S-11"], ["Trades", "Piping 1 / Structural Detailing"], ["Inspector", "Eng. Dewi · Structural QA"], ["3rd-Party Check", "Pre-pour QA Witness (Sim)"], ["Status", "Cast-in place; zero coring"]] },
+                id: { badge: "Lubang Balok", name: "Cek Selongsong Balok B-14", traceTitle: "Jejak Audit Tabrakan & Lubang", rows: [["Elevasi", "As C / Bentang 2–3 · +5.20 m"], ["Hasil Cek", "84 benturan sprinkler-balok nol"], ["Spesifikasi", "Selongsong kedap air DN150"]], trace: [["Nomor Gambar", "Lembar M-06 / S-11"], ["Tim Kerja", "Tim Pipa 1 / Detail Struktur"], ["Pemeriksa", "Ir. Dewi · QC Struktur"], ["Verifikasi", "Pengawas Pra-Cor (Sim)"], ["Status", "Terpasang rapi tanpa bobok"]] }
               }
             },
             hall: {
-              anchor: [-72, 46, -24], radius: 48,
-              lbl: { zh: "新建钢构厂房", en: "Steel Plant Hall", id: "Gedung Baja" },
+              anchor: [-72, 46, -24], radius: 46,
+              lbl: { zh: "多层工业厂房", en: "Multi-Story Hall", id: "Gedung Bertingkat" },
               info: {
-                zh: { badge: "主体钢构", name: "新建主厂房钢结构（1–6 轴）", rows: [["结构形式", "三跨门式刚架 · +11.5 m"], ["算量核对", "模型 428 t vs 清单 431 t"], ["施工状态", "主柱吊装完成 · 验收中"]], trace: [["抽检焊口", "W-STR-088 (全熔透)"], ["施焊焊工", "王伟 · #S-042"], ["现场检测人", "陈工 · 钢构质检"], ["第三方检测", "独立无损检测机构 (模拟)"], ["检验结论", "UT 超声波 · 合格"]] },
-                en: { badge: "Steel Frame", name: "New Process Hall (Grid 1–6)", rows: [["Structure", "3-bay portal · +11.5 m"], ["BOQ Match", "Model 428 t vs BOQ 431 t"], ["Progress", "Columns up · Alignment check"]], trace: [["Sample Weld", "W-STR-088 (Full pen.)"], ["Welder", "B. Santoso · #S-042"], ["Inspector", "Eng. Dewi · Steel QA"], ["3rd-Party NDT", "Independent NDT Lab (Sim)"], ["Result", "UT Ultrasonic · Passed"]] },
-                id: { badge: "Struktur Baja", name: "Gedung Pabrik Baja (As 1–6)", rows: [["Struktur", "Portal 3 bentang · +11.5 m"], ["Cek Volume", "Model 428 t vs BOQ 431 t"], ["Progres", "Kolom terpasang · Cek balok"]], trace: [["Sampel Las", "W-STR-088 (Penuh)"], ["Pengelas", "B. Santoso · #S-042"], ["Pemeriksa", "Ir. Dewi · QC Baja"], ["Lembaga Uji", "Lembaga Uji Independen (Sim)"], ["Hasil Uji", "UT Ultrasonik · Lulus"]] }
+                zh: { badge: "厂房与洁净间", name: "多层工业厂房与洁净车间（1–6 轴）", traceTitle: "核查与整改追溯", rows: [["结构形式", "两层工业框架 + 洁净区 +11.5 m"], ["碰撞压缩", "严重冲突由 238 降至 78 处"], ["疑问管理", "99 条图纸疑问逐条带图号"]], trace: [["抽检焊口", "W-STR-088 (全熔透)"], ["施焊焊工", "王伟 · #S-042"], ["现场核查", "陈工 · 钢构质检"], ["独立检测", "独立无损检测机构 (模拟)"], ["检验结论", "UT 超声波 · 合格"]] },
+                en: { badge: "Plant & Cleanroom", name: "Multi-Story Industrial & Cleanroom Hall", traceTitle: "Clash & Sleeve Audit Trail", rows: [["Structure", "2-tier industrial & clean bay +11.5 m"], ["Clash Drop", "Severe clashes cut 238 → 78"], ["RFI Ledger", "99 drawing RFIs pinned to sheets"]], trace: [["Sample Weld", "W-STR-088 (Full pen.)"], ["Welder", "B. Santoso · #S-042"], ["Inspector", "Eng. Dewi · Steel QA"], ["3rd-Party NDT", "Independent NDT Lab (Sim)"], ["Result", "UT Ultrasonic · Passed"]] },
+                id: { badge: "Pabrik & Ruang Bersih", name: "Gedung Industri & Ruang Bersih (As 1–6)", traceTitle: "Jejak Audit Tabrakan & Lubang", rows: [["Struktur", "2 tingkat & ruang bersih +11.5 m"], ["Penurunan", "Tabrakan berat turun 238 → 78"], ["Daftar Tanya", "99 item tanya gambar berlampir"]], trace: [["Sampel Las", "W-STR-088 (Penuh)"], ["Pengelas", "B. Santoso · #S-042"], ["Pemeriksa", "Ir. Dewi · QC Baja"], ["Lembaga Uji", "Lembaga Uji Independen (Sim)"], ["Hasil Uji", "UT Ultrasonik · Lulus"]] }
               }
             },
             rack: {
               anchor: [66, 36, -16], radius: 40,
               lbl: { zh: "二层工艺管廊", en: "Process Pipe Rack", id: "Rak Pipa" },
               info: {
-                zh: { badge: "管廊系统", name: "双层工艺管廊与热力主干线", rows: [["管线组成", "水 / 蒸汽 / 物料 6 条线"], ["今日进展", "管段吊装 78% · 待测 28 口"], ["协调提示", "配套调节阀预警 +4 天"]], trace: [["主焊口", "W-PIP-042 (DN200)"], ["施焊焊工", "张强 · #W-118"], ["现场检测人", "李工 · 质检员"], ["第三方检测", "独立无损检测机构 (模拟)"], ["检验结论", "RT + PT 合格"]] },
-                en: { badge: "Pipe Rack", name: "Two-Tier Process Pipe Rack", rows: [["Lines", "Water, steam, feed (6 lines)"], ["Progress", "78% spools up · 28 NDT queued"], ["Notice", "Control valves +4d risk listed"]], trace: [["Main Weld", "W-PIP-042 (DN200)"], ["Welder", "R. Pratama · #W-118"], ["Inspector", "Eng. Arif · QA Lead"], ["3rd-Party NDT", "Independent NDT Lab (Sim)"], ["Result", "RT + PT Passed"]] },
-                id: { badge: "Rak Pipa", name: "Rak Pipa Proses Dua Tingkat", rows: [["Jalur", "Air, uap, bahan (6 jalur)"], ["Progres", "78% terpasang · 28 uji NDT"], ["Catatan", "Katup kontrol berisiko +4 hari"]], trace: [["Las Utama", "W-PIP-042 (DN200)"], ["Pengelas", "R. Pratama · #W-118"], ["Pemeriksa", "Ir. Arif · QC Proyek"], ["Lembaga Uji", "Lembaga Uji Independen (Sim)"], ["Hasil Uji", "RT + PT Lulus"]] }
-              }
-            },
-            embed: {
-              anchor: [-18, 12, 62], radius: 34,
-              lbl: { zh: "预埋件 E-14", en: "Embedded E-14", id: "Tanam E-14" },
-              info: {
-                zh: { badge: "预埋核查", name: "泵组基础预埋件区 E-14", rows: [["点位数量", "本区 12 处 / 全场 36 处"], ["差异提示", "C 版新增 3 处待清单同步"], ["留底方式", "浇筑前拍照绑定坐标"]], trace: [["关联批次", "混凝土批号 #C-0419"], ["浇筑班组", "土建二班 · 已签认"], ["现场检测人", "周工 · 监理复核"], ["第三方检测", "试块 28 天抗压 (模拟)"], ["检验结论", "偏差 <= 2 mm · 合格"]] },
-                en: { badge: "Embedded Check", name: "Pump Pad Bolts Zone E-14", rows: [["Count", "12 pts here / 36 site total"], ["Variance", "Rev.C +3 sleeves pending sync"], ["Proof", "Pre-pour photos pinned to 3D"]], trace: [["Pour Lot", "Concrete #C-0419"], ["Crew", "Civil Crew 2 · Signed"], ["Inspector", "Eng. Hadi · Civil QA"], ["3rd-Party Lab", "28-day Cylinder Test (Sim)"], ["Result", "Offset <= 2 mm · Passed"]] },
-                id: { badge: "Cek Tanam", name: "Baut Tanam Fondasi E-14", rows: [["Jumlah", "12 titik / 36 total proyek"], ["Selisih", "Rev.C +3 selongsong cek BOQ"], ["Bukti", "Foto pra-cor terikat ke 3D"]], trace: [["Batch Cor", "Beton #C-0419"], ["Tim Kerja", "Tim Sipil 2 · Sah"], ["Pemeriksa", "Ir. Hadi · QC Sipil"], ["Lembaga Uji", "Uji Tekan 28 Hari (Sim)"], ["Hasil Uji", "Deviasi <= 2 mm · Lulus"]] }
+                zh: { badge: "管廊系统", name: "双层工艺管廊与热力主干线", traceTitle: "核查与整改追溯", rows: [["管线组成", "水 / 蒸汽 / 物料 6 条线"], ["今日进展", "28/36 段已吊装 · 待测 28 口"], ["协调提示", "配套调节阀预警 +4 天"]], trace: [["主焊口", "W-PIP-042 (DN200)"], ["施焊焊工", "张强 · #W-118"], ["现场检测人", "李工 · 质检员"], ["第三方检测", "独立无损检测机构 (模拟)"], ["检验结论", "RT + PT 合格"]] },
+                en: { badge: "Pipe Rack", name: "Two-Tier Process Pipe Rack", traceTitle: "Clash & Sleeve Audit Trail", rows: [["Lines", "Water, steam, feed (6 lines)"], ["Progress", "28/36 spools erected · 28 NDT queued"], ["Notice", "Control valves +4d risk listed"]], trace: [["Main Weld", "W-PIP-042 (DN200)"], ["Welder", "R. Pratama · #W-118"], ["Inspector", "Eng. Arif · QA Lead"], ["3rd-Party NDT", "Independent NDT Lab (Sim)"], ["Result", "RT + PT Passed"]] },
+                id: { badge: "Rak Pipa", name: "Rak Pipa Proses Dua Tingkat", traceTitle: "Jejak Audit Tabrakan & Lubang", rows: [["Jalur", "Air, uap, bahan (6 jalur)"], ["Progres", "28/36 segmen terpasang · 28 NDT"], ["Catatan", "Katup kontrol berisiko +4 hari"]], trace: [["Las Utama", "W-PIP-042 (DN200)"], ["Pengelas", "R. Pratama · #W-118"], ["Pemeriksa", "Ir. Arif · QC Proyek"], ["Lembaga Uji", "Lembaga Uji Independen (Sim)"], ["Hasil Uji", "RT + PT Lulus"]] }
               }
             },
             solar: {
               anchor: [-72, 74, -24], radius: 36,
               lbl: { zh: "屋顶光伏预留区", en: "Rooftop PV Bay", id: "PLTS Atap" },
               info: {
-                zh: { badge: "屋顶光伏", name: "厂房屋顶光伏支架预留区", rows: [["装机预留", "南坡 1.8 MWp 荷载与桥架"], ["核查要点", "夹具避让采光带与接地网"], ["移交价值", "接线路径直通生产期孪生"]], trace: [["防雷焊点", "W-GND-015 (镀锌扁钢)"], ["施焊焊工", "刘涛 · #E-073"], ["现场检测人", "李工 · 电气质检"], ["第三方检测", "接地电阻检测 (模拟)"], ["检验结论", "实测 0.8 Ohm · 合格"]] },
-                en: { badge: "Rooftop PV", name: "Plant Roof PV Mount Corridor", rows: [["Reserved", "1.8 MWp roof load & DC tray"], ["Review", "Skylight & earthing clearance OK"], ["Handover", "Routing goes straight to ops twin"]], trace: [["Ground Weld", "W-GND-015 (Earthing)"], ["Welder", "T. Wijaya · #E-073"], ["Inspector", "Eng. Arif · Elec QA"], ["3rd-Party Test", "Earth Resistance (Sim)"], ["Result", "0.8 Ohm · Passed"]] },
-                id: { badge: "PLTS Atap", name: "Area Dudukan PLTS Atap", rows: [["Cadangan", "Beban 1.8 MWp & jalur kabel DC"], ["Tinjauan", "Aman dari atap terang & petir"], ["Serah Terima", "Jalur masuk ke kembaran operasi"]], trace: [["Las Tanah", "W-GND-015 (Pentanahan)"], ["Pengelas", "T. Wijaya · #E-073"], ["Pemeriksa", "Ir. Arif · QC Listrik"], ["Lembaga Uji", "Uji Tahanan Tanah (Sim)"], ["Hasil Uji", "0.8 Ohm · Lulus"]] }
+                zh: { badge: "屋顶光伏", name: "厂房屋顶光伏支架预留区", traceTitle: "核查与整改追溯", rows: [["装机预留", "南坡 1.8 MWp 荷载与桥架"], ["核查要点", "夹具避让采光带与接地网"], ["移交价值", "接线路径直通生产期孪生"]], trace: [["防雷焊点", "W-GND-015 (镀锌扁钢)"], ["施焊焊工", "刘涛 · #E-073"], ["现场检测人", "李工 · 电气质检"], ["第三方检测", "接地电阻检测 (模拟)"], ["检验结论", "实测 0.8 Ohm · 合格"]] },
+                en: { badge: "Rooftop PV", name: "Plant Roof PV Mount Corridor", traceTitle: "Clash & Sleeve Audit Trail", rows: [["Reserved", "1.8 MWp roof load & DC tray"], ["Review", "Skylight & earthing clearance OK"], ["Handover", "Routing goes straight to ops twin"]], trace: [["Ground Weld", "W-GND-015 (Earthing)"], ["Welder", "T. Wijaya · #E-073"], ["Inspector", "Eng. Arif · Elec QA"], ["3rd-Party Test", "Earth Resistance (Sim)"], ["Result", "0.8 Ohm · Passed"]] },
+                id: { badge: "PLTS Atap", name: "Area Dudukan PLTS Atap", traceTitle: "Jejak Audit Tabrakan & Lubang", rows: [["Cadangan", "Beban 1.8 MWp & jalur kabel DC"], ["Tinjauan", "Aman dari atap terang & petir"], ["Serah Terima", "Jalur masuk ke kembaran operasi"]], trace: [["Las Tanah", "W-GND-015 (Pentanahan)"], ["Pengelas", "T. Wijaya · #E-073"], ["Pemeriksa", "Ir. Arif · QC Listrik"], ["Lembaga Uji", "Uji Tahanan Tanah (Sim)"], ["Hasil Uji", "0.8 Ohm · Lulus"]] }
               }
             }
           }
         },
         {
-          yaw: -0.45, pitch: 0.62, zoom: 1.06, defaultPart: "pipeU07",
+          yaw: -0.58, pitch: 0.36, zoom: 0.94, defaultPart: "breakJoint",
           tabs: {
-            zh: { title: "焊口追溯与地下暗管留底沙盘", sub: "逐道焊口对应焊工、检测人与第三方检测机构，地下暗管埋深与坐标留底存档。点击管段或焊口节点查看追溯记录。", kpis: [["128", "焊口留底数"], ["18", "地下暗管档案"], ["3D", "可旋转可点击"]] },
-            en: { title: "Weld Traceability & Concealed Pipe Sandbox", sub: "Every weld links to welder, site inspector, and third-party testing agency; underground runs store burial depth and grid coordinates. Click any run or weld ring to inspect.", kpis: [["128", "Welds Archived"], ["18", "Concealed Runs"], ["3D", "Interactive View"]] },
-            id: { title: "Penelusuran Las & Arsip Pipa Bawah Tanah", sub: "Tiap sambungan las tertaut ke pengelas, pemeriksa, dan lembaga uji independen; pipa bawah tanah menyimpan kedalaman dan koordinat.", kpis: [["128", "Arsip Titik Las"], ["18", "Jalur Pipa Tanam"], ["3D", "Tampilan Interaktif"]] }
+            zh: { title: "屋顶到桩基受力传递逐级点亮（查结构隐患）", sub: "从屋面板、次梁、主梁、框架柱到承台与地下深桩逐级点亮重力传力路径，把梁柱偏心或错位传力断点直接标红预警。点击任一结构层或断点查看复核记录。", kpis: [["6 级", "板梁柱桩逐级点亮"], ["0 漏检", "传力断点标红"], ["3D", "可旋转可点击"]] },
+            en: { title: "Roof-to-Pile Load Transfer Cascade (Spot Structural Risks)", sub: "Illuminates gravity load paths tier by tier from roof slab, secondary beams, main girders, and columns down to pile caps and deep piles—flagging eccentric break joints in red.", kpis: [["6 Tiers", "Slab-to-Pile Cascade"], ["0 Missed", "Break Joints Flagged"], ["3D", "Interactive View"]] },
+            id: { title: "Alur Gaya Atap hingga Tiang Pancang Bertingkat (Cek Risiko Struktur)", sub: "Menyalakan jalur beban gravitasi bertahap dari pelat atap, balok anak, balok induk, dan kolom hingga poer dan tiang pancang—titik putus atau eksentrik ditandai merah.", kpis: [["6 Tingkat", "Atap hingga Tiang"], ["0 Terlewat", "Titik Putus Merah"], ["3D", "Tampilan Interaktif"]] }
+          },
+          parts: {
+            breakJoint: {
+              anchor: [72, 46, 34], radius: 36,
+              lbl: { zh: "传力断点 J-08", en: "Break Joint J-08", id: "Titik Putus J-08" },
+              info: {
+                zh: { badge: "传力断点标红", name: "边跨梁柱偏心传力断点 J-08", traceTitle: "传力路径与复核追溯", rows: [["结构层级", "第 4→3 级 · 主梁交边柱节点"], ["隐患识别", "梁轴线与柱芯偏心 180 mm"], ["处置建议", "对齐轴线或增设钢牛腿加强"]], trace: [["对应图号", "结构施工图 S-07 / G 轴"], ["传力链路", "屋面板 → 次梁 → 主梁 [中断]"], ["结构复核", "陈工 · 结构主审"], ["独立校对", "第三方结构验算 (模拟)"], ["当前状态", "已标红锁定 · 禁止直接配筋"]] },
+                en: { badge: "Load Break Red", name: "Eccentric Beam-Column Joint J-08", traceTitle: "Load-Path Audit Trail", rows: [["Tier Link", "Tier 4→3 · Girder to Edge Col"], ["Risk Found", "180 mm axis offset at node"], ["Action", "Re-center axis or add corbel"]], trace: [["Drawing Ref", "Sheet S-07 / Grid G"], ["Load Chain", "Slab → Sec. → Girder [BREAK]"], ["Reviewer", "Eng. Dewi · Structural Lead"], ["3rd-Party Check", "Independent Calc Audit (Sim)"], ["Status", "Flagged red before rebar cut"]] },
+                id: { badge: "Titik Putus Merah", name: "Sambungan Eksentrik Balok-Kolom J-08", traceTitle: "Jejak Audit Jalur Beban", rows: [["Tingkat", "Tk 4→3 · Balok Induk ke Kolom"], ["Temuan", "Pergeseran sumbu 180 mm"], ["Saran", "Luruskan as atau tambah korbel"]], trace: [["Nomor Gambar", "Lembar S-07 / As G"], ["Rantai Gaya", "Atap → Anak → Induk [PUTUS]"], ["Pemeriksa", "Ir. Dewi · Struktur Utama"], ["Verifikasi", "Audit Struktur Independen (Sim)"], ["Status", "Ditandai merah sebelum besi"]] }
+              }
+            },
+            roofSlab: {
+              anchor: [-42, 62, -22], radius: 38,
+              lbl: { zh: "屋面板 (第6级)", en: "Roof Slab (T6)", id: "Pelat Atap (T6)" },
+              info: {
+                zh: { badge: "第 6 级起算", name: "屋面结构板与设备荷载区", traceTitle: "传力路径与复核追溯", rows: [["结构层级", "第 6 级 · 恒载 + 屋面活载"], ["导荷方向", "均布传递至次梁翼缘"], ["板厚核对", "140 mm · 跨中无悬空漏支"]], trace: [["对应图号", "结构图 S-12 屋面配筋"], ["下传目标", "第 5 级次梁网格"], ["复核人员", "陈工 · 结构主审"], ["复核手段", "6 级逐层点亮核验"], ["状态结论", "导荷连续 · 正常"]] },
+                en: { badge: "Tier 6 Origin", name: "Roof Deck Slab & Equipment Load", traceTitle: "Load-Path Audit Trail", rows: [["Load Tier", "Tier 6 · Dead + Roof Live Load"], ["Distribution", "Spans cleanly to sec. beams"], ["Slab Check", "140 mm deck · Zero floating edge"]], trace: [["Drawing Ref", "Sheet S-12 Roof Framing"], ["Next Tier", "Tier 5 Secondary Beams"], ["Reviewer", "Eng. Dewi · Structural Lead"], ["Method", "6-tier visual path trace"], ["Status", "Continuous · Passed"]] },
+                id: { badge: "Tingkat 6 Awal", name: "Pelat Atap & Beban Peralatan", traceTitle: "Jejak Audit Jalur Beban", rows: [["Tingkat Beban", "Tk 6 · Beban Mati & Hidup Atap"], ["Penyaluran", "Tersalur rata ke balok anak"], ["Cek Pelat", "Tebal 140 mm · Tanpa sisi gantung"]], trace: [["Nomor Gambar", "Lembar S-12 Rangka Atap"], ["Tingkat Bawah", "Tingkat 5 Balok Anak"], ["Pemeriksa", "Ir. Dewi · Struktur Utama"], ["Metode", "Penelusuran 6 tingkat bertahap"], ["Status", "Menerus · Lolos"]] }
+              }
+            },
+            mainBeam: {
+              anchor: [-36, 46, 34], radius: 36,
+              lbl: { zh: "主框架梁 (第4级)", en: "Main Girder (T4)", id: "Balok Induk (T4)" },
+              info: {
+                zh: { badge: "第 4 级主梁", name: "多层厂房主框架梁 KL-204", traceTitle: "传力路径与复核追溯", rows: [["结构层级", "第 4 级 · 承接次梁集中力"], ["断面尺寸", "350 × 700 mm · 跨度 7.2 m"], ["连通核查", "左端刚接达标 / 右端待纠偏"]], trace: [["对应图号", "结构图 S-08 梁平法"], ["下传目标", "第 3 级框架柱网"], ["复核人员", "陈工 · 结构主审"], ["检验要点", "主次梁交接加腋筋齐全"], ["状态结论", "左跨连续 · 右端预警 J-08"]] },
+                en: { badge: "Tier 4 Girder", name: "Main Frame Girder KL-204", traceTitle: "Load-Path Audit Trail", rows: [["Load Tier", "Tier 4 · Carries sec. reactions"], ["Section", "350 × 700 mm · 7.2 m span"], ["Continuity", "Left joint OK / Right flagged"]], trace: [["Drawing Ref", "Sheet S-08 Beam Schedule"], ["Next Tier", "Tier 3 Column Grid"], ["Reviewer", "Eng. Dewi · Structural Lead"], ["Check Point", "Hanger & shear bars verified"], ["Status", "Left OK · Right break J-08"]] },
+                id: { badge: "Tingkat 4 Induk", name: "Balok Induk Utama KL-204", traceTitle: "Jejak Audit Jalur Beban", rows: [["Tingkat Beban", "Tk 4 · Menerima reaksi balok anak"], ["Dimensi", "350 × 700 mm · Bentang 7.2 m"], ["Ketersambungan", "Kiri kokoh / Kanan ditandai"]], trace: [["Nomor Gambar", "Lembar S-08 Daftar Balok"], ["Tingkat Bawah", "Tingkat 3 Kolom Utama"], ["Pemeriksa", "Ir. Dewi · Struktur Utama"], ["Fokus Cek", "Tulangan geser & tumpuan cek"], ["Status", "Kiri aman · Kanan putus J-08"]] }
+              }
+            },
+            colGrid: {
+              anchor: [-72, 24, 34], radius: 36,
+              lbl: { zh: "框架柱网 (第3级)", en: "Column Grid (T3)", id: "Kolom Grid (T3)" },
+              info: {
+                zh: { badge: "第 3 级竖向柱", name: "主体钢筋混凝土框架柱 KZ-12", traceTitle: "传力路径与复核追溯", rows: [["结构层级", "第 3 级 · 双层通高竖向传力"], ["截面配筋", "600 × 600 mm · C40 混凝土"], ["偏心检查", "上下柱芯对齐误差 0 mm"]], trace: [["对应图号", "结构图 S-04 柱配筋"], ["下传目标", "第 2 级基础承台"], ["现场复核", "周工 · 土建监理"], ["轴压比核对", "处于安全设计余量内"], ["状态结论", "竖向传力通畅"]] },
+                en: { badge: "Tier 3 Column", name: "Main RC Frame Column KZ-12", traceTitle: "Load-Path Audit Trail", rows: [["Load Tier", "Tier 3 · Full-height axial path"], ["Section", "600 × 600 mm · C40 Concrete"], ["Alignment", "0 mm upper-to-lower core offset"]], trace: [["Drawing Ref", "Sheet S-04 Column Schedule"], ["Next Tier", "Tier 2 Pile Caps"], ["Inspector", "Eng. Hadi · Civil Supervisor"], ["Axial Check", "Within safe capacity envelope"], ["Status", "Vertical load path clear"]] },
+                id: { badge: "Tingkat 3 Kolom", name: "Kolom Utama Beton KZ-12", traceTitle: "Jejak Audit Jalur Beban", rows: [["Tingkat Beban", "Tk 3 · Jalur aksial dua lantai"], ["Dimensi", "600 × 600 mm · Beton C40"], ["Kelurusan", "Deviasi sumbu atas-bawah 0 mm"]], trace: [["Nomor Gambar", "Lembar S-04 Daftar Kolom"], ["Tingkat Bawah", "Tingkat 2 Poer Fondasi"], ["Pemeriksa", "Ir. Hadi · Pengawas Sipil"], ["Cek Aksial", "Dalam batas aman rancangan"], ["Status", "Jalur vertikal lancar"]] }
+              }
+            },
+            pileCap: {
+              anchor: [0, -18, -34], radius: 40,
+              lbl: { zh: "承台深桩 (第1-2级)", en: "Caps & Piles (T1-2)", id: "Poer & Tiang (T1-2)" },
+              info: {
+                zh: { badge: "第 1–2 级基础", name: "承台 JC-03 与地下预制深桩", traceTitle: "传力路径与复核追溯", rows: [["结构层级", "第 2 级承台 → 第 1 级深桩"], ["埋深标高", "承台底 -1.80 m / 桩端 -24 m"], ["核查价值", "地上柱力直达持力层无漏桩"]], trace: [["对应图号", "基础图 S-02 桩位平面"], ["桩身记录", "低应变检测全数 I 类桩"], ["现场核查", "周工 · 地基验收"], ["独立复核", "桩基静载试验档案 (模拟)"], ["状态结论", "终级接地传力闭环"]] },
+                en: { badge: "Tier 1–2 Base", name: "Pile Cap JC-03 & Deep Driven Piles", traceTitle: "Load-Path Audit Trail", rows: [["Load Tier", "Tier 2 Cap → Tier 1 Deep Piles"], ["Depth", "Cap soffit -1.80 m / Tip -24 m"], ["Assurance", "Zero missing pile under col base"]], trace: [["Drawing Ref", "Sheet S-02 Pile Foundation"], ["Pile Test", "All piles Class I integrity"], ["Inspector", "Eng. Hadi · Geotech QA"], ["3rd-Party Test", "Static Load Record (Sim)"], ["Status", "Load grounded safely"]] },
+                id: { badge: "Tingkat 1–2 Dasar", name: "Poer JC-03 & Tiang Pancang Dalam", traceTitle: "Jejak Audit Jalur Beban", rows: [["Tingkat Beban", "Tk 2 Poer → Tk 1 Tiang Pancang"], ["Kedalaman", "Dasar poer -1.80 m / Ujung -24 m"], ["Jaminan", "Semua kolom tertumpu penuh"]], trace: [["Nomor Gambar", "Lembar S-02 Peta Tiang"], ["Uji Tiang", "Integritas seluruh tiang Kelas I"], ["Pemeriksa", "Ir. Hadi · Pengawas Fondasi"], ["Verifikasi", "Catatan Uji Beban Statis (Sim)"], ["Status", "Beban tersalur ke tanah keras"]] }
+              }
+            }
+          }
+        },
+        {
+          yaw: -0.46, pitch: 0.60, zoom: 1.02, defaultPart: "pipeU07",
+          tabs: {
+            zh: { title: "地下暗管透视与管网充水 / 电路通电演示（交工厂底座）", sub: "半透明楼板透视地下工艺暗管与消防环网，并模拟管道充水流动与配电柜 MCC-01 电路通电；未连通支路自动标红提醒，竣工埋深坐标留底交工厂运维。", kpis: [["1,149", "电气回路连通"], ["一键", "充水与通电演示"], ["透视", "暗管坐标留底"]] },
+            en: { title: "Concealed Pipes X-Ray & Water-Fill / Power-On Sim (Ops Handover)", sub: "Semi-transparent slabs reveal buried process & firewater lines with live water-flow simulation and MCC-01 circuit energization; unlit disconnected branches glow red and coordinates archive for ops.", kpis: [["1,149", "Circuits Linked"], ["Live Sim", "Water & Power Flow"], ["X-Ray", "Buried Coords Saved"]] },
+            id: { title: "Transparansi Pipa Tanam & Simulasi Aliran Air / Listrik (Serah Pabrik)", sub: "Pelat lantai semi-transparan menampakkan pipa proses & pemadam bawah tanah dengan simulasi pengisian air serta aliran daya MCC-01; cabang putus bertanda merah dan koordinat tersimpan.", kpis: [["1,149", "Sirkuit Terhubung"], ["Simulasi", "Aliran Air & Daya"], ["X-Ray", "Koordinat Tersimpan"]] }
           },
           parts: {
             pipeU07: {
-              anchor: [-22, -16, 26], radius: 42,
-              lbl: { zh: "地下暗管 U-07", en: "Concealed U-07", id: "Pipa Tanam U-07" },
+              anchor: [-22, -16, 26], radius: 40,
+              lbl: { zh: "暗管充水 U-07", en: "Water Pipe U-07", id: "Pipa Air U-07" },
               info: {
-                zh: { badge: "地下暗管", name: "地下工艺暗管 U-07（坐标留底）", rows: [["埋深标高", "-2.10 m · X:142.8 / Y:88.4"], ["管材规格", "DN200 碳钢 + 3PE 防腐"], ["运维价值", "多年后检修精准定位不盲挖"]], trace: [["隐蔽焊口", "W-UG-007 ~ W-UG-012"], ["施焊焊工", "张强 · #W-118"], ["现场检测人", "李工 · 隐蔽验收"], ["第三方检测", "独立无损检测机构 (模拟)"], ["检验结论", "100% RT + 1.8 MPa 合格"]] },
-                en: { badge: "Concealed Run", name: "Underground Process Line U-07", rows: [["Depth & Grid", "-2.10 m · X:142.8 / Y:88.4"], ["Spec", "DN200 Carbon Steel + 3PE"], ["Handover", "Exact route stays visible years later"]], trace: [["Buried Welds", "W-UG-007 to W-UG-012"], ["Welder", "R. Pratama · #W-118"], ["Inspector", "Eng. Arif · Concealed QA"], ["3rd-Party NDT", "Independent NDT Lab (Sim)"], ["Result", "100% RT + 1.8 MPa OK"]] },
-                id: { badge: "Pipa Tanam", name: "Pipa Proses Bawah Tanah U-07", rows: [["Kedalaman", "-2.10 m · X:142.8 / Y:88.4"], ["Spek", "DN200 Baja + pelindung 3PE"], ["Manfaat", "Perbaikan tepat tanpa gali acak"]], trace: [["Las Tanam", "W-UG-007 s/d W-UG-012"], ["Pengelas", "R. Pratama · #W-118"], ["Pemeriksa", "Ir. Arif · Inspeksi"], ["Lembaga Uji", "Lembaga Uji Independen (Sim)"], ["Hasil Uji", "100% RT + 1.8 MPa Lulus"]] }
+                zh: { badge: "充水流动演示", name: "地下工艺暗管 U-07（充水坐标留底）", traceTitle: "暗管坐标与回路核验", rows: [["埋深坐标", "-2.10 m · X:142.8 / Y:88.4"], ["充水演示", "蓝色流态推进 · 零盲段堵塞"], ["移交价值", "多年后检修精准定位不盲挖"]], trace: [["隐蔽焊口", "W-UG-007 ~ W-UG-012"], ["施焊焊工", "张强 · #W-118"], ["现场核查", "李工 · 隐蔽验收"], ["第三方检测", "独立无损检测机构 (模拟)"], ["检验结论", "全数 RT + 1.8 MPa 合格"]] },
+                en: { badge: "Water-Fill Sim", name: "Underground Process Pipe U-07", traceTitle: "Buried Pipe & Circuit Audit", rows: [["Depth & Grid", "-2.10 m · X:142.8 / Y:88.4"], ["Flow Sim", "Cyan water flow live · Zero blockage"], ["Handover", "Exact route stays visible years later"]], trace: [["Buried Welds", "W-UG-007 to W-UG-012"], ["Welder", "R. Pratama · #W-118"], ["Inspector", "Eng. Arif · Concealed QA"], ["3rd-Party NDT", "Independent NDT Lab (Sim)"], ["Result", "Full RT + 1.8 MPa Passed"]] },
+                id: { badge: "Simulasi Aliran", name: "Pipa Proses Bawah Tanah U-07", traceTitle: "Audit Pipa Tanam & Sirkuit", rows: [["Kedalaman", "-2.10 m · X:142.8 / Y:88.4"], ["Aliran Air", "Aliran biru aktif · Tanpa sumbat"], ["Manfaat", "Perbaikan tepat tanpa gali acak"]], trace: [["Las Tanam", "W-UG-007 s/d W-UG-012"], ["Pengelas", "R. Pratama · #W-118"], ["Pemeriksa", "Ir. Arif · Inspeksi"], ["Lembaga Uji", "Lembaga Uji Independen (Sim)"], ["Hasil Uji", "RT Penuh + 1.8 MPa Lulus"]] }
               }
             },
-            pipeU03: {
+            fireU03: {
               anchor: [36, -14, -18], radius: 40,
-              lbl: { zh: "消防暗管 U-03", en: "Fire Main U-03", id: "Pemadam U-03" },
+              lbl: { zh: "消防环网 U-03", en: "Fire Main U-03", id: "Pemadam U-03" },
               info: {
-                zh: { badge: "消防环网", name: "地下消防环网主干线 U-03", rows: [["埋深标高", "-1.85 m · 主厂房北侧环路"], ["试压留痕", "稳压 2 小时零压降"], ["档案状态", "绑定竣工照片待移交"]], trace: [["环网焊口", "W-FIR-021 (补口留照)"], ["施焊焊工", "赵磊 · #W-205"], ["现场检测人", "周工 · 监理工程师"], ["第三方检测", "消防管网水压查验 (模拟)"], ["检验结论", "1.6 MPa 试压 · 合格"]] },
-                en: { badge: "Fire Loop", name: "Underground Firewater Main U-03", rows: [["Depth", "-1.85 m · North plant loop"], ["Test Log", "2-hr hold zero pressure drop"], ["Archive", "Geo-photos linked for handover"]], trace: [["Loop Weld", "W-FIR-021 (Patch photo)"], ["Welder", "H. Kusuma · #W-205"], ["Inspector", "Eng. Hadi · Supervisor"], ["3rd-Party Test", "Fire Hydrotest Witness (Sim)"], ["Result", "1.6 MPa hold · Passed"]] },
-                id: { badge: "Jalur Pemadam", name: "Pipa Pemadam Bawah Tanah U-03", rows: [["Kedalaman", "-1.85 m · Lingkar utara"], ["Uji Tekan", "Tahan 2 jam tanpa turun"], ["Arsip", "Foto terlampir siap serah"]], trace: [["Las Induk", "W-FIR-021 (Foto sambung)"], ["Pengelas", "H. Kusuma · #W-205"], ["Pemeriksa", "Ir. Hadi · Pengawas"], ["Lembaga Uji", "Uji Tekan Pemadam (Sim)"], ["Hasil Uji", "Tahan 1.6 MPa · Lulus"]] }
+                zh: { badge: "消防环网充水", name: "地下消防环网主干线 U-03", traceTitle: "暗管坐标与回路核验", rows: [["埋深标高", "-1.85 m · 主厂房北侧环路"], ["试压留痕", "充水稳压 2 小时零压降"], ["档案状态", "绑定竣工照片移交工厂底座"]], trace: [["环网焊口", "W-FIR-021 (补口留照)"], ["施焊焊工", "赵磊 · #W-205"], ["现场核查", "周工 · 监理工程师"], ["第三方查验", "消防管网水压查验 (模拟)"], ["检验结论", "1.6 MPa 试压 · 合格"]] },
+                en: { badge: "Fire Loop Sim", name: "Underground Firewater Loop U-03", traceTitle: "Buried Pipe & Circuit Audit", rows: [["Depth", "-1.85 m · North plant loop"], ["Test Log", "2-hr hold zero pressure drop"], ["Archive", "Geo-photos linked for ops twin"]], trace: [["Loop Weld", "W-FIR-021 (Patch photo)"], ["Welder", "H. Kusuma · #W-205"], ["Inspector", "Eng. Hadi · Supervisor"], ["3rd-Party Test", "Fire Hydrotest Witness (Sim)"], ["Result", "1.6 MPa hold · Passed"]] },
+                id: { badge: "Jalur Pemadam", name: "Pipa Pemadam Bawah Tanah U-03", traceTitle: "Audit Pipa Tanam & Sirkuit", rows: [["Kedalaman", "-1.85 m · Lingkar utara"], ["Uji Tekan", "Tahan 2 jam tanpa turun"], ["Arsip", "Foto terlampir siap serah pabrik"]], trace: [["Las Induk", "W-FIR-021 (Foto sambung)"], ["Pengelas", "H. Kusuma · #W-205"], ["Pemeriksa", "Ir. Hadi · Pengawas"], ["Lembaga Uji", "Uji Tekan Pemadam (Sim)"], ["Hasil Uji", "Tahan 1.6 MPa · Lulus"]] }
               }
             },
-            weld42: {
-              anchor: [-42, 34, -16], radius: 32,
-              lbl: { zh: "焊口 W-PIP-042", en: "Weld W-PIP-042", id: "Las W-PIP-042" },
+            mcc01: {
+              anchor: [58, 22, 32], radius: 38,
+              lbl: { zh: "配电柜 MCC-01", en: "Switchgear MCC-01", id: "Panel MCC-01" },
               info: {
-                zh: { badge: "焊口档案", name: "工艺主干管焊口 W-PIP-042", rows: [["管道等级", "Class 300 蒸汽 · #E7018"], ["检测方式", "100% 射线 RT + 渗透 PT"], ["留痕附件", "坡口、层温与底片号入档"]], trace: [["焊口编号", "W-PIP-042"], ["施焊焊工", "张强 · #W-118"], ["现场检测人", "李工 · 质检员"], ["第三方检测", "独立无损检测机构 (模拟)"], ["检验结论", "底片 I 级 · 合格"]] },
-                en: { badge: "Weld Record", name: "Main Steam Pipe Weld W-PIP-042", rows: [["Pipe Class", "Class 300 Steam · #E7018"], ["Method", "100% RT + Penetrant PT"], ["Attachments", "Bevel, temp & film ID stored"]], trace: [["Weld ID", "W-PIP-042"], ["Welder", "R. Pratama · #W-118"], ["Inspector", "Eng. Arif · QA Specialist"], ["3rd-Party NDT", "Independent NDT Lab (Sim)"], ["Result", "Film Grade I · Passed"]] },
-                id: { badge: "Arsip Las", name: "Sambungan Las Pipa Uap W-PIP-042", rows: [["Kelas Pipa", "Class 300 Uap · #E7018"], ["Metode Uji", "100% RT + Penetran PT"], ["Lampiran", "Foto bevel, suhu & no film"]], trace: [["Nomor Las", "W-PIP-042"], ["Pengelas", "R. Pratama · #W-118"], ["Pemeriksa", "Ir. Arif · Spesialis QC"], ["Lembaga Uji", "Lembaga Uji Independen (Sim)"], ["Hasil Uji", "Film Kelas I · Lulus"]] }
+                zh: { badge: "电路通电演示", name: "低压配电柜 MCC-01 与桥架回路", traceTitle: "暗管坐标与回路核验", rows: [["回路连通", "1,149 条上下级电路连通校验"], ["电流指示", "黄色电脉冲沿母线实时送电"], ["孤立拦截", "发现 1 条断路支路 F-19 标红"]], trace: [["对应图号", "电气系统图 E-04 / MCC-01"], ["施焊接地", "刘涛 · #E-073"], ["现场核查", "李工 · 电气质检"], ["独立复核", "绝缘与通电联调测试 (模拟)"], ["移交状态", "端子号写入工厂数字底座"]] },
+                en: { badge: "Power-On Sim", name: "Switchgear MCC-01 & Busway Grid", traceTitle: "Buried Pipe & Circuit Audit", rows: [["Continuity", "1,149 circuits linked end-to-end"], ["Live Pulse", "Yellow current pulses flow on bus"], ["Fault Catch", "1 unlit branch F-19 flagged red"]], trace: [["Drawing Ref", "Sheet E-04 / MCC-01 Riser"], ["Earthing", "T. Wijaya · #E-073"], ["Inspector", "Eng. Arif · Elec QA"], ["3rd-Party Test", "Insulation & Loop Test (Sim)"], ["Handover", "Terminal tags saved to ops twin"]] },
+                id: { badge: "Simulasi Daya", name: "Panel MCC-01 & Jalur Busway", traceTitle: "Audit Pipa Tanam & Sirkuit", rows: [["Konektivitas", "1,149 sirkuit terhubung penuh"], ["Aliran Daya", "Pulsa kuning mengalir di busway"], ["Temuan Putus", "1 cabang mati F-19 ditandai merah"]], trace: [["Nomor Gambar", "Lembar E-04 / MCC-01"], ["Pentanahan", "T. Wijaya · #E-073"], ["Pemeriksa", "Ir. Arif · QC Listrik"], ["Uji Independen", "Uji Isolasi & Sirkuit (Sim)"], ["Serah Terima", "Kode terminal masuk basis pabrik"]] }
               }
             },
-            valveSkid: {
-              anchor: [58, 28, 32], radius: 36,
-              lbl: { zh: "阀门计量橇", en: "Valve Skid", id: "Skid Katup" },
+            unlitBranch: {
+              anchor: [-54, 24, 52], radius: 36,
+              lbl: { zh: "未通电支路 F-19", en: "Unlit Branch F-19", id: "Cabang Putus F-19" },
               info: {
-                zh: { badge: "设备撬块", name: "进场调压与流量计量橇", rows: [["紧固记录", "法兰定扭矩逐颗签字留痕"], ["材质核对", "炉号与材质书 100% 一致"], ["到货提醒", "高压调节阀已入本周催货"]], trace: [["连接焊口", "W-SKD-011 (接管嘴)"], ["施焊焊工", "王伟 · #S-042"], ["现场检测人", "李工 · 质检员"], ["第三方检测", "独立无损检测机构 (模拟)"], ["检验结论", "PT 渗透探伤 · 合格"]] },
-                en: { badge: "Valve Skid", name: "Regulating & Metering Skid", rows: [["Bolt Log", "Flange torque signed per bolt"], ["Material Cert", "Heat numbers 100% matched"], ["Delivery Note", "Spare valve on expediting list"]], trace: [["Nozzle Weld", "W-SKD-011 (Tie-in)"], ["Welder", "B. Santoso · #S-042"], ["Inspector", "Eng. Arif · Site QA"], ["3rd-Party NDT", "Independent NDT Lab (Sim)"], ["Result", "PT Penetrant · Passed"]] },
-                id: { badge: "Skid Katup", name: "Skid Pengatur & Meter Aliran", rows: [["Baut Flensa", "Torsi baut dicatat & sah"], ["Sertifikat", "Nomor peleburan 100% cocok"], ["Catatan", "Katup cadangan di daftar kejar"]], trace: [["Las Sambung", "W-SKD-011 (Sambungan)"], ["Pengelas", "B. Santoso · #S-042"], ["Pemeriksa", "Ir. Arif · QC Proyek"], ["Lembaga Uji", "Lembaga Uji Independen (Sim)"], ["Hasil Uji", "PT Penetran · Lulus"]] }
+                zh: { badge: "断路标红预警", name: "洁净室末端未连通支路 F-19", traceTitle: "暗管坐标与回路核验", rows: [["异常状态", "通电演示未亮灯 · 回路断接"], ["断点定位", "2 层南侧桥架转角缺跨接段"], ["整改闭环", "补齐 4.5 m 桥架与电缆编号"]], trace: [["对应图号", "电气平面图 E-11 · 洁净区"], ["责任班组", "机电三队"], ["现场核查", "李工 · 电气质检"], ["复核要求", "接通后重跑通电连通点亮"], ["当前状态", "未交付 · 已列整改清单"]] },
+                en: { badge: "Unlit Alert", name: "Disconnected Cleanroom Branch F-19", traceTitle: "Buried Pipe & Circuit Audit", rows: [["Fault State", "Unlit in power-on sim · Open loop"], ["Break Spot", "Missing tray jumper at Bay 2 South"], ["Action", "Add 4.5 m tray & re-tag feeder"]], trace: [["Drawing Ref", "Sheet E-11 · Cleanroom Lighting"], ["Trade Crew", "MEP Electrical Team 3"], ["Inspector", "Eng. Arif · Elec QA"], ["Re-Test", "Re-run power-on check after fix"], ["Status", "Blocked from ops handover"]] },
+                id: { badge: "Putus Merah", name: "Cabang Listrik Terputus F-19", traceTitle: "Audit Pipa Tanam & Sirkuit", rows: [["Status Gangguan", "Tidak menyala saat simulasi daya"], ["Titik Putus", "Sambungan rak kabel selatan kurang"], ["Tindakan", "Pasang 4.5 m rak & kode kabel"]], trace: [["Nomor Gambar", "Lembar E-11 · Ruang Bersih"], ["Tim Kerja", "Tim Listrik MEP 3"], ["Pemeriksa", "Ir. Arif · QC Listrik"], ["Uji Ulang", "Jalankan simulasi daya ulang"], ["Status", "Ditahan sebelum serah pabrik"]] }
+              }
+            }
+          }
+        },
+        {
+          yaw: -0.54, pitch: 0.48, zoom: 1.0, defaultPart: "kl204",
+          tabs: {
+            zh: { title: "点构件看双口径工程量与计算式出处（防虚报多付）", sub: "不同专业构件按色区分，点击任一框架梁、柱、基础或工艺管道，立即显示所在图号、精确计算式与“标准清单 vs 实际施工”双口径对比，揪出漏项与虚报。", kpis: [["双口径", "清单与施工双算量"], ["48 项", "揪出清单漏项"], ["136 行", "与控制价高度吻合"]] },
+            en: { title: "Click Member for Dual-Basis Quantities & Formula Source (Prevent Overbilling)", sub: "Color-coded by trade: click any beam, column, foundation slab, or process pipe to see its drawing sheet, exact calculation formula, and Standard BOQ vs. Site Actual comparison.", kpis: [["Dual-Basis", "BOQ & Site Quantities"], ["48 Items", "Missing BOQ Caught"], ["136 Lines", "Aligned w/ Control Sum"]] },
+            id: { title: "Klik Komponen untuk Rumus Hitung & Sumber Gambar (Cegah Kelebihan Tagih)", sub: "Dibedakan per warna disiplin: klik balok, kolom, fondasi, atau pipa proses untuk lihat nomor gambar, rumus pasti, serta perbandingan BOQ Standar vs. Realisasi Lapangan.", kpis: [["Dua Basis", "Volume BOQ & Lapangan"], ["48 Item", "Item Kurang Ditemukan"], ["136 Baris", "Sesuai Harga Kontrol"]] }
+          },
+          parts: {
+            kl204: {
+              anchor: [-12, 48, -14], radius: 38,
+              lbl: { zh: "框架梁 KL-204", en: "Beam KL-204", id: "Balok KL-204" },
+              formulaTag: {
+                zh: "KL-204 · 0.35×0.70×7.20m = 1.76 m³ (S-08)",
+                en: "KL-204 · 0.35×0.70×7.20m = 1.76 m³ (S-08)",
+                id: "KL-204 · 0.35×0.70×7.20m = 1.76 m³ (S-08)"
+              },
+              shortTag: "1.76 m³ · S-08",
+              info: {
+                zh: { badge: "混凝土 · 梁", name: "二层主框架梁 KL-204（点击看计算式）", traceTitle: "计算式出处与双口径对账", rows: [["所在图号", "结构施工图 S-08 · 2 层 B 轴"], ["计算式出处", "0.35 m × 0.70 m × 7.20 m = 1.76 m³"], ["双口径对账", "标准清单 1.76 m³ vs 实际施工 1.76 m³"]], trace: [["钢筋明细", "6C25 + C10@150 · 286 kg"], ["扣减规则", "已扣柱头重合 0.14 m³"], ["对账偏差", "零虚报 · 列入 136 行吻合项"], ["复核人员", "李工 · 造价算量复核"], ["确认结论", "公式可溯 · 按实结算"]] },
+                en: { badge: "RC Beam", name: "2F Frame Girder KL-204 (Formula)", traceTitle: "Formula Source & Dual-BOQ Audit", rows: [["Drawing Ref", "Sheet S-08 · Level 2 Grid B"], ["Formula", "0.35 m × 0.70 m × 7.20 m = 1.76 m³"], ["Dual-Basis", "Standard BOQ 1.76 m³ vs Site 1.76 m³"]], trace: [["Rebar Tally", "6C25 + C10@150 · 286 kg"], ["Deduction", "Col-joint overlap -0.14 m³ applied"], ["Variance", "Zero overclaim · Matched in 136 lines"], ["Reviewer", "Eng. Arif · QS Audit"], ["Status", "Formula verified · Pay on actual"]] },
+                id: { badge: "Balok Beton", name: "Balok Induk KL-204 (Rumus Hitung)", traceTitle: "Sumber Rumus & Audit Dua Basis", rows: [["Nomor Gambar", "Lembar S-08 · Lantai 2 As B"], ["Rumus Hitung", "0.35 m × 0.70 m × 7.20 m = 1.76 m³"], ["Dua Basis", "BOQ Standar 1.76 m³ vs Lapangan 1.76 m³"]], trace: [["Besi Tulangan", "6C25 + C10@150 · 286 kg"], ["Pengurangan", "Tumpang tindih kolom -0.14 m³"], ["Selisih", "Nol lebih tagih · Cocok di 136 baris"], ["Pemeriksa", "Ir. Arif · Audit QS"], ["Status", "Rumus terverifikasi · Sesuai aktual"]] }
+              }
+            },
+            kz12: {
+              anchor: [-56, 30, -14], radius: 36,
+              lbl: { zh: "框架柱 KZ-12", en: "Column KZ-12", id: "Kolom KZ-12" },
+              formulaTag: {
+                zh: "KZ-12 · 0.60×0.60×5.80m = 2.09 m³ (S-04)",
+                en: "KZ-12 · 0.60×0.60×5.80m = 2.09 m³ (S-04)",
+                id: "KZ-12 · 0.60×0.60×5.80m = 2.09 m³ (S-04)"
+              },
+              shortTag: "2.09 m³ · S-04",
+              info: {
+                zh: { badge: "混凝土 · 柱", name: "主体框架柱 KZ-12（点击看计算式）", traceTitle: "计算式出处与双口径对账", rows: [["所在图号", "结构施工图 S-04 · A 轴交 1 轴"], ["计算式出处", "0.60 m × 0.60 m × 5.80 m = 2.09 m³"], ["双口径对账", "标准清单 2.09 m³ vs 实际施工 2.16 m³"]], trace: [["差异来源", "基础顶标高深化下移 +0.20 m"], ["钢筋明细", "12C25 + C10@100 · 412 kg"], ["对账提示", "已列入 48 项清单漏算补差核验"], ["复核人员", "陈工 · 结构算量"], ["确认结论", "核减无据增量 · 仅认变更单"]] },
+                en: { badge: "RC Column", name: "Main Frame Column KZ-12 (Formula)", traceTitle: "Formula Source & Dual-BOQ Audit", rows: [["Drawing Ref", "Sheet S-04 · Grid A / 1"], ["Formula", "0.60 m × 0.60 m × 5.80 m = 2.09 m³"], ["Dual-Basis", "Standard BOQ 2.09 m³ vs Site 2.16 m³"]], trace: [["Delta Source", "Footing top lowered +0.20 m"], ["Rebar Tally", "12C25 + C10@100 · 412 kg"], ["Audit Flag", "Logged among 48 BOQ variance checks"], ["Reviewer", "Eng. Dewi · Structural QS"], ["Status", "Verified against signed revision"]] },
+                id: { badge: "Kolom Beton", name: "Kolom Utama KZ-12 (Rumus Hitung)", traceTitle: "Sumber Rumus & Audit Dua Basis", rows: [["Nomor Gambar", "Lembar S-04 · As A / 1"], ["Rumus Hitung", "0.60 m × 0.60 m × 5.80 m = 2.09 m³"], ["Dua Basis", "BOQ Standar 2.09 m³ vs Lapangan 2.16 m³"]], trace: [["Sumber Selisih", "Elevasi atas fondasi turun +0.20 m"], ["Besi Tulangan", "12C25 + C10@100 · 412 kg"], ["Catatan Audit", "Masuk dalam 48 item selisih BOQ"], ["Pemeriksa", "Ir. Dewi · QS Struktur"], ["Status", "Diakui sesuai revisi resmi"]] }
+              }
+            },
+            jc03: {
+              anchor: [-44, 6, 28], radius: 40,
+              lbl: { zh: "独立基础 JC-03", en: "Footing JC-03", id: "Fondasi JC-03" },
+              formulaTag: {
+                zh: "JC-03 · 4.20×3.60×0.85m = 12.85 m³ (S-02)",
+                en: "JC-03 · 4.20×3.60×0.85m = 12.85 m³ (S-02)",
+                id: "JC-03 · 4.20×3.60×0.85m = 12.85 m³ (S-02)"
+              },
+              shortTag: "12.85 m³ · S-02",
+              info: {
+                zh: { badge: "基础工程", name: "重型设备承台基础 JC-03", traceTitle: "计算式出处与双口径对账", rows: [["所在图号", "基础施工图 S-02 · 1–2 轴"], ["计算式出处", "4.20 m × 3.60 m × 0.85 m = 12.85 m³"], ["双口径对账", "标准清单 12.85 m³ vs 施工申报 14.10 m³"]], trace: [["防虚报拦截", "核减超报垫层与放坡 1.25 m³"], ["混凝土级", "C35 抗渗 · 含 100 mm 素垫层"], ["模板面积", "(4.20+3.60)×2×0.85 = 13.26 m²"], ["复核人员", "周工 · 土建监理"], ["确认结论", "阻断多算虚报 · 节省直付成本"]] },
+                en: { badge: "Foundation", name: "Equipment Footing Pad JC-03", traceTitle: "Formula Source & Dual-BOQ Audit", rows: [["Drawing Ref", "Sheet S-02 · Grid 1–2"], ["Formula", "4.20 m × 3.60 m × 0.85 m = 12.85 m³"], ["Dual-Basis", "Standard BOQ 12.85 m³ vs Claim 14.10 m³"]], trace: [["Overbill Cut", "Blocked 1.25 m³ unapproved over-pour"], ["Concrete Spec", "C35 Waterproof + 100 mm blinding"], ["Formwork", "(4.20+3.60)×2×0.85 = 13.26 m²"], ["Reviewer", "Eng. Hadi · Civil Supervisor"], ["Status", "Overbilling prevented cleanly"]] },
+                id: { badge: "Fondasi", name: "Pelat Fondasi Alat JC-03", traceTitle: "Sumber Rumus & Audit Dua Basis", rows: [["Nomor Gambar", "Lembar S-02 · As 1–2"], ["Rumus Hitung", "4.20 m × 3.60 m × 0.85 m = 12.85 m³"], ["Dua Basis", "BOQ Standar 12.85 m³ vs Klaim 14.10 m³"]], trace: [["Cegah Tagih", "Tolak kelebihan klaim 1.25 m³"], ["Mutu Beton", "C35 Kedap + lantai kerja 100 mm"], ["Bekisting", "(4.20+3.60)×2×0.85 = 13.26 m²"], ["Pemeriksa", "Ir. Hadi · Pengawas Sipil"], ["Status", "Kelebihan tagih berhasil dicegah"]] }
+              }
+            },
+            dn200s2: {
+              anchor: [48, 30, 32], radius: 40,
+              lbl: { zh: "工艺管道 DN200-S2", en: "Pipe DN200-S2", id: "Pipa DN200-S2" },
+              formulaTag: {
+                zh: "DN200-S2 · L = 24.6 m · Sch40 (M-12)",
+                en: "DN200-S2 · L = 24.6 m · Sch40 (M-12)",
+                id: "DN200-S2 · L = 24.6 m · Sch40 (M-12)"
+              },
+              shortTag: "24.6 m · M-12",
+              info: {
+                zh: { badge: "工艺管道", name: "工艺主干管 DN200-S2（三维算量）", traceTitle: "计算式出处与双口径对账", rows: [["所在图号", "管道轴测图 M-12 · 管廊 2 层"], ["计算式出处", "直管 21.8 m + 3 弯头等效 2.8 m = 24.6 m"], ["双口径对账", "标准清单漏列 3 片法兰 · 实际已计"]], trace: [["揪出漏项", "补录 DN200 PN16 法兰 6 片"], ["焊口统计", "6 道对焊口 · RT 抽检清单同步"], ["支架重量", "3 组滑动支架 142 kg 单独列项"], ["复核人员", "李工 · 机电造价核对"], ["确认结论", "防施工期扯皮补价 · 一致封口"]] },
+                en: { badge: "Process Piping", name: "Main Process Pipe DN200-S2", traceTitle: "Formula Source & Dual-BOQ Audit", rows: [["Drawing Ref", "Isometric Sheet M-12 · Rack L2"], ["Formula", "21.8 m straight + 3 elbows = 24.6 m"], ["Dual-Basis", "Standard BOQ missed 3 flange sets"]], trace: [["Missing Item", "Caught 6 pcs DN200 PN16 flanges"], ["Weld Count", "6 butt welds synced to NDT plan"], ["Supports", "3 sliding shoes (142 kg) itemized"], ["Reviewer", "Eng. Arif · MEP QS"], ["Status", "Missing BOQ fixed pre-tender"]] },
+                id: { badge: "Pipa Proses", name: "Pipa Proses Utama DN200-S2", traceTitle: "Sumber Rumus & Audit Dua Basis", rows: [["Nomor Gambar", "Isometrik M-12 · Rak Tingkat 2"], ["Rumus Hitung", "21.8 m lurus + 3 siku = 24.6 m"], ["Dua Basis", "BOQ Standar lupa 3 pasang flensa"]], trace: [["Item Kurang", "Temukan 6 buah flensa DN200 PN16"], ["Jumlah Las", "6 sambungan las masuk daftar NDT"], ["Penyangga", "3 dudukan geser (142 kg) terdata"], ["Pemeriksa", "Ir. Arif · QS MEP"], ["Status", "Kekurangan BOQ beres sebelum kontrak"]] }
               }
             }
           }
@@ -1277,13 +1408,19 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
 
     if (demoKey === "engineering" && sceneIdx === 0) {
       pushBox(list, proj, 0, -4, 0, 260, 4, 190, "#4B5D70", { edge: "rgba(148,163,184,0.35)" });
-      pushBox(list, proj, -72, 0, -24, 92, 54, 88, "#386890", { alpha: 0.42, edge: "#7DD3FC" });
+      pushBox(list, proj, -72, 0, -24, 92, 62, 88, "#386890", { alpha: 0.36, edge: "#7DD3FC" });
+      pushBox(list, proj, -72, 28, -24, 88, 3, 84, "#64748B", { alpha: 0.55, edge: "#93C5FD" });
       for (var bx = -112; bx <= -32; bx += 26) {
-        pushPipe(list, proj, [bx, 0, -66], [bx, 56, -66], 2.2, "#93C5FD");
-        pushPipe(list, proj, [bx, 0, 18], [bx, 56, 18], 2.2, "#93C5FD");
-        pushPipe(list, proj, [bx, 56, -66], [bx, 56, 18], 2.4, "#BAE6FD");
+        pushPipe(list, proj, [bx, 0, -66], [bx, 62, -66], 2.2, "#93C5FD");
+        pushPipe(list, proj, [bx, 0, 18], [bx, 62, 18], 2.2, "#93C5FD");
+        pushPipe(list, proj, [bx, 62, -66], [bx, 62, 18], 2.4, "#BAE6FD");
       }
-      pushBox(list, proj, -72, 55, -24, 74, 4, 62, "#1D4ED8", { solar: true, edge: "#93C5FD" });
+      pushBox(list, proj, -72, 62, -24, 74, 4, 62, "#1D4ED8", { solar: true, edge: "#93C5FD" });
+
+      /* Beam sleeve B-14: concrete girder + waterproof sleeve collar + clear sprinkler pass */
+      pushBox(list, proj, -26, 39, 18, 10, 11, 34, "#64748B", { edge: "#BAE6FD" });
+      pushBox(list, proj, -26, 42, 18, 12, 6, 7, "#0F172A", { edge: "#42BA12" });
+      pushPipe(list, proj, [-54, 44, 18], [8, 44, 18], 2.8, "#42BA12");
 
       for (var rx = -10; rx <= 105; rx += 38) {
         pushBox(list, proj, rx, 0, -34, 4, 46, 4, "#64748B");
@@ -1304,6 +1441,18 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
         }
       }
 
+      var bPt = proj(-26, 44, 18);
+      list.push({
+        z: bPt.z + 50,
+        draw: function (ctx) {
+          ctx.beginPath();
+          ctx.arc(bPt.x, bPt.y, 9, 0, Math.PI * 2);
+          ctx.strokeStyle = "#42BA12";
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      });
+
       var cPt = proj(18, 42, 8);
       var pulse = 10 + 4 * Math.sin(tick * 0.08);
       list.push({
@@ -1321,35 +1470,183 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
         }
       });
     } else if (demoKey === "engineering" && sceneIdx === 1) {
+      var activeTier = Math.floor((tick % 96) / 16);
+      var tierCol = function (tIdx, baseC, litC) { return activeTier === tIdx ? litC : baseC; };
+
+      /* Translucent grade slab separating superstructure (y > 0) & deep foundations (y: -36..0) */
+      pushBox(list, proj, 0, -2, 0, 236, 3, 152, "#1E3A5F", { alpha: 0.28, edge: "#7DD3FC", dashed: true, zBias: 2 });
+
+      var colsX = [-72, 0, 72];
+      var colsZ = [-34, 34];
+      colsX.forEach(function (gx) {
+        colsZ.forEach(function (gz) {
+          pushCylinder(list, proj, gx, -36, gz, 4.2, 28, tierCol(5, "#3B6C8F", "#22D3EE"), { segs: 12 });
+          pushBox(list, proj, gx, -8, gz, 22, 8, 22, tierCol(4, "#475569", "#38BDF8"), { edge: activeTier === 4 ? "#5DD61E" : "#94A3B8" });
+          pushBox(list, proj, gx, 0, gz, 6.5, 52, 6.5, tierCol(3, "#64748B", "#38BDF8"), { edge: activeTier === 3 ? "#BAE6FD" : "#94A3B8" });
+        });
+      });
+
+      /* Main girders (Tier 2) + misaligned break joint J-08 at (72, 46, 34) */
+      pushBox(list, proj, 0, 24, -34, 150, 5, 6, tierCol(2, "#0E8BE8", "#5DD61E"), { edge: "#BAE6FD" });
+      pushBox(list, proj, 0, 24, 34, 150, 5, 6, tierCol(2, "#0E8BE8", "#5DD61E"), { edge: "#BAE6FD" });
+      pushBox(list, proj, 0, 46, -34, 150, 6, 6.5, tierCol(2, "#0E8BE8", "#5DD61E"), { edge: "#BAE6FD" });
+      pushBox(list, proj, -10, 46, 34, 128, 6, 6.5, tierCol(2, "#0E8BE8", "#5DD61E"), { edge: "#BAE6FD" });
+      pushBox(list, proj, 68, 45, 40, 22, 6, 6.5, "#EF4444", { edge: "#FCA5A5" });
+
+      /* Secondary beams (Tier 1) & Roof slab (Tier 0) */
+      for (var sx = -72; sx <= 72; sx += 36) {
+        pushBox(list, proj, sx, 52, 0, 4, 4, 72, tierCol(1, "#38BDF8", "#8BE053"), { edge: "#E0F2FE" });
+      }
+      pushBox(list, proj, 0, 57, 0, 164, 4, 84, tierCol(0, "#1D4ED8", "#22D3EE"), { alpha: 0.52, edge: activeTier === 0 ? "#8BE053" : "#7DD3FC" });
+
+      /* Animated downward gravity load pulses traveling from roof (y=58) down to deep piles (y=-34) */
+      var healthyCols = [[-72, -34], [-72, 34], [0, -34], [0, 34], [72, -34]];
+      healthyCols.forEach(function (hc, ci) {
+        var py = 58 - ((tick * 1.45 + ci * 11) % 92);
+        var lp = proj(hc[0], py, hc[1]);
+        list.push({
+          z: lp.z + 55,
+          draw: function (ctx) {
+            ctx.beginPath();
+            ctx.arc(lp.x, lp.y, 7, 0, Math.PI * 2);
+            ctx.fillStyle = py >= 0 ? "rgba(93,214,30,0.28)" : "rgba(34,211,238,0.28)";
+            ctx.fill();
+            ctx.beginPath();
+            ctx.arc(lp.x, lp.y, 3.6, 0, Math.PI * 2);
+            ctx.fillStyle = py >= 0 ? "#5DD61E" : "#22D3EE";
+            ctx.fill();
+          }
+        });
+      });
+
+      var bJoint = proj(72, 46, 34);
+      var jPulse = 10 + 4 * Math.sin(tick * 0.1);
+      list.push({
+        z: bJoint.z + 70,
+        draw: function (ctx) {
+          ctx.beginPath();
+          ctx.arc(bJoint.x, bJoint.y, jPulse, 0, Math.PI * 2);
+          ctx.strokeStyle = "#EF4444";
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(bJoint.x, bJoint.y, 4.5, 0, Math.PI * 2);
+          ctx.fillStyle = "#F59E0B";
+          ctx.fill();
+        }
+      });
+    } else if (demoKey === "engineering" && sceneIdx === 2) {
       pushPipe(list, proj, [-108, -18, 26], [96, -18, 26], 4.2, "#10B981", { zBias: -20 });
       pushPipe(list, proj, [-22, -18, 26], [-22, 6, 26], 3.5, "#10B981", { zBias: -15 });
       pushPipe(list, proj, [-90, -14, -18], [96, -14, -18], 3.8, "#38BDF8", { zBias: -20 });
       pushPipe(list, proj, [36, -14, -74], [36, -14, 44], 3.8, "#38BDF8", { zBias: -20 });
-      pushPipe(list, proj, [-70, -10, 56], [76, -10, 56], 2.8, "#F59E0B", { dashed: true, zBias: -20 });
+      pushPipe(list, proj, [-70, -10, 56], [76, -10, 56], 2.8, "#94A3B8", { dashed: true, zBias: -20 });
 
-      pushBox(list, proj, 0, -4, 0, 240, 4, 176, "#1E3A5F", { alpha: 0.44, edge: "#7DD3FC", dashed: true, zBias: 5 });
+      /* Animated water-fill droplets flowing through underground process & firewater pipes */
+      for (var wi = 0; wi < 4; wi++) {
+        var wf = ((tick * 0.018 + wi * 0.25) % 1);
+        var wp1 = proj(-108 + wf * 204, -18, 26);
+        list.push({
+          z: wp1.z - 8,
+          draw: (function (pt) {
+            return function (ctx) {
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 4.4, 0, Math.PI * 2);
+              ctx.fillStyle = "#22D3EE";
+              ctx.fill();
+              ctx.strokeStyle = "#E0F2FE";
+              ctx.lineWidth = 1.2;
+              ctx.stroke();
+            };
+          })(wp1)
+        });
+      }
+      for (var fi = 0; fi < 3; fi++) {
+        var ff = ((tick * 0.016 + fi * 0.33) % 1);
+        var wp2 = proj(-90 + ff * 186, -14, -18);
+        var wp3 = proj(36, -14, -74 + ff * 118);
+        [wp2, wp3].forEach(function (pt) {
+          list.push({
+            z: pt.z - 8,
+            draw: function (ctx) {
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 3.8, 0, Math.PI * 2);
+              ctx.fillStyle = "#7DD3FC";
+              ctx.fill();
+            }
+          });
+        });
+      }
 
+      /* Semi-transparent slab revealing underground pipe runs */
+      pushBox(list, proj, 0, -4, 0, 240, 4, 176, "#1E3A5F", { alpha: 0.36, edge: "#7DD3FC", dashed: true, zBias: 5 });
+
+      /* MCC-01 switchgear & energized busways */
       pushBox(list, proj, 58, 0, 32, 46, 10, 34, "#475569", { edge: "#94A3B8" });
       pushCylinder(list, proj, 48, 10, 32, 6, 18, "#0E8BE8", { dome: true });
       pushCylinder(list, proj, 68, 10, 32, 6, 14, "#42BA12", { dome: true });
-      pushPipe(list, proj, [-80, 34, -16], [58, 34, -16], 3.6, "#CBD5E1");
-      pushPipe(list, proj, [58, 34, -16], [58, 22, 32], 3.2, "#CBD5E1");
+      pushPipe(list, proj, [58, 22, 32], [58, 34, -16], 3.4, "#FBBF24");
+      pushPipe(list, proj, [58, 34, -16], [-82, 34, -16], 3.6, "#FBBF24");
+      pushPipe(list, proj, [48, 22, 16], [-42, 22, 16], 2.8, "#FACC15");
 
-      var welds = [[-42, 34, -16], [-10, 34, -16], [24, 34, -16], [58, 26, 12]];
-      welds.forEach(function (wp, wi) {
-        var gp = proj(wp[0], wp[1], wp[2]);
-        list.push({
-          z: gp.z + 40,
-          draw: function (ctx) {
-            ctx.beginPath();
-            ctx.arc(gp.x, gp.y, wi === 0 ? 7.5 : 5, 0, Math.PI * 2);
-            ctx.fillStyle = wi === 0 ? "#F59E0B" : "#38BDF8";
-            ctx.fill();
-            ctx.strokeStyle = "#FFFFFF";
-            ctx.lineWidth = 1.6;
-            ctx.stroke();
-          }
+      /* Animated yellow electrical current pulses along lit circuits */
+      for (var ei = 0; ei < 3; ei++) {
+        var ef = ((tick * 0.025 + ei * 0.33) % 1);
+        var ex1 = 58 - ef * 140;
+        var ep1 = proj(ex1, 34, -16);
+        var ep2 = proj(48 - ef * 90, 22, 16);
+        [ep1, ep2].forEach(function (pt) {
+          list.push({
+            z: pt.z + 40,
+            draw: function (ctx) {
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 6, 0, Math.PI * 2);
+              ctx.fillStyle = "rgba(250,204,21,0.34)";
+              ctx.fill();
+              ctx.beginPath();
+              ctx.arc(pt.x, pt.y, 3.3, 0, Math.PI * 2);
+              ctx.fillStyle = "#FEF08A";
+              ctx.fill();
+            }
+          });
         });
+      }
+
+      /* One unlit / red disconnected branch circuit F-19 */
+      pushPipe(list, proj, [36, 22, 32], [-18, 22, 46], 2.6, "#64748B");
+      pushPipe(list, proj, [-34, 24, 52], [-74, 24, 52], 3.0, "#EF4444", { dashed: true });
+      var uPt = proj(-54, 24, 52);
+      var uPulse = 9 + 3.5 * Math.sin(tick * 0.1);
+      list.push({
+        z: uPt.z + 55,
+        draw: function (ctx) {
+          ctx.beginPath();
+          ctx.arc(uPt.x, uPt.y, uPulse, 0, Math.PI * 2);
+          ctx.strokeStyle = "#EF4444";
+          ctx.lineWidth = 2.2;
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(uPt.x, uPt.y, 4, 0, Math.PI * 2);
+          ctx.fillStyle = "#EF4444";
+          ctx.fill();
+        }
+      });
+    } else if (demoKey === "engineering" && sceneIdx === 3) {
+      pushBox(list, proj, 0, -4, 0, 250, 4, 180, "#334155", { edge: "rgba(148,163,184,0.35)" });
+
+      /* Context frame members in muted translucent slate */
+      pushBox(list, proj, 34, 0, -14, 10, 56, 10, "#475569", { alpha: 0.45, edge: "#64748B" });
+      pushBox(list, proj, 34, 0, 28, 10, 56, 10, "#475569", { alpha: 0.45, edge: "#64748B" });
+      pushBox(list, proj, -56, 0, 28, 10, 56, 10, "#475569", { alpha: 0.45, edge: "#64748B" });
+      pushBox(list, proj, -11, 46, 28, 96, 8, 8, "#475569", { alpha: 0.35, edge: "#64748B" });
+
+      /* Color-coded highlighted members: JC-03 (blue), KZ-12 (emerald), KL-204 (amber), DN200-S2 (cyan) */
+      pushBox(list, proj, -44, 0, 28, 58, 12, 46, "#0E8BE8", { edge: "#BAE6FD" });
+      pushBox(list, proj, -56, 0, -14, 13, 58, 13, "#10B981", { edge: "#6EE7B7" });
+      pushBox(list, proj, -11, 45, -14, 96, 11, 11, "#F59E0B", { edge: "#FEF3C7" });
+      pushPipe(list, proj, [-78, 30, 32], [88, 30, 32], 4.2, "#22D3EE");
+      [-16, 22, 60].forEach(function (fx) {
+        pushBox(list, proj, fx, 25, 32, 3.5, 10, 10, "#E0F2FE", { edge: "#0E8BE8" });
       });
     } else if (demoKey === "factory" && sceneIdx === 0) {
       pushBox(list, proj, 0, -6, 18, 280, 6, 200, "#2E6B3E", { edge: "rgba(134,239,172,0.22)" });
@@ -1771,6 +2068,8 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
         }
         var traceBox = cockpit.querySelector("[data-hud-trace]");
         if (traceBox && pInfo.trace) {
+          var tTitle = traceBox.querySelector(".hud-sec-title span");
+          if (tTitle && pInfo.traceTitle) tTitle.textContent = pInfo.traceTitle;
           var tList = traceBox.querySelector(".hud-kv-list");
           if (tList) {
             tList.innerHTML = pInfo.trace.map(function (r) {
@@ -1827,6 +2126,7 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
 
       var curScene = DATA[demoKey].scenes[sceneIdx];
       var hitBoxes = [];
+      var placedBoxes = [];
       var compact = w < 480;
       ctx.font = (compact ? "700 10px " : "700 11px ") + "-apple-system, BlinkMacSystemFont, sans-serif";
 
@@ -1885,8 +2185,69 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
         ctx.fillText(lbl, lx, ly + 0.5);
         ctx.restore();
 
+        placedBoxes.push({ x1: bx - 3, y1: by - 3, x2: bx + pw + 3, y2: by + ph + 3 });
         hitBoxes.push({ id: pid, bx: bx, by: by, pw: pw, ph: ph, px: p3.x, py: p3.y, pr: compact ? 22 : 28 });
       });
+
+      if (demoKey === "engineering" && sceneIdx === 3) {
+        var partOrder = [state.selectedPart].concat(Object.keys(curScene.parts).filter(function (k) { return k !== state.selectedPart; }));
+        partOrder.forEach(function (pid, oi) {
+          if (compact && oi > 0) return;
+          var pt = curScene.parts[pid];
+          if (!pt) return;
+          var tagStr = (oi === 0)
+            ? ((pt.formulaTag && (pt.formulaTag[lang] || pt.formulaTag.en)) || pt.shortTag)
+            : pt.shortTag;
+          if (!tagStr) return;
+
+          var p3 = proj(pt.anchor[0], pt.anchor[1], pt.anchor[2]);
+          ctx.save();
+          ctx.font = (oi === 0 ? "700 10.5px " : "600 9.5px ") + "ui-monospace, SFMono-Regular, Menlo, monospace";
+          var tw2 = ctx.measureText(tagStr).width;
+          var fw = tw2 + 14;
+          var fh = oi === 0 ? 20 : 18;
+          var minFX = (w > 900 && !compact) ? 268 + fw * 0.5 : 8 + fw * 0.5;
+          var maxFX = (w > 900 && !compact) ? w - 268 - fw * 0.5 : w - 8 - fw * 0.5;
+          var fx = Math.max(minFX, Math.min(maxFX, p3.x));
+          var fy = Math.max(52, Math.min(h - 48, p3.y + (oi === 0 ? 24 : 20)));
+          var fbx = fx - fw * 0.5, fby = fy - fh * 0.5;
+
+          var hitsExisting = placedBoxes.some(function (rb) {
+            return !(fbx + fw < rb.x1 || fbx > rb.x2 || fby + fh < rb.y1 || fby > rb.y2);
+          });
+          if (oi > 0 && hitsExisting) {
+            ctx.restore();
+            return;
+          }
+
+          ctx.strokeStyle = oi === 0 ? "rgba(251,191,36,0.72)" : "rgba(56,189,248,0.45)";
+          ctx.lineWidth = 1;
+          ctx.setLineDash([3, 2]);
+          ctx.beginPath();
+          ctx.moveTo(p3.x, p3.y);
+          ctx.lineTo(fx, fby);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = oi === 0 ? "rgba(11,27,44,0.94)" : "rgba(10,22,36,0.82)";
+          ctx.strokeStyle = oi === 0 ? "#FBBF24" : "rgba(125,211,252,0.45)";
+          ctx.lineWidth = oi === 0 ? 1.4 : 1;
+          ctx.beginPath();
+          if (ctx.roundRect) ctx.roundRect(fbx, fby, fw, fh, 4);
+          else ctx.rect(fbx, fby, fw, fh);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = oi === 0 ? "#FDE68A" : "#BAE6FD";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(tagStr, fx, fy + 0.5);
+          ctx.restore();
+
+          placedBoxes.push({ x1: fbx - 3, y1: fby - 3, x2: fbx + fw + 3, y2: fby + fh + 3 });
+        });
+      }
+
       state.hitBoxes = hitBoxes;
     }
 
