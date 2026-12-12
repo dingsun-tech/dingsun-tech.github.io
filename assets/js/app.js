@@ -2485,3 +2485,808 @@ Object.assign(window.__TWIN_CUSTOM_SCENES || (window.__TWIN_CUSTOM_SCENES = {}),
     }
   });
 })();
+
+(function () {
+  var REDLINE_MARGIN = 25;
+  var BREAKER_SWING = 35;
+  var CIF_FREIGHT = 28;
+
+  var COMMODITIES = {
+    cpo:  { anchor: 892, netback: 888, costs: [620, 95, 75, 52], baseMargin: 46, lo: 7, hi: 13 },
+    pome: { anchor: 778, netback: 772, costs: [515, 88, 72, 49], baseMargin: 48, lo: 8, hi: 12 },
+    pfad: { anchor: 835, netback: 830, costs: [565, 90, 74, 51], baseMargin: 47, lo: 8, hi: 12 },
+    uco:  { anchor: 968, netback: 962, costs: [685, 96, 78, 56], baseMargin: 48, lo: 10, hi: 14 },
+    pk:   { anchor: 648, netback: 642, costs: [425, 72, 65, 42], baseMargin: 40, lo: 7, hi: 11 }
+  };
+
+  var PORTS = {
+    dumai: 0,
+    belawan: 4,
+    balikpapan: 8,
+    gresik: 11
+  };
+
+  var QTY_ADJ = { "500": 6, "1500": 0, "3000": -6 };
+  var FREQ_ADJ = { spot: 4, monthly: 0, annual: -5 };
+
+  var I18N = {
+    zh: {
+      comm: { cpo: "CPO 毛棕榈油", pome: "POME 油", pfad: "PFAD 棕榈脂肪酸", uco: "UCO 废弃食用油", pk: "PK 棕榈仁" },
+      port: { dumai: "Dumai 杜迈港", belawan: "Belawan 勿拉湾港", balikpapan: "Balikpapan 巴厘巴板港", gresik: "Gresik 锦石港" },
+      qty:  { "500": "500 t", "1500": "1,500 t", "3000": "3,000 t" },
+      freq: { spot: "单次现货", monthly: "月度滚动", annual: "年度长协" },
+      pubLabel: "公开市场参考区间",
+      pubNotice: "仅公开市场参考区间，不含企业内部底价；正式报价请联系下方 WhatsApp 顾问",
+      pubCif: "含模拟海运费 +$28/t",
+      pubFob: "离岸装船参考口径",
+      floorNoteBase: "含 4 维模拟成本合计 · 点击 −/+ 按 $5/t 实时调测",
+      floorNoteAdj: "含港口调节与海运模拟项：",
+      bannerOkTitle: "风控校验通过 · 4 道防线正常，允许生成差异化报价单",
+      bannerOkSub: "底线成本低于外部参考锚点，单吨毛利高于 $25/t 利润红线，24h 波动处于 $35/t 阈值内。",
+      bannerLockTitle: "已锁定报价权限 · 禁止对外输出",
+      bannerReview: "已推送至管理层人工复核",
+      reasonAnchor: "现货锚定倒挂预警（底线成本高于外部参考价）",
+      reasonValve: "跌破动态利润红线（单吨毛利低于 $25/t）",
+      reasonBreaker: "24h 波动超过 $35/t 熔断阈值",
+      chkAnchorName: "① 现货锚定校验",
+      chkValveName: "② 动态利润阀门",
+      chkBreakerName: "③ 24h 波动熔断",
+      chkSnapName: "④ 历史追溯快照",
+      pillAnchorOk: "正常",
+      pillAnchorBad: "倒挂预警 · 严禁报价",
+      pillValveOk: "达标",
+      pillValveBad: "低于红线 · 已锁权",
+      pillBreakerOk: "稳态",
+      pillBreakerBad: "已熔断 · 转管理层复核",
+      pillSnapOk: "可倒查",
+      descAnchorOk: function (fl, an, nb) { return "底线 $" + fl + "/t ≤ 外部参考 $" + an + "/t（离岸反推 $" + nb + "/t）"; },
+      descAnchorBad: function (fl, an, diff) { return "底线 $" + fl + "/t 高于外部参考 $" + an + "/t（倒挂 $" + diff + "/t），严禁对外报价"; },
+      descValveOk: function (sp) { return "当前价差 " + fmtSigned(sp) + "/t ≥ 动态利润红线 $25/t"; },
+      descValveBad: function (sp) { return "当前价差 " + fmtSigned(sp) + "/t 低于利润红线 $25/t，报价权限已锁定"; },
+      descBreakerOk: function (sw) { return "24h 测算波动 ±$" + sw + "/t ≤ 熔断阈值 $35/t"; },
+      descBreakerBad: function (sw) { return "24h 测算波动 ±$" + sw + "/t 超过 $35/t 阈值，已自动熔断并转管理层人工复核"; },
+      descSnap: function (n) { return "已封存 " + n + " 条快照 · 支持按单倒查底层参数"; },
+      quoteRec: "建议对外报价",
+      quoteBlocked: "报价已锁定（风控拦截）",
+      quoteFormula: "实时底线成本 + 合理利润空间",
+      quoteBlockedSub: "触发风控防线 · 需管理层人工复核解锁",
+      quoteMargin: "预计单吨毛利空间",
+      quoteAnchor: "外部锚定参考",
+      btnGenOk: "📄 生成差异化报价单并封存快照",
+      btnGenLock: "🔒 风控已锁权 · 需管理层人工复核",
+      snapStatusOk: "校验通过 · 已封存",
+      snapApproverOk: "风控自动核验放行（模拟）",
+      snapDetailTitle: "底层参数快照回溯卡",
+      dTs: "封存时间",
+      dSpec: "交易规格",
+      dDims: "四维成本拆解（USD/t）",
+      dFloor: "核算底线成本",
+      dAnchor: "外部市场锚定",
+      dQuote: "封存对外报价",
+      dSpread: "单吨毛利空间",
+      dSwing: "24h 测算波动",
+      dRisk: "风控校验结果",
+      dApprover: "审批与流转状态",
+      portAdjLbl: "港口",
+      cifAdjLbl: "CIF 海运"
+    },
+    en: {
+      comm: { cpo: "CPO Crude Palm Oil", pome: "POME Oil", pfad: "PFAD Palm Fatty Acid", uco: "UCO Used Cooking Oil", pk: "PK Palm Kernel" },
+      port: { dumai: "Dumai Port", belawan: "Belawan Port", balikpapan: "Balikpapan Port", gresik: "Gresik Port" },
+      qty:  { "500": "500 t", "1500": "1,500 t", "3000": "3,000 t" },
+      freq: { spot: "Single Spot Cargo", monthly: "Monthly Rolling", annual: "Annual Framework" },
+      pubLabel: "Public Market Reference Range",
+      pubNotice: "Public market reference range only, excluding internal floor costs; contact our WhatsApp advisor below for formal quotations",
+      pubCif: "Includes simulated sea freight +$28/t",
+      pubFob: "FOB loading benchmark basis",
+      floorNoteBase: "Sum of 4 simulated dimensions · Adjust by $5/t with −/+",
+      floorNoteAdj: "Includes port & sea freight adjustment: ",
+      bannerOkTitle: "Risk Checks Passed · All 4 defense lines clear, differentiated quoting enabled",
+      bannerOkSub: "Floor cost sits below external anchor, margin spread exceeds the $25/t redline, and 24h swing stays within $35/t.",
+      bannerLockTitle: "Quoting Locked · External Output Blocked",
+      bannerReview: "Routed to Management review",
+      reasonAnchor: "Spot anchor inversion alert (floor cost exceeds external market benchmark)",
+      reasonValve: "Dynamic profit redline breached (margin spread below $25/t)",
+      reasonBreaker: "24h volatility swing exceeded $35/t circuit breaker threshold",
+      chkAnchorName: "① Spot Anchor Check",
+      chkValveName: "② Dynamic Profit Valve",
+      chkBreakerName: "③ 24h Volatility Breaker",
+      chkSnapName: "④ Audit Snapshot Trail",
+      pillAnchorOk: "Normal",
+      pillAnchorBad: "Inverted · Blocked",
+      pillValveOk: "Clear",
+      pillValveBad: "Below Redline · Locked",
+      pillBreakerOk: "Steady",
+      pillBreakerBad: "Tripped · Management Review",
+      pillSnapOk: "Auditable",
+      descAnchorOk: function (fl, an, nb) { return "Floor $" + fl + "/t ≤ market anchor $" + an + "/t (netback $" + nb + "/t)"; },
+      descAnchorBad: function (fl, an, diff) { return "Floor $" + fl + "/t exceeds anchor $" + an + "/t (inverted by $" + diff + "/t); quoting blocked"; },
+      descValveOk: function (sp) { return "Current spread " + fmtSigned(sp) + "/t ≥ $25/t profit redline"; },
+      descValveBad: function (sp) { return "Current spread " + fmtSigned(sp) + "/t is below $25/t redline; quoting locked"; },
+      descBreakerOk: function (sw) { return "24h swing ±$" + sw + "/t ≤ $35/t breaker threshold"; },
+      descBreakerBad: function (sw) { return "24h swing ±$" + sw + "/t exceeds $35/t threshold; locked for Management review"; },
+      descSnap: function (n) { return n + " frozen snapshots · full parameter audit trail"; },
+      quoteRec: "Suggested External Quote",
+      quoteBlocked: "Quote Locked (Risk Control Block)",
+      quoteFormula: "Live floor cost + target margin spread",
+      quoteBlockedSub: "Risk line triggered · Management review required",
+      quoteMargin: "Est. Gross Margin per Ton",
+      quoteAnchor: "External Market Anchor",
+      btnGenOk: "📄 Generate Differentiated Quote & Freeze Snapshot",
+      btnGenLock: "🔒 Quoting Locked · Management Review Required",
+      snapStatusOk: "Passed · Frozen",
+      snapApproverOk: "Auto-cleared by Risk Rules (Sim)",
+      snapDetailTitle: "Frozen Parameter Audit Card",
+      dTs: "Timestamp",
+      dSpec: "Trade Terms",
+      dDims: "4D Cost Breakdown (USD/t)",
+      dFloor: "Calculated Floor Cost",
+      dAnchor: "External Market Anchor",
+      dQuote: "Frozen External Quote",
+      dSpread: "Margin Spread",
+      dSwing: "24h Measured Swing",
+      dRisk: "Risk Check Result",
+      dApprover: "Approval & Routing",
+      portAdjLbl: "Port",
+      cifAdjLbl: "CIF freight"
+    },
+    id: {
+      comm: { cpo: "CPO Minyak Sawit Mentah", pome: "Minyak POME", pfad: "PFAD Asam Lemak Sawit", uco: "UCO Minyak Jelantah", pk: "PK Inti Sawit" },
+      port: { dumai: "Pelabuhan Dumai", belawan: "Pelabuhan Belawan", balikpapan: "Pelabuhan Balikpapan", gresik: "Pelabuhan Gresik" },
+      qty:  { "500": "500 t", "1500": "1,500 t", "3000": "3,000 t" },
+      freq: { spot: "Spot Pesanan Tunggal", monthly: "Bulanan Bergulir", annual: "Kontrak Tahunan" },
+      pubLabel: "Kisaran Referensi Pasar Publik",
+      pubNotice: "Hanya kisaran referensi pasar publik tanpa harga dasar internal; hubungi penasihat WhatsApp di bawah untuk penawaran resmi",
+      pubCif: "Termasuk simulasi ongkos kapal +$28/t",
+      pubFob: "Acuan muat FOB pelabuhan",
+      floorNoteBase: "Total 4 dimensi biaya simulasi · Ubah $5/t dengan tombol −/+",
+      floorNoteAdj: "Termasuk penyesuaian pelabuhan & kapal: ",
+      bannerOkTitle: "Validasi Risiko Lolos · 4 lini pertahanan normal, pembuatan penawaran aktif",
+      bannerOkSub: "Biaya dasar di bawah jangkar pasar, margin melampaui batas $25/t, dan fluktuasi 24 jam berada di bawah ambang $35/t.",
+      bannerLockTitle: "Hak Penawaran Dikunci · Keluaran Eksternal Diblokir",
+      bannerReview: "Diteruskan ke Tinjauan manajemen",
+      reasonAnchor: "Peringatan inversi jangkar spot (biaya dasar melampaui acuan pasar)",
+      reasonValve: "Margin di bawah batas minimum ($25/t)",
+      reasonBreaker: "Fluktuasi 24 jam melebihi ambang pemutus $35/t",
+      chkAnchorName: "① Validasi Jangkar Spot",
+      chkValveName: "② Katup Batas Margin",
+      chkBreakerName: "③ Pemutus Volatilitas 24 Jam",
+      chkSnapName: "④ Jejak Cuplikan Historis",
+      pillAnchorOk: "Normal",
+      pillAnchorBad: "Inversi · Diblokir",
+      pillValveOk: "Terpenuhi",
+      pillValveBad: "Di Bawah Batas · Dikunci",
+      pillBreakerOk: "Stabil",
+      pillBreakerBad: "Memutus · Tinjauan Manajemen",
+      pillSnapOk: "Dapat Diaudit",
+      descAnchorOk: function (fl, an, nb) { return "Dasar $" + fl + "/t ≤ acuan pasar $" + an + "/t (netback $" + nb + "/t)"; },
+      descAnchorBad: function (fl, an, diff) { return "Dasar $" + fl + "/t melampaui acuan $" + an + "/t (inversi $" + diff + "/t); penawaran diblokir"; },
+      descValveOk: function (sp) { return "Margin " + fmtSigned(sp) + "/t ≥ batas minimum $25/t"; },
+      descValveBad: function (sp) { return "Margin " + fmtSigned(sp) + "/t di bawah batas $25/t; hak penawaran dikunci"; },
+      descBreakerOk: function (sw) { return "Fluktuasi 24 jam ±$" + sw + "/t ≤ ambang $35/t"; },
+      descBreakerBad: function (sw) { return "Fluktuasi 24 jam ±$" + sw + "/t melampaui $35/t; dikunci untuk Tinjauan manajemen"; },
+      descSnap: function (n) { return n + " cuplikan dibekukan · siap diaudit per transaksi"; },
+      quoteRec: "Saran Penawaran Eksternal",
+      quoteBlocked: "Penawaran Dikunci (Kontrol Risiko)",
+      quoteFormula: "Harga dasar internal + ruang margin wajar",
+      quoteBlockedSub: "Lini risiko aktif · Perlu Tinjauan manajemen",
+      quoteMargin: "Estimasi Margin per Ton",
+      quoteAnchor: "Jangkar Pasar Eksternal",
+      btnGenOk: "📄 Buat Penawaran & Bekukan Cuplikan",
+      btnGenLock: "🔒 Terkunci · Perlu Tinjauan Manajemen",
+      snapStatusOk: "Lolos · Dibekukan",
+      snapApproverOk: "Disetujui Otomatis Aturan Risiko (Simulasi)",
+      snapDetailTitle: "Kartu Audit Parameter Beku",
+      dTs: "Waktu Cuplikan",
+      dSpec: "Spesifikasi Transaksi",
+      dDims: "Rincian Biaya 4 Dimensi (USD/t)",
+      dFloor: "Harga Dasar Terhitung",
+      dAnchor: "Jangkar Pasar Eksternal",
+      dQuote: "Penawaran Eksternal Beku",
+      dSpread: "Ruang Margin per Ton",
+      dSwing: "Fluktuasi 24 Jam",
+      dRisk: "Hasil Validasi Risiko",
+      dApprover: "Status Persetujuan",
+      portAdjLbl: "Pelabuhan",
+      cifAdjLbl: "Kapal CIF"
+    }
+  };
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function fmtNum(n) {
+    var neg = n < 0;
+    var s = String(Math.abs(Math.round(n)));
+    var out = "";
+    var count = 0;
+    for (var i = s.length - 1; i >= 0; i--) {
+      out = s.charAt(i) + out;
+      count += 1;
+      if (count === 3 && i > 0) {
+        out = "," + out;
+        count = 0;
+      }
+    }
+    return (neg ? "-" : "") + out;
+  }
+
+  function fmtSigned(n) {
+    var v = Math.round(n);
+    if (v > 0) return "+$" + fmtNum(v);
+    if (v < 0) return "-$" + fmtNum(Math.abs(v));
+    return "$0";
+  }
+
+  function pad2(n) {
+    return n < 10 ? "0" + n : String(n);
+  }
+
+  function pad3(n) {
+    if (n < 10) return "00" + n;
+    if (n < 100) return "0" + n;
+    return String(n);
+  }
+
+  function defaultSnapshots() {
+    return [
+      {
+        id: "SNAP-20261212-003",
+        ts: "2026-12-12 09:40 WIB",
+        commodity: "cpo",
+        port: "dumai",
+        term: "FOB",
+        qty: "1500",
+        freq: "monthly",
+        costs: [620, 95, 75, 52],
+        portDelta: 0,
+        cifFreight: 0,
+        floor: 842,
+        anchor: 892,
+        netback: 888,
+        quote: 888,
+        spread: 46,
+        swing: 14
+      },
+      {
+        id: "SNAP-20261211-002",
+        ts: "2026-12-11 16:15 WIB",
+        commodity: "pfad",
+        port: "belawan",
+        term: "CIF",
+        qty: "1500",
+        freq: "monthly",
+        costs: [565, 90, 74, 51],
+        portDelta: 4,
+        cifFreight: 28,
+        floor: 812,
+        anchor: 867,
+        netback: 862,
+        quote: 859,
+        spread: 47,
+        swing: 16
+      },
+      {
+        id: "SNAP-20261210-001",
+        ts: "2026-12-10 14:22 WIB",
+        commodity: "pome",
+        port: "balikpapan",
+        term: "FOB",
+        qty: "3000",
+        freq: "annual",
+        costs: [515, 88, 72, 49],
+        portDelta: 8,
+        cifFreight: 0,
+        floor: 732,
+        anchor: 786,
+        netback: 780,
+        quote: 769,
+        spread: 37,
+        swing: 12
+      }
+    ];
+  }
+
+  function bindBoard(board) {
+    if (!board || board.dataset.pricingBound === "1") return;
+    board.dataset.pricingBound = "1";
+
+    var lang = board.getAttribute("data-lang");
+    var t = I18N[lang] || I18N.en;
+
+    var state = {
+      commodity: "cpo",
+      port: "dumai",
+      term: "FOB",
+      qty: "1500",
+      freq: "monthly",
+      marginAdj: 0,
+      costs: COMMODITIES.cpo.costs.slice(),
+      swing24h: 14,
+      preset: "normal",
+      snapshots: defaultSnapshots(),
+      selectedSnapId: "SNAP-20261212-003",
+      seq: 3
+    };
+
+    // Elements: View Switcher
+    var viewBtns = board.querySelectorAll("[data-pricing-view]");
+    var viewPanels = board.querySelectorAll("[data-pricing-panel]");
+
+    // Elements: Public Estimator
+    var pubComm = board.querySelector("[data-pub-commodity]");
+    var pubPort = board.querySelector("[data-pub-port]");
+    var pubTerm = board.querySelector("[data-pub-term]");
+    var pubQty = board.querySelector("[data-pub-qty]");
+    var pubRes = board.querySelector("[data-pub-result]");
+
+    // Elements: Internal Risk Cockpit
+    var presetBtns = board.querySelectorAll("[data-risk-preset]");
+    var bannerEl = board.querySelector("[data-risk-banner]");
+    var stepBtns = board.querySelectorAll("[data-cost-step]");
+    var floorEl = board.querySelector("[data-int-floor]");
+    var floorNoteEl = board.querySelector("[data-int-floor-note]");
+    var chkAnchor = board.querySelector("[data-check-anchor]");
+    var chkValve = board.querySelector("[data-check-valve]");
+    var chkBreaker = board.querySelector("[data-check-breaker]");
+    var chkSnap = board.querySelector("[data-check-snap]");
+
+    var intComm = board.querySelector("[data-int-commodity]");
+    var intQty = board.querySelector("[data-int-qty]");
+    var intPort = board.querySelector("[data-int-port]");
+    var intFreq = board.querySelector("[data-int-freq]");
+    var intTerm = board.querySelector("[data-int-term]");
+    var intMarginAdj = board.querySelector("[data-int-margin-adj]");
+    var intMarginVal = board.querySelector("[data-int-margin-val]");
+    var intQuoteCard = board.querySelector("[data-int-quote-card]");
+    var genBtn = board.querySelector("[data-gen-quote]");
+
+    var snapTbody = board.querySelector("[data-snap-tbody]");
+    var snapDetail = board.querySelector("[data-snap-detail]");
+
+    function setActiveView(target) {
+      for (var i = 0; i < viewBtns.length; i++) {
+        var b = viewBtns[i];
+        var active = b.getAttribute("data-pricing-view") === target;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      }
+      for (var j = 0; j < viewPanels.length; j++) {
+        var p = viewPanels[j];
+        var show = p.getAttribute("data-pricing-panel") === target;
+        p.classList.toggle("is-active", show);
+        p.hidden = !show;
+      }
+      window.dispatchEvent(new Event("resize"));
+    }
+
+    for (var vi = 0; vi < viewBtns.length; vi++) {
+      viewBtns[vi].addEventListener("click", function () {
+        setActiveView(this.getAttribute("data-pricing-view"));
+      });
+    }
+
+    function updatePublicEstimator() {
+      if (!pubRes || !pubComm || !pubPort || !pubTerm || !pubQty) return;
+      var ck = pubComm.value;
+      var pk = pubPort.value;
+      var tk = pubTerm.value;
+      var qk = pubQty.value;
+      var m = COMMODITIES[ck] || COMMODITIES.cpo;
+      var pd = PORTS[pk] || 0;
+      var cif = tk === "CIF" ? CIF_FREIGHT : 0;
+      var qAdj = QTY_ADJ[qk] || 0;
+      var mid = m.anchor + pd + cif + qAdj;
+      var lo = mid - m.lo;
+      var hi = mid + m.hi;
+      var termNote = tk === "CIF" ? t.pubCif : t.pubFob;
+
+      pubRes.innerHTML =
+        '<div class="pricing-pub-res-main">' +
+        '<span class="pricing-pub-res-kicker">' + escHtml(t.pubLabel) + "</span>" +
+        '<strong class="pricing-pub-res-range">USD ' + fmtNum(lo) + " – " + fmtNum(hi) + " / t</strong>" +
+        '<span class="pricing-pub-res-meta">' +
+        escHtml((t.comm[ck] || ck) + " · " + (t.port[pk] || pk) + " · " + tk + " · " + (t.qty[qk] || qk) + " · " + termNote) +
+        "</span>" +
+        "</div>" +
+        '<div class="pricing-pub-res-note">' + escHtml(t.pubNotice) + "</div>";
+    }
+
+    if (pubComm) pubComm.addEventListener("change", updatePublicEstimator);
+    if (pubPort) pubPort.addEventListener("change", updatePublicEstimator);
+    if (pubTerm) pubTerm.addEventListener("change", updatePublicEstimator);
+    if (pubQty) pubQty.addEventListener("change", updatePublicEstimator);
+
+    function computeInternal() {
+      var m = COMMODITIES[state.commodity] || COMMODITIES.cpo;
+      var pd = PORTS[state.port] || 0;
+      var cif = state.term === "CIF" ? CIF_FREIGHT : 0;
+      var baseFloor = state.costs[0] + state.costs[1] + state.costs[2] + state.costs[3];
+      var effectiveFloor = baseFloor + pd + cif;
+      var marketAnchor = m.anchor + pd + cif;
+      var netbackLine = m.netback + pd + cif;
+      var qAdj = QTY_ADJ[state.qty] || 0;
+      var fAdj = FREQ_ADJ[state.freq] || 0;
+      var proposedSpread = m.baseMargin + qAdj + fAdj + state.marginAdj;
+      var marketGap = marketAnchor - effectiveFloor;
+      var effectiveSpread = proposedSpread < marketGap ? proposedSpread : marketGap;
+      var suggestedQuote = effectiveFloor + effectiveSpread;
+
+      var anchorBad = effectiveFloor > marketAnchor || effectiveFloor > netbackLine;
+      var valveBad = effectiveSpread < REDLINE_MARGIN;
+      var breakerBad = state.swing24h > BREAKER_SWING;
+      var locked = anchorBad || valveBad || breakerBad;
+
+      return {
+        portDelta: pd,
+        cifFreight: cif,
+        baseFloor: baseFloor,
+        floor: effectiveFloor,
+        anchor: marketAnchor,
+        netback: netbackLine,
+        spread: effectiveSpread,
+        quote: suggestedQuote,
+        swing: state.swing24h,
+        anchorBad: anchorBad,
+        valveBad: valveBad,
+        breakerBad: breakerBad,
+        locked: locked
+      };
+    }
+
+    function setCheckBox(el, name, pill, desc, isBad) {
+      if (!el) return;
+      el.classList.toggle("is-ok", !isBad);
+      el.classList.toggle("is-alert", !!isBad);
+      el.innerHTML =
+        '<div class="pricing-check-top">' +
+        "<strong>" + escHtml(name) + "</strong>" +
+        '<span class="pricing-check-pill">' + escHtml(pill) + "</span>" +
+        "</div>" +
+        '<div class="pricing-check-desc">' + escHtml(desc) + "</div>";
+    }
+
+    function renderSnapshotDetail(snap) {
+      if (!snapDetail || !snap) return;
+      var dims = snap.costs;
+      var dimText = "① $" + dims[0] + " · ② $" + dims[1] + " · ③ $" + dims[2] + " · ④ $" + dims[3];
+      var extra = [];
+      if (snap.portDelta) extra.push("+$" + snap.portDelta + " " + t.portAdjLbl);
+      if (snap.cifFreight) extra.push("+$" + snap.cifFreight + " " + t.cifAdjLbl);
+      if (extra.length) dimText += " (" + extra.join(", ") + ")";
+
+      var specLine =
+        (t.comm[snap.commodity] || snap.commodity) + " · " +
+        (t.port[snap.port] || snap.port) + " · " +
+        snap.term + " · " +
+        (t.qty[snap.qty] || snap.qty) + " · " +
+        (t.freq[snap.freq] || snap.freq);
+
+      snapDetail.innerHTML =
+        '<div class="pricing-snap-detail-head">' +
+        "<strong>" + escHtml(t.snapDetailTitle) + "</strong>" +
+        '<span class="pricing-snap-id-pill">' + escHtml(snap.id) + "</span>" +
+        "</div>" +
+        '<dl class="pricing-snap-dl">' +
+        "<div><dt>" + escHtml(t.dTs) + "</dt><dd>" + escHtml(snap.ts) + "</dd></div>" +
+        "<div><dt>" + escHtml(t.dSpec) + "</dt><dd>" + escHtml(specLine) + "</dd></div>" +
+        '<div class="pricing-snap-dl-wide"><dt>' + escHtml(t.dDims) + "</dt><dd>" + escHtml(dimText) + "</dd></div>" +
+        "<div><dt>" + escHtml(t.dFloor) + "</dt><dd>USD " + fmtNum(snap.floor) + " / t</dd></div>" +
+        "<div><dt>" + escHtml(t.dAnchor) + "</dt><dd>USD " + fmtNum(snap.anchor) + " / t</dd></div>" +
+        "<div><dt>" + escHtml(t.dQuote) + "</dt><dd><strong>USD " + fmtNum(snap.quote) + " / t</strong></dd></div>" +
+        '<div><dt>' + escHtml(t.dSpread) + '</dt><dd class="is-pos">' + escHtml(fmtSigned(snap.spread)) + " / t</dd></div>" +
+        "<div><dt>" + escHtml(t.dSwing) + "</dt><dd>±$" + snap.swing + " / t</dd></div>" +
+        '<div><dt>' + escHtml(t.dRisk) + '</dt><dd class="is-pos">' + escHtml(t.snapStatusOk) + "</dd></div>" +
+        "<div><dt>" + escHtml(t.dApprover) + "</dt><dd>" + escHtml(t.snapApproverOk) + "</dd></div>" +
+        "</dl>";
+    }
+
+    function renderSnapshotTable() {
+      if (!snapTbody) return;
+      var html = "";
+      var activeSnap = state.snapshots[0];
+      for (var i = 0; i < state.snapshots.length; i++) {
+        var s = state.snapshots[i];
+        var isSel = s.id === state.selectedSnapId;
+        if (isSel) activeSnap = s;
+        var specCell = (t.comm[s.commodity] || s.commodity) + " · " + (t.port[s.port] || s.port) + " · " + s.term;
+        html +=
+          '<tr class="pricing-snap-row' + (isSel ? " is-selected" : "") + '" data-snap-id="' + escHtml(s.id) + '" tabindex="0">' +
+          '<td class="pricing-snap-code">' + escHtml(s.id) + "</td>" +
+          "<td>" + escHtml(s.ts) + "</td>" +
+          "<td>" + escHtml(specCell) + "</td>" +
+          "<td>USD " + fmtNum(s.floor) + "</td>" +
+          "<td><strong>USD " + fmtNum(s.quote) + "</strong></td>" +
+          '<td class="is-pos">' + escHtml(fmtSigned(s.spread)) + "/t</td>" +
+          '<td><span class="pricing-snap-tag">' + escHtml(t.snapStatusOk) + "</span></td>" +
+          "</tr>";
+      }
+      snapTbody.innerHTML = html;
+      renderSnapshotDetail(activeSnap);
+    }
+
+    function renderInternal() {
+      var res = computeInternal();
+
+      // Update 4D cost displays and flex-proportional stacked bar (zero percent signs)
+      for (var idx = 0; idx < 4; idx++) {
+        var valNode = board.querySelector('[data-cost-val="' + idx + '"]');
+        if (valNode) valNode.textContent = "$" + fmtNum(state.costs[idx]);
+        var segNode = board.querySelector('[data-cost-seg="' + idx + '"]');
+        if (segNode) segNode.style.flex = Math.max(10, state.costs[idx]) + " 1 0";
+      }
+      if (floorEl) floorEl.textContent = fmtNum(res.floor);
+      if (floorNoteEl) {
+        if (res.portDelta || res.cifFreight) {
+          var parts = [];
+          if (res.portDelta) parts.push(t.portAdjLbl + " +$" + res.portDelta + "/t");
+          if (res.cifFreight) parts.push(t.cifAdjLbl + " +$" + res.cifFreight + "/t");
+          floorNoteEl.textContent = t.floorNoteAdj + parts.join(" · ");
+        } else {
+          floorNoteEl.textContent = t.floorNoteBase;
+        }
+      }
+
+      // Preset button active states
+      for (var pi = 0; pi < presetBtns.length; pi++) {
+        var pb = presetBtns[pi];
+        var isCur = pb.getAttribute("data-risk-preset") === state.preset;
+        pb.classList.toggle("is-active", isCur);
+        pb.setAttribute("aria-pressed", isCur ? "true" : "false");
+      }
+
+      // Banner
+      if (bannerEl) {
+        bannerEl.classList.toggle("is-ok", !res.locked);
+        bannerEl.classList.toggle("is-locked", res.locked);
+        bannerEl.classList.toggle("is-breaker", res.breakerBad && !res.anchorBad && !res.valveBad);
+        if (!res.locked) {
+          bannerEl.innerHTML =
+            '<div class="pricing-banner-title">' + escHtml(t.bannerOkTitle) + "</div>" +
+            '<div class="pricing-banner-sub">' + escHtml(t.bannerOkSub) + "</div>";
+        } else {
+          var reasons = [];
+          if (res.anchorBad) reasons.push(t.reasonAnchor);
+          if (res.valveBad) reasons.push(t.reasonValve);
+          if (res.breakerBad) reasons.push(t.reasonBreaker);
+          bannerEl.innerHTML =
+            '<div class="pricing-banner-title">' + escHtml(t.bannerLockTitle) + " · " + escHtml(t.bannerReview) + "</div>" +
+            '<div class="pricing-banner-sub">' + escHtml(reasons.join(" / ")) + "</div>";
+        }
+      }
+
+      // 4 Defense Line Checks
+      setCheckBox(
+        chkAnchor,
+        t.chkAnchorName,
+        res.anchorBad ? t.pillAnchorBad : t.pillAnchorOk,
+        res.anchorBad
+          ? t.descAnchorBad(fmtNum(res.floor), fmtNum(res.anchor), fmtNum(Math.max(1, res.floor - res.anchor)))
+          : t.descAnchorOk(fmtNum(res.floor), fmtNum(res.anchor), fmtNum(res.netback)),
+        res.anchorBad
+      );
+      setCheckBox(
+        chkValve,
+        t.chkValveName,
+        res.valveBad ? t.pillValveBad : t.pillValveOk,
+        res.valveBad ? t.descValveBad(res.spread) : t.descValveOk(res.spread),
+        res.valveBad
+      );
+      setCheckBox(
+        chkBreaker,
+        t.chkBreakerName,
+        res.breakerBad ? t.pillBreakerBad : t.pillBreakerOk,
+        res.breakerBad ? t.descBreakerBad(res.swing) : t.descBreakerOk(res.swing),
+        res.breakerBad
+      );
+      setCheckBox(
+        chkSnap,
+        t.chkSnapName,
+        t.pillSnapOk,
+        t.descSnap(state.snapshots.length),
+        false
+      );
+
+      // Margin adj label
+      if (intMarginVal) intMarginVal.textContent = fmtSigned(state.marginAdj) + "/t";
+
+      // Quote Output Card
+      if (intQuoteCard) {
+        intQuoteCard.classList.toggle("is-locked", res.locked);
+        var spreadCls = res.spread >= REDLINE_MARGIN ? "is-pos" : "is-neg";
+        intQuoteCard.innerHTML =
+          '<div class="pricing-quote-main">' +
+          '<span class="pricing-quote-kicker">' + escHtml(res.locked ? t.quoteBlocked : t.quoteRec) + "</span>" +
+          '<strong class="pricing-quote-price">' + (res.locked ? "LOCKED" : ("USD " + fmtNum(res.quote) + " / t")) + "</strong>" +
+          '<span class="pricing-quote-sub">' + escHtml(res.locked ? t.quoteBlockedSub : t.quoteFormula) + "</span>" +
+          "</div>" +
+          '<div class="pricing-quote-metrics">' +
+          '<div><span>' + escHtml(t.quoteMargin) + '</span><strong class="' + spreadCls + '">' + escHtml(fmtSigned(res.spread)) + " / t</strong></div>" +
+          "<div><span>" + escHtml(t.quoteAnchor) + "</span><strong>USD " + fmtNum(res.anchor) + " / t</strong></div>" +
+          "</div>";
+      }
+
+      // Generate Quote Button
+      if (genBtn) {
+        genBtn.disabled = res.locked;
+        genBtn.classList.toggle("is-locked", res.locked);
+        genBtn.textContent = res.locked ? t.btnGenLock : t.btnGenOk;
+      }
+    }
+
+    function applyPreset(presetKey) {
+      var m = COMMODITIES[state.commodity] || COMMODITIES.cpo;
+      var baseCosts = m.costs.slice();
+      var baseFloor = baseCosts[0] + baseCosts[1] + baseCosts[2] + baseCosts[3];
+      var headroom = m.anchor - baseFloor;
+
+      state.preset = presetKey;
+      state.costs = baseCosts;
+      state.marginAdj = 0;
+      state.swing24h = 14;
+
+      if (presetKey === "inverted") {
+        state.costs[0] = baseCosts[0] + headroom + 10;
+        state.swing24h = 18;
+      } else if (presetKey === "redline") {
+        state.costs[0] = baseCosts[0] + Math.max(10, headroom - 20);
+        state.swing24h = 16;
+        state.marginAdj = -10;
+      } else if (presetKey === "breaker") {
+        state.swing24h = 42;
+      }
+
+      if (intMarginAdj) intMarginAdj.value = String(state.marginAdj);
+      renderInternal();
+    }
+
+    for (var ri = 0; ri < presetBtns.length; ri++) {
+      presetBtns[ri].addEventListener("click", function () {
+        applyPreset(this.getAttribute("data-risk-preset"));
+      });
+    }
+
+    for (var si = 0; si < stepBtns.length; si++) {
+      stepBtns[si].addEventListener("click", function () {
+        var idx = parseInt(this.getAttribute("data-cost-idx"), 10);
+        var delta = parseInt(this.getAttribute("data-cost-step"), 10);
+        if (idx >= 0 && idx < 4 && !isNaN(delta)) {
+          var nextVal = state.costs[idx] + delta;
+          if (nextVal < 15) nextVal = 15;
+          if (nextVal > 1400) nextVal = 1400;
+          state.costs[idx] = nextVal;
+          state.preset = "custom";
+          renderInternal();
+        }
+      });
+    }
+
+    if (intComm) {
+      intComm.addEventListener("change", function () {
+        state.commodity = this.value;
+        applyPreset("normal");
+      });
+    }
+    if (intQty) {
+      intQty.addEventListener("change", function () {
+        state.qty = this.value;
+        renderInternal();
+      });
+    }
+    if (intPort) {
+      intPort.addEventListener("change", function () {
+        state.port = this.value;
+        renderInternal();
+      });
+    }
+    if (intFreq) {
+      intFreq.addEventListener("change", function () {
+        state.freq = this.value;
+        renderInternal();
+      });
+    }
+    if (intTerm) {
+      intTerm.addEventListener("change", function () {
+        state.term = this.value;
+        renderInternal();
+      });
+    }
+    if (intMarginAdj) {
+      intMarginAdj.addEventListener("input", function () {
+        state.marginAdj = parseInt(this.value, 10) || 0;
+        if (state.preset === "normal" && state.marginAdj !== 0) {
+          state.preset = "custom";
+        }
+        renderInternal();
+      });
+    }
+
+    if (genBtn) {
+      genBtn.addEventListener("click", function () {
+        var res = computeInternal();
+        if (res.locked) return;
+        state.seq += 1;
+        var now = new Date();
+        var stamp =
+          "2026-12-12 " +
+          pad2(now.getHours()) + ":" + pad2(now.getMinutes()) + " WIB";
+        var newId = "SNAP-20261212-" + pad3(state.seq);
+        var entry = {
+          id: newId,
+          ts: stamp,
+          commodity: state.commodity,
+          port: state.port,
+          term: state.term,
+          qty: state.qty,
+          freq: state.freq,
+          costs: state.costs.slice(),
+          portDelta: res.portDelta,
+          cifFreight: res.cifFreight,
+          floor: res.floor,
+          anchor: res.anchor,
+          netback: res.netback,
+          quote: res.quote,
+          spread: res.spread,
+          swing: res.swing
+        };
+        state.snapshots.unshift(entry);
+        state.selectedSnapId = newId;
+        renderSnapshotTable();
+        renderInternal();
+        window.dispatchEvent(new Event("resize"));
+      });
+    }
+
+    if (snapTbody) {
+      snapTbody.addEventListener("click", function (ev) {
+        var row = ev.target && ev.target.closest ? ev.target.closest("[data-snap-id]") : null;
+        if (!row) return;
+        state.selectedSnapId = row.getAttribute("data-snap-id");
+        renderSnapshotTable();
+      });
+      snapTbody.addEventListener("keydown", function (ev) {
+        if (ev.key !== "Enter" && ev.key !== " ") return;
+        var row = ev.target && ev.target.closest ? ev.target.closest("[data-snap-id]") : null;
+        if (!row) return;
+        ev.preventDefault();
+        state.selectedSnapId = row.getAttribute("data-snap-id");
+        renderSnapshotTable();
+      });
+    }
+
+    updatePublicEstimator();
+    renderSnapshotTable();
+    renderInternal();
+  }
+
+  window.__initPricingBoards = function (root) {
+    var scope = root || document;
+    var boards = scope.querySelectorAll("[data-pricing-board]");
+    for (var i = 0; i < boards.length; i++) {
+      bindBoard(boards[i]);
+    }
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      window.__initPricingBoards();
+    });
+  } else {
+    window.__initPricingBoards();
+  }
+
+  if (typeof MutationObserver !== "undefined") {
+    var spa = document.getElementById("spa-main");
+    if (spa) {
+      var mo = new MutationObserver(function () {
+        window.__initPricingBoards(spa);
+      });
+      mo.observe(spa, { childList: true });
+    }
+  }
+})();
