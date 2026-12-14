@@ -6327,3 +6327,15 @@ p, li, .station-summary { text-wrap: pretty; }
   }
   .btn-primary:hover, .btn-white:hover, .station-card:hover, .station-card--flagship:hover, .station-card--horizontal:hover { transform: none; }
 }
+
+/* 2026-12-14 clarity pass */
+.hero-five{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.hero-five a{font-size:.82rem;font-weight:700;padding:6px 11px;border-radius:999px;background:#EEF6FF;color:#0B4F8A;text-decoration:none;border:1px solid #CFE3F7}
+.hero-five a:hover{background:#DCEEFF}
+.sunny-hero--top-twin .hero-copy-band{margin:0 0 18px}
+.station-start{margin-top:8px;padding:8px 10px;border-radius:10px;background:#F2FAF0;font-size:.84rem;line-height:1.45}
+.station-start strong{color:#2E7D12}
+.page-start{margin-top:12px;padding:10px 14px;border-radius:12px;background:#F2FAF0;border:1px solid #D6EDCC;font-size:.92rem;line-height:1.5}
+.page-start strong{color:#2E7D12}
+@media (max-width:640px){.six-grid{grid-template-columns:1fr 1fr !important}}
+@media (max-width:420px){.six-grid{grid-template-columns:1fr !important}}

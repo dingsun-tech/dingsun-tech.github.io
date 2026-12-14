@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://example.co.id/sitemap.xml
+Sitemap: https://dingsun-tech.github.io/sitemap.xml
