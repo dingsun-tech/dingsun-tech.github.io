@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <title>三维孪生演示视频 · DINGSUN</title>
+  <link rel="icon" type="image/png" href="../assets/img/logo-mark.png">
+  <style>
+    :root {
+      --bg: #f4f7fa;
+      --card: #ffffff;
+      --ink: #0f1e2e;
+      --muted: #586b7e;
+      --line: #d8e2ec;
+      --blue: #0e8be8;
+      --green: #42ba12;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.5;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 4px 16px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .top img {
+      width: 30px;
+      height: auto;
+    }
+    .top h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    .top p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    @media (min-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(15, 30, 46, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .meta {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .player-box {
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      max-height: 72vh;
+      background: #0d1620;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+    .actions {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--green) 0%, var(--blue) 100%);
+    }
+    .btn.secondary {
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <img src="../assets/img/logo-mark.png" alt="DINGSUN">
+      <div>
+        <h1>三维实景漫游与机电管综对比</h1>
+        <p>1080×1920 竖屏 · 30 秒 · 含配乐 · 预留字幕停留</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <section class="card">
+        <h2>01 · 三维人视漫游（最新机电）</h2>
+        <p class="meta">外观环绕 → 一层通道 → 楼梯 → 二层大厅（4 处字幕停留）</p>
+        <div class="player-box">
+          <video controls playsinline preload="metadata" src="DS_W1_walk.mp4"></video>
+        </div>
+        <div class="actions">
+          <a class="btn" href="DS_W1_walk.mp4" download="DS_W1_漫游.mp4">下载漫游视频</a>
+          <a class="btn secondary" href="DS_W1_walk.mp4" target="_blank" rel="noopener">新窗口打开</a>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>02 · 机电碰撞改前改后对比</h2>
+        <p class="meta">3 处穿梁撞柱同视角改前→改后（首尾停留 · 含配乐）</p>
+        <div class="player-box">
+          <video controls playsinline preload="metadata" src="DS_W2_clash.mp4"></video>
+        </div>
+        <div class="actions">
+          <a class="btn" href="DS_W2_clash.mp4" download="DS_W2_碰撞.mp4">下载对比视频</a>
+          <a class="btn secondary" href="DS_W2_clash.mp4" target="_blank" rel="noopener">新窗口打开</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
