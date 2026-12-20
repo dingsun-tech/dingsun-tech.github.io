@@ -194,3 +194,5 @@ h2{font-size:42px;margin:0;line-height:1.15}
  .twin-canvas-wrap{height:300px}.twin-hint{font-size:11px}.twin-fullscreen-btn{left:12px;transform:none}
  .twin-tab{min-width:140px;padding:7px 10px}.twin-tab-title{font-size:11.5px}
 }
+
+.avid{margin:30px 0 10px;border-radius:18px;overflow:hidden;background:#0B2A4A;aspect-ratio:16/9}.avid video{width:100%;height:100%;display:block;background:#0B2A4A}
