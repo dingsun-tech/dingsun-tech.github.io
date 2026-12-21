@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-21",
+  "items": [
+    {
+      "id": "hr_cpo",
+      "name_zh": "印尼贸易部 CPO 参考价 (HR)",
+      "name_id": "Harga Referensi CPO (Kemendag)",
+      "name_en": "CPO Reference Price (Ministry of Trade)",
+      "value": 951.18,
+      "unit": "USD/MT",
+      "period": "2026-12-01/2026-12-31",
+      "source": "Kepmendag No. 2181 Tahun 2026 (26 Nov 2026)",
+      "url": "https://jdih.kemendag.go.id/uploads/peraturan/2026/1796027421_f07b6936e3fe9ae7ad7a.pdf",
+      "note": "Bea keluar US$124/MT; dihitung dari rata-rata 20 Okt–19 Nov 2026"
+    }
+  ]
+}
