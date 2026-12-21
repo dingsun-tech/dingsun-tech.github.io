@@ -37,5 +37,41 @@
     "parity_usd_t": 1105,
     "usd_idr": 18417.0,
     "inputs": "KPBN CPO / USD-IDR + export duty + export levy + port 15"
+  },
+  "derive": {
+    "note": "成本加利润推算参数，第一轮 2026-12-21，老板同意。TBS 和 HBA 每周/每月手动更新",
+    "tbs_idr_kg": 3480,
+    "tbs_period": "Riau 2026-12-09/15 (9 th)",
+    "oer": 0.21,
+    "ker": 0.05,
+    "shell": 0.06,
+    "mill_cost_idr_kg_tbs": 250,
+    "mill_margin": 0.08,
+    "pk_cpo_ratio": 0.68,
+    "hba_usd_t": 136.48,
+    "hba_kcal": 6322,
+    "pks_kcal": 4000,
+    "hba_period": "HBA Desember 2026 periode II",
+    "refine_cost_idr_kg": 500,
+    "refine_margin": 0.03,
+    "yield": {
+      "olein": 0.75,
+      "stearin": 0.205,
+      "pfad": 0.045
+    },
+    "ratio": {
+      "olein": 1.0,
+      "stearin": 0.95,
+      "pfad": 0.85
+    }
+  },
+  "derived": {
+    "date": "2026-12-18",
+    "cpo_mill": 16119,
+    "pk": 10961,
+    "pks": 1590,
+    "olein": 16870,
+    "stearin": 16026,
+    "pfad": 14339
   }
 }

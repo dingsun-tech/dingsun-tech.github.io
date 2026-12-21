@@ -172,6 +172,26 @@ def read_icdx(today):
     return out
 
 
+def derive(m):
+    """Cost-plus estimates for by-products (multiple sources, not quotes)."""
+    P, a = m.get("derive"), m.get("auction") or {}
+    cpo = (a.get("cpo") or {}).get("price") if (a.get("cpo") or {}).get("status") == "sold" else None
+    fx = (m.get("estimate") or {}).get("usd_idr")
+    if not P or not fx:
+        return None
+    pks = P["hba_usd_t"] * P["pks_kcal"] / P["hba_kcal"] * fx / 1000           # Rp/kg, energy equivalent of coal
+    need = (P["tbs_idr_kg"] + P["mill_cost_idr_kg_tbs"]) * (1 + P["mill_margin"])  # Rp per kg TBS
+    x = (need - P["shell"] * pks) / (P["oer"] + P["ker"] * P["pk_cpo_ratio"])     # mill-side CPO
+    out = {"date": a.get("date"), "cpo_mill": x, "pk": x * P["pk_cpo_ratio"], "pks": pks}
+    if cpo:
+        need_r = (cpo + P["refine_cost_idr_kg"]) * (1 + P["refine_margin"])
+        w = sum(P["yield"][k] * P["ratio"][k] for k in P["yield"])
+        y = need_r / w
+        for k in P["yield"]:
+            out[k] = y * P["ratio"][k]
+    return {k: (round(v) if isinstance(v, float) else v) for k, v in out.items()}
+
+
 # ---------------- rendering ----------------
 def idr(v, lang):
     s = f"{v:,.0f}"
@@ -204,18 +224,27 @@ T = {
            "par": "印尼 CPO 出口平价（离岸估算）", "kg": "盾/公斤", "t": "美元/吨",
            "wd": "流拍，卖方要价", "bid": "最高出价", "src_auc": "来源：KPBN INACOM 拍卖结果（转引 Palm Oil Magazine）",
            "est_note": "估算，不是报价 · 多方参考", "asof": "数据截至",
+           "h_der": "副产品推算参考价", "der_note": "多方参考，估算，不是报价",
+           "d_pk": "棕榈仁 PK", "d_pks": "棕榈壳 PKS", "d_olein": "RBD 棕榈液油", "d_stearin": "RBD 棕榈硬脂", "d_pfad": "PFAD 脂肪酸馏出物",
+           "der_fine": "推算方法：从政府公布的鲜果串收购价出发，加上工厂加工成本和合理利润，按出油率、出仁率、出壳率分摊到各产品；精炼产品从 CPO 拍卖价出发，加精炼成本和利润，按得率分摊；棕榈壳按煤炭参考价折算热值。",
            "fine": "官方价来自印尼贸易部，每月初更新；拍卖价是 KPBN INACOM 当日拍卖结果，不含增值税，每个工作日更新；参考估算由国内拍卖价加出口税、出口专项基金和港口费（假设每吨 15 美元）推算，多方参考，不是报价，不能作为结算依据。DINGSUN 不在本站报价。"},
     "id": {"h_off": "Harga resmi", "h_auc": "Harga lelang INACOM", "h_est": "Estimasi acuan",
            "hr": "Harga Referensi CPO (Kemendag)", "cpo": "Lelang KPBN INACOM · CPO", "pk": "Lelang KPBN INACOM · Inti sawit (PK)",
            "par": "Paritas ekspor CPO Indonesia (estimasi FOB)", "kg": "Rp/kg", "t": "US$/MT",
            "wd": "Withdraw, harga penawaran", "bid": "penawaran tertinggi", "src_auc": "Sumber: hasil lelang KPBN INACOM (dikutip dari Palm Oil Magazine)",
            "est_note": "Estimasi, bukan penawaran · berbagai sumber", "asof": "Data per",
+           "h_der": "Estimasi harga produk turunan", "der_note": "Berbagai sumber, estimasi, bukan penawaran",
+           "d_pk": "Inti sawit (PK)", "d_pks": "Cangkang sawit (PKS)", "d_olein": "RBD Olein", "d_stearin": "RBD Stearin", "d_pfad": "PFAD",
+           "der_fine": "Cara hitung: dari harga TBS yang ditetapkan pemerintah, ditambah biaya olah pabrik dan margin wajar, lalu dibagi ke tiap produk menurut rendemen minyak, inti, dan cangkang; produk rafinasi dihitung dari harga lelang CPO ditambah biaya rafinasi dan margin, dibagi menurut rendemen; cangkang dihitung setara kalori dengan harga batubara acuan.",
            "fine": "Harga resmi dari Kementerian Perdagangan, diperbarui setiap awal bulan; harga lelang adalah hasil lelang harian KPBN INACOM, belum termasuk PPN, diperbarui setiap hari kerja; estimasi acuan dihitung dari harga lelang dalam negeri ditambah bea keluar, pungutan ekspor, dan biaya pelabuhan (asumsi US$15/MT), dari berbagai sumber, bukan penawaran dan tidak dapat dipakai untuk penyelesaian transaksi. DINGSUN tidak memberi penawaran harga di situs ini."},
     "en": {"h_off": "Official price", "h_auc": "INACOM auction prices", "h_est": "Reference estimate",
            "hr": "CPO Reference Price (Ministry of Trade)", "cpo": "KPBN INACOM tender · CPO", "pk": "KPBN INACOM tender · Palm kernel (PK)",
            "par": "Indonesian CPO export parity (FOB estimate)", "kg": "IDR/kg", "t": "US$/MT",
            "wd": "Withdrawn, asking price", "bid": "highest bid", "src_auc": "Source: KPBN INACOM tender results (as reported by Palm Oil Magazine)",
            "est_note": "Estimate, not a quote · multiple sources", "asof": "Data as of",
+           "h_der": "By-product reference estimates", "der_note": "Multiple sources, estimate, not a quote",
+           "d_pk": "Palm kernel (PK)", "d_pks": "Palm kernel shell (PKS)", "d_olein": "RBD palm olein", "d_stearin": "RBD palm stearin", "d_pfad": "PFAD",
+           "der_fine": "Method: start from the government-set fresh fruit bunch price, add mill processing cost and a fair margin, and split by oil, kernel and shell yields; refined products start from the CPO auction price plus refining cost and margin, split by yield; shell is valued at the heat-equivalent of the coal reference price.",
            "fine": "The official price comes from Indonesia's Ministry of Trade and is updated at the start of each month; auction prices are KPBN INACOM's daily tender results, excluding VAT, updated every working day; the reference estimate adds export duty, export levy and port costs (assumed US$15/MT) to the domestic auction price, from multiple sources, and is not a quote or a basis for settlement. DINGSUN does not quote prices on this site."},
 }
 
@@ -255,6 +284,15 @@ def render(m, lang):
         out.append(f'<h3 class="mkh">{L["h_est"]}</h3><div class="kpi one">'
                    + card(L["par"], "US$ " + usd(e["parity_usd_t"], lang), "/ 吨" if lang == "zh" else "/ MT",
                           f'{L["est_note"]} · {L["asof"]} {dstr(e["date"], lang)}') + "</div>")
+    dv = m.get("derived")
+    if dv:
+        cards = []
+        for k in ("pk", "pks", "olein", "stearin", "pfad"):
+            if dv.get(k):
+                sub = (per_ton_zh(dv[k]) + " · " if lang == "zh" else "") + L["der_note"]
+                cards.append(card(L["d_" + k], "Rp " + idr(dv[k], lang), "/ 公斤" if lang == "zh" else "/ kg", sub))
+        out.append(f'<h3 class="mkh">{L["h_der"]}</h3><div class="kpi two">{"".join(cards)}</div>'
+                   f'<p class="fine">{L["der_fine"]} {L["asof"]} {dstr(dv["date"], lang)}{"。" if lang == "zh" else "."}</p>')
     out.append(f'<p class="fine">{L["fine"]}</p><!--/mk-->')
     return "".join(out)
 
@@ -328,6 +366,7 @@ def main():
                 est = m.get("estimate")
                 if est:
                     w.writerow([now, "DINGSUN estimate", est["date"], "cpo_export_parity_usd_t", est["parity_usd_t"], est["inputs"], ""])
+        m["derived"] = derive(m) or m.get("derived")
         m["updated"] = dt.date.today().isoformat()
         json.dump(m, open(jf, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     write_pages(a.site, m)
