@@ -199,3 +199,5 @@ h2{font-size:42px;margin:0;line-height:1.15}
 @media (max-width:700px){.avid .vh{display:none}.avid .vv{display:block}}
 .ctab{display:flex;flex-wrap:wrap;gap:10px}.kpi.one{grid-template-columns:minmax(0,460px)}
 .foot a .nw{margin:0;white-space:nowrap;opacity:1}.kpi small a{text-decoration:underline}
+.mkh{font-size:15px;letter-spacing:.04em;color:var(--muted);margin:34px 0 0;font-weight:700}.kpi.two{grid-template-columns:repeat(2,minmax(0,460px))}.kpi b .u{font-size:14px;color:var(--muted);font-weight:600}
+@media (max-width:700px){.kpi.two{grid-template-columns:1fr}}

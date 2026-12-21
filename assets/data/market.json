@@ -1,17 +1,41 @@
 {
   "updated": "2026-12-21",
-  "items": [
-    {
-      "id": "hr_cpo",
-      "name_zh": "印尼贸易部 CPO 参考价 (HR)",
-      "name_id": "Harga Referensi CPO (Kemendag)",
-      "name_en": "CPO Reference Price (Ministry of Trade)",
-      "value": 951.18,
-      "unit": "USD/MT",
-      "period": "2026-12-01/2026-12-31",
-      "source": "Kepmendag No. 2181 Tahun 2026 (26 Nov 2026)",
-      "url": "https://jdih.kemendag.go.id/uploads/peraturan/2026/1796027421_f07b6936e3fe9ae7ad7a.pdf",
-      "note": "Bea keluar US$124/MT; dihitung dari rata-rata 20 Okt–19 Nov 2026"
+  "official": {
+    "id": "hr_cpo",
+    "value": 951.18,
+    "unit": "USD/MT",
+    "period": "2026-12-01/2026-12-31",
+    "source": "Kepmendag No. 2181 Tahun 2026 (26 Nov 2026)",
+    "url": "https://jdih.kemendag.go.id/uploads/peraturan/2026/1796027421_f07b6936e3fe9ae7ad7a.pdf",
+    "label_zh": "贸易部令 2026 年第 2181 号",
+    "label_id": "Kepmendag No. 2181/2026",
+    "label_en": "Kepmendag No. 2181/2026",
+    "valid_zh": "2026 年 12 月适用",
+    "valid_id": "berlaku Desember 2026",
+    "valid_en": "valid December 2026",
+    "export_duty_usd": 124,
+    "export_levy_usd": 118.9,
+    "note": "Bea keluar US$124/MT; pungutan ekspor 12.5% x HR = US$118.9/MT; dihitung dari rata-rata 20 Okt-19 Nov 2026"
+  },
+  "auction": {
+    "date": "2026-12-18",
+    "url": "https://palmoilmagazine.com/cpo-price/2026/12/20/kpbn-inacom-cpo-price-rises-idr-250-to-idr-15600-kg-on-friday-dec-18-as-rotterdam-ole-prices-surge/",
+    "cpo": {
+      "status": "sold",
+      "price": 15600.0,
+      "place": "Franco Dumai"
+    },
+    "pk": {
+      "status": "withdrawn",
+      "price": 12394.0,
+      "place": "Loco PKS Teluk Lebar",
+      "bid": 10600.0
     }
-  ]
+  },
+  "estimate": {
+    "date": "2026-12-18",
+    "parity_usd_t": 1105,
+    "usd_idr": 18417.0,
+    "inputs": "KPBN CPO / USD-IDR + export duty + export levy + port 15"
+  }
 }
