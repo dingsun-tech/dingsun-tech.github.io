@@ -197,3 +197,5 @@ h2{font-size:42px;margin:0;line-height:1.15}
 
 .avid{margin:30px 0 10px}.avid video{width:100%;display:block;border-radius:18px;background:#0B2A4A}.avid .vh{aspect-ratio:16/9}.avid .vv{display:none;aspect-ratio:9/16;max-height:86vh;width:auto;max-width:100%;margin:0 auto}
 @media (max-width:700px){.avid .vh{display:none}.avid .vv{display:block}}
+.ctab{display:flex;flex-wrap:wrap;gap:10px}.kpi.one{grid-template-columns:minmax(0,460px)}
+.foot a .nw{margin:0;white-space:nowrap;opacity:1}.kpi small a{text-decoration:underline}
