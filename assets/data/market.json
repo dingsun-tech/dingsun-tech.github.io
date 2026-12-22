@@ -34,8 +34,8 @@
   },
   "estimate": {
     "date": "2026-12-18",
-    "parity_usd_t": 1105,
-    "usd_idr": 18417.0,
+    "parity_usd_t": 1104,
+    "usd_idr": 18448.0,
     "inputs": "KPBN CPO / USD-IDR + export duty + export levy + port 15"
   },
   "derive": {
@@ -67,9 +67,9 @@
   },
   "derived": {
     "date": "2026-12-18",
-    "cpo_mill": 17342,
+    "cpo_mill": 17341,
     "pk": 11792,
-    "pks": 1590,
+    "pks": 1593,
     "olein": 17361,
     "stearin": 16493,
     "pfad": 14757
