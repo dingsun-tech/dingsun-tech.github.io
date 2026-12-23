@@ -39,7 +39,7 @@
     "inputs": "KPBN CPO / USD-IDR + export duty + export levy + port 15"
   },
   "derive": {
-    "note": "成本加利润推算参数，2026-12-21 老板定：利润率调为两倍（油厂 16%、精炼 6%）。TBS 和 HBA 每周/每月手动更新；2026-12-23 老板定：PFAD 按约 890 美元再加一点报，比例 0.85→0.96",
+    "note": "成本加利润推算参数，2026-12-21 老板定：利润率调为两倍（油厂 16%、精炼 6%）。TBS 和 HBA 每周/每月手动更新；PFAD 比例按市场参考调整",
     "tbs_idr_kg": 3480,
     "tbs_period": "Riau 2026-12-09/15 (9 th)",
     "oer": 0.21,
@@ -62,7 +62,7 @@
     "ratio": {
       "olein": 1.0,
       "stearin": 0.95,
-      "pfad": 0.96
+      "pfad": 0.994
     }
   },
   "derived": {
@@ -70,9 +70,9 @@
     "cpo_mill": 17341,
     "pk": 11792,
     "pks": 1593,
-    "olein": 17274,
-    "stearin": 16410,
-    "pfad": 16583
+    "olein": 17247,
+    "stearin": 16385,
+    "pfad": 17144
   },
-  "checked": "2026-12-23 20:28"
+  "checked": "2026-12-23 20:40"
 }
