@@ -201,3 +201,4 @@ h2{font-size:42px;margin:0;line-height:1.15}
 .foot a .nw{margin:0;white-space:nowrap;opacity:1}.kpi small a{text-decoration:underline}
 .mkh{font-size:15px;letter-spacing:.04em;color:var(--muted);margin:34px 0 0;font-weight:700}.kpi.two{grid-template-columns:repeat(2,minmax(0,460px))}.kpi b .u{font-size:14px;color:var(--muted);font-weight:600}
 @media (max-width:700px){.kpi.two{grid-template-columns:1fr}}
+.mkchk{display:inline-block;margin:18px 0 0;padding:7px 12px 7px 26px;border-radius:999px;background:#EEF7EC;color:#1F5E1A;font-size:13.5px;font-weight:600;position:relative;line-height:1.45}.mkchk:before{content:"";position:absolute;left:11px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#3FA535;box-shadow:0 0 0 3px rgba(63,165,53,.25)}
