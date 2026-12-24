@@ -8,13 +8,14 @@ input:focus,button:focus-visible{outline:3px solid #e9b949;outline-offset:1px}
 button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 8px;min-height:56px;background:#2c4238;color:#f4efe2;width:100%}
 button i{font-weight:400}button:active{transform:scale(.98)}button:disabled{opacity:.45}
 .go{background:#e9b949;color:#14211c}.go i{color:#4b3c10}.row{display:grid;gap:8px;margin-top:8px}.r2{grid-template-columns:1fr 1fr}.r3{grid-template-columns:1fr 1fr 1fr}
-.big{margin:0 0 10px}.big button{min-height:92px;font-size:19px}.go.on,.on{background:#b3322b;color:#fff}.go.on i{color:#ffdcd8}#now{font-size:18px;overflow-wrap:anywhere}ol{margin:0;padding-left:26px}li{padding:4px 0;overflow-wrap:anywhere}
+[hidden]{display:none!important}.hot{border-color:#e9b949}#cd{margin-top:10px;padding:12px;border-radius:10px;background:#24382f}#cdt{font-size:20px;overflow-wrap:anywhere}.big{margin:0 0 10px}.big button{min-height:92px;font-size:19px}.go.on,.on{background:#b3322b;color:#fff}.go.on i{color:#ffdcd8}#now{font-size:18px;overflow-wrap:anywhere}ol{margin:0;padding-left:26px}li{padding:4px 0;overflow-wrap:anywhere}
 #msg{margin-top:10px;min-height:52px}#msg div{padding:9px 12px;border-radius:8px;background:#24382f;margin-bottom:6px;overflow-wrap:anywhere}#msg .bad{background:#5e2a22}p{margin:8px 0;font-size:14px;color:#b9c4b8}
 </style></head><body><main>
 <h1>点歌 · Pilih Lagu</h1>
 <form id="f"><div class="row r2 big" id="mics"><button type="button" class="go" data-l="zh-CN">🎤 说话点歌<i>中文 / Mandarin</i></button><button type="button" class="go" data-l="id-ID">🎤 Bicara lagu<i>印尼文 / Indonesia</i></button></div><p id="nomic" hidden><b>点下面的框，再按键盘上的麦克风说歌名。</b><i>Ketuk kotak di bawah, lalu tekan mikrofon di keyboard dan sebutkan judul lagu.</i></p><input id="q" maxlength="60" autocomplete="off" enterkeyhint="send" aria-label="歌名 / Judul lagu" placeholder="歌名＋歌手 / Judul + penyanyi">
-<div class="row"><button class="go">点这首<i>Tambah ke antrean</i></button></div></form>
-<p>只放伴奏版，说完看一眼歌名，再按“点这首”。<i>Hanya versi karaoke. Setelah bicara, cek judulnya, lalu tekan tombol kuning.</i></p>
+<div class="row"><button class="go" id="add">点这首<i>Tambah ke antrean</i></button></div></form>
+<p>只放伴奏版，说完歌名会自动点上；打字的话按“点这首”。<i>Hanya versi karaoke. Setelah bicara, lagu otomatis masuk. Kalau mengetik, tekan tombol kuning.</i></p>
+<div id="cd" hidden><b id="cdt"></b><p>马上自动点这首<i>Otomatis masuk antrean</i></p><button type="button" id="cdx">不对，取消<i>Salah, batal</i></button></div>
 <div id="msg" aria-live="polite"></div>
 <h2>正在放 · Sedang diputar</h2><div id="now">…</div>
 <div class="row r3"><button data-k="next">切歌<i>Lewati</i></button><button data-k="restart">重唱<i>Ulang</i></button><button id="sw">放原唱<i>Versi asli</i></button></div>
@@ -24,13 +25,26 @@ button i{font-weight:400}button:active{transform:scale(.98)}button:disabled{opac
 const $=i=>document.getElementById(i),T=(location.hash.match(/k=([\w-]{8,})/)||[])[1],N='https://ntfy.sh/';let S={},mine=[],seen=0;
 const el=(t,s,c)=>{const e=document.createElement(t);e.textContent=s;if(c)e.className=c;return e};
 function show(){const b=$('msg');b.replaceChildren();[...mine,...(S.notes||[]).slice(-3).reverse()].slice(0,4).forEach(m=>{const d=el('div',m.z,m.ok===0?'bad':'');d.append(el('i',m.n));b.append(d)})}
-async function send(o){try{const r=await fetch(N+T,{method:'POST',body:JSON.stringify(o)});if(!r.ok)throw 0;return true}catch(e){mine=[{z:'没发出去，等几秒再试',n:'Gagal terkirim, coba lagi sebentar',ok:0}];show();return false}}
-$('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!q||!T)return;const b=e.target.querySelector('.go');b.disabled=true;if(await send({k:'add',q})){mine=[{z:'收到《'+q+'》，正在找伴奏…',n:'Mencari versi karaoke…'}];$('q').value='';show()}b.disabled=false};
+async function send(o){try{const r=await fetch(N+T,{method:'POST',body:JSON.stringify(o),signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});if(!r.ok)throw 0;return true}catch(e){mine=[{z:'没发出去，等几秒再试',n:'Gagal terkirim, coba lagi sebentar',ok:0}];show();return false}}
+$('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!T)return;if(!q){mine=[{z:'先写歌名',n:'Tulis judul lagu dulu',ok:0}];show();$('q').focus();return}stopCd();const b=$('add');b.disabled=true;if(await send({k:'add',q})){mine=[{z:'收到《'+q+'》，正在找伴奏…',n:'Mencari versi karaoke…'}];$('q').value='';show()}b.disabled=false};
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>act(b,b.dataset.k));$('sw').onclick=e=>act($('sw'),S.o?'kar':'orig');
-async function act(b,k){if(!S.cur)return;b.disabled=true;await send({k,v:S.cur});setTimeout(()=>b.disabled=false,4000)}
-const R=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(!R){$('mics').remove();$('nomic').hidden=false}else $('mics').querySelectorAll('button').forEach(b=>b.onclick=()=>{const r=new R();r.lang=b.dataset.l;r.interimResults=true;b.classList.add('on');r.onresult=e=>{$('q').value=[...e.results].map(x=>x[0].transcript).join('').replace(/[。.]$/,'')};r.onend=()=>{b.classList.remove('on');if($('q').value)$('f').querySelector('.row .go:not([type])').focus()};r.onerror=e=>{if(e.error!='aborted'&&e.error!='no-speech'){mine=[{z:'麦克风用不了，请用键盘上的麦克风',n:'Mikrofon tidak bisa, pakai mikrofon di keyboard',ok:0}];show()}};try{r.start()}catch(x){b.classList.remove('on')}});
-function on(m){let s;try{s=JSON.parse(m)}catch(e){return}S=s;const l=(s.notes||[]).at(-1);if(l&&l.i!==seen){seen=l.i;mine=[]}
+async function act(b,k){if(!S.cur){mine=[{z:'电视上现在没有歌，先点一首',n:'TV belum memutar lagu, pilih lagu dulu',ok:0}];show();return}b.disabled=true;await send({k,v:S.cur});setTimeout(()=>b.disabled=false,4000)}
+const UA=navigator.userAgent,INAPP=/WhatsApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)/i.test(UA);let R=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,cd=0;
+const beacon=(e)=>{if(T)fetch(N+T,{method:'POST',body:JSON.stringify({k:'log',e:String(e).slice(0,80),ua:UA.slice(0,160)})}).catch(()=>{})};
+function typeIt(why){R=null;$('mics').hidden=true;$('nomic').hidden=false;$('q').classList.add('hot');if(why){mine=[{z:'这部手机的浏览器开不了麦克风，请点白框，用键盘上的麦克风说',n:'Mikrofon browser tidak bisa. Ketuk kotak putih, pakai mikrofon di keyboard',ok:0}];show();beacon('voice:'+why)}$('q').focus()}
+if(!R||INAPP)typeIt();else $('mics').querySelectorAll('button').forEach(b=>b.onclick=()=>{
+ if(rec){rec.stop();return}
+ stopCd();const r=rec=new R();let got='',bad='',tm;const arm=t=>{clearTimeout(tm);tm=setTimeout(()=>{if(!got)bad=bad||'timeout';try{got?r.stop():r.abort()}catch(e){}setTimeout(end,700)},t)};let done=false;
+ const end=()=>{if(done)return;done=true;clearTimeout(tm);rec=null;b.classList.remove('on');if(got){startCd(got)}else if(bad==='no-speech'){mine=[{z:'没听到声音，再按一次，或用键盘打歌名',n:'Tidak terdengar, tekan lagi atau ketik judulnya',ok:0}];show()}else if(bad&&bad!=='aborted')typeIt(bad)};
+ r.lang=b.dataset.l;r.interimResults=true;b.classList.add('on');mine=[{z:'请说歌名…',n:'Sebutkan judul lagu…'}];show();
+ r.onresult=e=>{got=[...e.results].map(x=>x[0].transcript).join('').replace(/[。.]$/,'').trim();$('q').value=got;arm(1800)};
+ r.onerror=e=>{bad=e.error||'error'};r.onend=()=>{if(!got&&!bad)bad='no-speech';end()};
+ try{r.start();arm(9000)}catch(x){bad='start:'+x.name;end()}});
+function stopCd(){clearInterval(cd);cd=0;$('cd').hidden=true}
+function startCd(t){let n=3;const f=()=>{$('cdt').textContent='《'+t+'》 '+n;if(n--<=0){stopCd();if($('q').value.trim())$('f').requestSubmit()}};stopCd();$('cd').hidden=false;f();cd=setInterval(f,1000)}
+$('cdx').onclick=()=>{stopCd();$('q').value=''};$('q').addEventListener('input',stopCd);
+if(T&&!sessionStorage.ktv){sessionStorage.ktv=1;beacon('open mic='+(!!R)+' inapp='+INAPP)}
+function on(m){let s;try{s=JSON.parse(m)}catch(e){return}S=s;const l=(s.notes||[]).slice(-1)[0];if(l&&l.i!==seen){seen=l.i;mine=[]}
 $('now').textContent=s.t||'现在没有歌 / Belum ada lagu';$('n').textContent=s.n?'('+s.n+')':'';$('up').replaceChildren(...s.up.map(t=>el('li',t)));$('sw').firstChild.data=s.o?'放伴奏':'放原唱';$('sw').lastChild.textContent=s.o?'Versi karaoke':'Versi asli';show()}
 if(!T){mine=[{z:'链接不完整，请从群里重新点开',n:'Link tidak lengkap, buka lagi dari grup',ok:0}];show()}
 else{let es;const go=()=>{es&&es.close();es=new EventSource(N+T+'-s/sse?since=latest');es.onmessage=e=>{const d=JSON.parse(e.data);if(d.event==='message')on(d.message)}};go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})}
