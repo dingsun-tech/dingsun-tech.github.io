@@ -22,15 +22,30 @@ button i{font-weight:400}button:active{transform:scale(.98)}button:disabled{opac
 <p>换原唱或伴奏会从头放。<i>Ganti versi akan mulai dari awal.</i></p>
 <h2>排队 · Antrean <span id="n"></span></h2><ol id="up"></ol>
 </main><script>
-const $=i=>document.getElementById(i),T=(location.hash.match(/k=([\w-]{8,})/)||[])[1],N='https://ntfy.sh/';let S={},mine=[],seen=0;
+const $=i=>document.getElementById(i),T=(location.hash.match(/k=([\w-]{8,})/)||[])[1],B=['wss://broker.hivemq.com:8884/mqtt','wss://broker.emqx.io:8084/mqtt'];let S={},mine=[],seen=0;
 const el=(t,s,c)=>{const e=document.createElement(t);e.textContent=s;if(c)e.className=c;return e};
 function show(){const b=$('msg');b.replaceChildren();[...mine,...(S.notes||[]).slice(-3).reverse()].slice(0,4).forEach(m=>{const d=el('div',m.z,m.ok===0?'bad':'');d.append(el('i',m.n));b.append(d)})}
-async function send(o){try{const r=await fetch(N+T,{method:'POST',body:JSON.stringify(o),signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});if(!r.ok)throw 0;return true}catch(e){mine=[{z:'没发出去，等几秒再试',n:'Gagal terkirim, coba lagi sebentar',ok:0}];show();return false}}
-$('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!T)return;if(!q){mine=[{z:'先写歌名',n:'Tulis judul lagu dulu',ok:0}];show();$('q').focus();return}stopCd();const b=$('add');b.disabled=true;if(await send({k:'add',q})){mine=[{z:'收到《'+q+'》，正在找伴奏…',n:'Mencari versi karaoke…'}];$('q').value='';show()}b.disabled=false};
+// MQTT over WebSocket，两个中转都连
+const E=new TextEncoder,D=new TextDecoder,nid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36);
+const str=t=>{const b=E.encode(t);return[b.length>>8,b.length&255,...b]},pk=(h,b)=>{let n=b.length,l=[];do{let d=n%128;n=n>>7;l.push(n?d|128:d)}while(n);return new Uint8Array([h,...l,...b])};
+let W=[],wait=[],last='';
+function link(j){let w;const L=W[j]={ok:false};try{w=new WebSocket(B[j],'mqtt')}catch(e){return}L.w=w;w.binaryType='arraybuffer';let buf=new Uint8Array(0),pt;
+const kill=setTimeout(()=>{if(!L.ok)w.close()},10000);
+w.onopen=()=>w.send(pk(0x10,[...str('MQTT'),4,2,0,60,...str('w'+nid())]));
+w.onmessage=e=>{const n=new Uint8Array(buf.length+e.data.byteLength);n.set(buf);n.set(new Uint8Array(e.data),buf.length);buf=n;
+for(;;){let l=0,m=0,p=1,ok=0;while(p<buf.length&&p<5){const d=buf[p++];l|=(d&127)<<m;m+=7;if(d<128){ok=1;break}}if(!ok||buf.length<p+l)return;const h=buf[0]>>4,b=buf.slice(p,p+l);buf=buf.slice(p+l);
+if(h==2){if(b[1]){w.close();return}L.ok=true;w.send(pk(0x82,[0,1,...str(T+'/s'),0]));pt=setInterval(()=>w.send(new Uint8Array([0xc0,0])),25000);wait.forEach(o=>raw(L,o))}
+if(h==3){const t=(b[0]<<8)|b[1];on(D.decode(b.slice(2+t)))}}};
+w.onclose=()=>{clearTimeout(kill);clearInterval(pt);L.ok=false;if(W[j]===L)setTimeout(()=>{if(W[j]===L)link(j)},3000)}}
+const raw=(L,o)=>{try{L.w.send(pk(0x30,[...str(T+'/r'),...E.encode(JSON.stringify(o))]))}catch(e){}};
+function push(o){wait.push(o);if(wait.length>20)wait.shift();W.forEach(L=>L.ok&&raw(L,o))}
+// 电视那头回了"收到"才算发出去；没回就再发一次（同一个编号，不会点两遍）
+function send(o){o.i=nid();push(o);return new Promise(r=>{let n=0;const t=setInterval(()=>{if(!wait.includes(o)){clearInterval(t);r(true)}else if(++n==12)W.forEach(L=>L.ok&&raw(L,o));else if(n>=28){clearInterval(t);wait=wait.filter(x=>x!==o);mine=[{z:'没传到电视，请再点一次；还不行就换手机流量试',n:'Belum sampai ke TV, tekan lagi; kalau masih gagal coba pakai data seluler',ok:0}];show();r(false)}},500)})}
+$('f').onsubmit=async e=>{e.preventDefault();const q=$('q').value.trim();if(!T)return;if(!q){mine=[{z:'先写歌名',n:'Tulis judul lagu dulu',ok:0}];show();$('q').focus();return}stopCd();const b=$('add');b.disabled=true;mine=[{z:'正在点《'+q+'》…',n:'Mengirim…'}];show();if(await send({k:'add',q})){if($('q').value.trim()==q)$('q').value='';if(mine[0]&&mine[0].n=='Mengirim…'){mine=[{z:'收到《'+q+'》，正在找伴奏…',n:'Mencari versi karaoke…'}];show()}}b.disabled=false};
 document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>act(b,b.dataset.k));$('sw').onclick=e=>act($('sw'),S.o?'kar':'orig');
 async function act(b,k){if(!S.cur){mine=[{z:'电视上现在没有歌，先点一首',n:'TV belum memutar lagu, pilih lagu dulu',ok:0}];show();return}b.disabled=true;await send({k,v:S.cur});setTimeout(()=>b.disabled=false,4000)}
 const UA=navigator.userAgent,INAPP=/WhatsApp|FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)/i.test(UA);let R=window.SpeechRecognition||window.webkitSpeechRecognition,rec=null,cd=0;
-const beacon=(e)=>{if(T)fetch(N+T,{method:'POST',body:JSON.stringify({k:'log',e:String(e).slice(0,80),ua:UA.slice(0,160)})}).catch(()=>{})};
+const beacon=e=>{if(T)push({k:'log',i:nid(),e:String(e).slice(0,80),ua:UA.slice(0,160)})};
 function typeIt(why){R=null;$('mics').hidden=true;$('nomic').hidden=false;$('q').classList.add('hot');if(why){mine=[{z:'这部手机的浏览器开不了麦克风，请点白框，用键盘上的麦克风说',n:'Mikrofon browser tidak bisa. Ketuk kotak putih, pakai mikrofon di keyboard',ok:0}];show();beacon('voice:'+why)}$('q').focus()}
 if(!R||INAPP)typeIt();else $('mics').querySelectorAll('button').forEach(b=>b.onclick=()=>{
  if(rec){rec.stop();return}
@@ -44,8 +59,8 @@ function stopCd(){clearInterval(cd);cd=0;$('cd').hidden=true}
 function startCd(t){let n=3;const f=()=>{$('cdt').textContent='《'+t+'》 '+n;if(n--<=0){stopCd();if($('q').value.trim())$('f').requestSubmit()}};stopCd();$('cd').hidden=false;f();cd=setInterval(f,1000)}
 $('cdx').onclick=()=>{stopCd();$('q').value=''};$('q').addEventListener('input',stopCd);
 if(T&&!sessionStorage.ktv){sessionStorage.ktv=1;beacon('open mic='+(!!R)+' inapp='+INAPP)}
-function on(m){let s;try{s=JSON.parse(m)}catch(e){return}S=s;const l=(s.notes||[]).slice(-1)[0];if(l&&l.i!==seen){seen=l.i;mine=[]}
+function on(m){let s;try{s=JSON.parse(m)}catch(e){return}if(!s||!Array.isArray(s.up))return;S=s;const g=s.got||[];wait=wait.filter(o=>!g.includes(o.i));const l=(s.notes||[]).slice(-1)[0];if(l&&l.i!==seen){seen=l.i;mine=[]}
 $('now').textContent=s.t||'现在没有歌 / Belum ada lagu';$('n').textContent=s.n?'('+s.n+')':'';$('up').replaceChildren(...s.up.map(t=>el('li',t)));$('sw').firstChild.data=s.o?'放伴奏':'放原唱';$('sw').lastChild.textContent=s.o?'Versi karaoke':'Versi asli';show()}
 if(!T){mine=[{z:'链接不完整，请从群里重新点开',n:'Link tidak lengkap, buka lagi dari grup',ok:0}];show()}
-else{let es;const go=()=>{es&&es.close();es=new EventSource(N+T+'-s/sse?since=latest');es.onmessage=e=>{const d=JSON.parse(e.data);if(d.event==='message')on(d.message)}};go();document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()})}
+else{B.forEach((_,j)=>link(j));document.addEventListener('visibilitychange',()=>{if(!document.hidden)W.forEach((L,j)=>{if(!L.w||L.w.readyState>1)link(j)})})}
 </script></body></html>
