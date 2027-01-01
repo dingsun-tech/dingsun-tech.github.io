@@ -1,21 +1,21 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "official": {
     "id": "hr_cpo",
-    "value": 951.18,
+    "value": 885.06,
     "unit": "USD/MT",
-    "period": "2026-12-01/2026-12-31",
-    "source": "Kepmendag No. 2181 Tahun 2026 (26 Nov 2026)",
-    "url": "https://jdih.kemendag.go.id/uploads/peraturan/2026/1796027421_f07b6936e3fe9ae7ad7a.pdf",
-    "label_zh": "贸易部令 2026 年第 2181 号",
-    "label_id": "Kepmendag No. 2181/2026",
-    "label_en": "Kepmendag No. 2181/2026",
-    "valid_zh": "2026 年 12 月适用",
-    "valid_id": "berlaku Desember 2026",
-    "valid_en": "valid December 2026",
-    "export_duty_usd": 124,
-    "export_levy_usd": 118.9,
-    "note": "Bea keluar US$124/MT; pungutan ekspor 12.5% x HR = US$118.9/MT; dihitung dari rata-rata 20 Okt-19 Nov 2026"
+    "period": "2027-01-01/2027-01-31",
+    "source": "Kementerian Perdagangan, HR CPO Januari 2027 (diumumkan 31 Des 2026; nomor Kepmendag belum terverifikasi)",
+    "url": "https://industri.kontan.co.id/news/harga-referensi-cpo-januari-2027-ditetapkan-us-88506-per-ton",
+    "label_zh": "贸易部 2027 年 1 月参考价（令号待核对）",
+    "label_id": "HR Kemendag Januari 2027",
+    "label_en": "MoT reference price, January 2027",
+    "valid_zh": "2027 年 1 月适用",
+    "valid_id": "berlaku Januari 2027",
+    "valid_en": "valid January 2027",
+    "export_duty_usd": 74,
+    "export_levy_usd": 110.6,
+    "note": "Bea keluar US$74/MT; pungutan ekspor 12.5% x HR = US$110.6/MT; sumber berita Kontan 31 Des 2026, PDF Kepmendag belum diperoleh (JDIH tidak bisa diakses)"
   },
   "auction": {
     "date": "2026-12-18",
@@ -34,7 +34,7 @@
   },
   "estimate": {
     "date": "2026-12-18",
-    "parity_usd_t": 1104,
+    "parity_usd_t": 1045,
     "usd_idr": 18448.0,
     "inputs": "KPBN CPO / USD-IDR + export duty + export levy + port 15"
   },
@@ -74,5 +74,5 @@
     "stearin": 16410,
     "pfad": 16583
   },
-  "checked": "2026-12-31 19:27"
+  "checked": "2027-01-01 08:52"
 }
